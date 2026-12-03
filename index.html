@@ -389,15 +389,6 @@ function showBooking(){
       '&cu=INR' +
       '&tn=' + encodeURIComponent('Ruthuragalu ' + r.id);
 
-    const quickPay=el('button','Pay ₹' + Number(r.amount).toLocaleString('en-IN') + ' using a UPI app','wide');
-    quickPay.type='button';
-    quickPay.style.cssText='display:block;width:100%;margin:14px 0 18px;background:#187447;color:white;font-size:17px;padding:17px';
-    quickPay.onclick=()=>{
-      notice('Opening your UPI app. Check the payee and amount before approving. If no app opens or payment is declined, use the QR code below.');
-      window.location.href=upiParams;
-    };
-    c.append(quickPay);
-    c.append(el('p','If your phone supports UPI app links, this may open your available UPI app. The QR code below remains available as a backup.','muted'));
     c.append(el('h3','Scan to pay with any UPI app'));
     const qrPanel=el('div');
     qrPanel.style.cssText='background:#fff;padding:18px;border:1px solid #d6c4a0;border-radius:14px;text-align:center;margin:14px auto;max-width:310px';
