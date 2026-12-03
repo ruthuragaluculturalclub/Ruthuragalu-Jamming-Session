@@ -390,20 +390,28 @@ function showBooking(){
       '&tn=' + encodeURIComponent('Ruthuragalu ' + r.id);
 
     const appButtons = [
-      ['PhonePe', 'phonepe://pay' + upiParams, '#5f259f'],
-      ['Google Pay', 'tez://upi/pay' + upiParams, '#4285f4'],
-      ['Paytm', 'paytmmp://pay' + upiParams, '#00a5e8']
+      ['PhonePe', '#5f259f'],
+      ['Google Pay', '#4285f4'],
+      ['Paytm', '#00a5e8']
     ];
     const appHeading = el('p','Choose your payment app:','muted');
     appHeading.style.cssText = 'margin:16px 0 8px;font-weight:700';
     c.append(appHeading);
-    appButtons.forEach(([name, link, color]) => {
-      const button = el('a','Pay with ' + name,'button wide');
-      button.href = link;
+    appButtons.forEach(([name, color]) => {
+      const button = el('button','Use ' + name,'wide');
+      button.type = 'button';
       button.style.cssText = 'display:block;width:100%;margin:8px 0;background:' + color + ';color:white';
+      button.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(upiId);
+          notice('UPI ID copied. Open ' + name + ' manually, choose Pay to UPI ID, and paste it. Pay exactly ' + money(r.amount) + '.');
+        } catch {
+          notice('Open ' + name + ' manually, choose Pay to UPI ID, and enter ' + upiId + '. Pay exactly ' + money(r.amount) + '.');
+        }
+      };
       c.append(button);
     });
-    c.append(el('p','If an app does not open, use the manual UPI steps below.','muted'));
+    c.append(el('p','These buttons copy the verified UPI ID instead of sending a prefilled payment request. Open the selected app yourself and enter the amount shown above.','muted'));
 
     c.append(el('p','1. Copy the UPI ID below.','muted'));
     const upiRow=el('div');
