@@ -224,6 +224,7 @@ footer{color:var(--ink)}
   <span>Where every season has a song.</span>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 let saleTimer=null;
 let config=null,current=null,privateKey='',organizerKey='';
@@ -382,44 +383,52 @@ function showBooking(){
     c.append(amountBox);
 
     const upiParams =
-      '?pa=' + encodeURIComponent(upiId) +
+      'upi://pay?pa=' + encodeURIComponent(upiId) +
       '&pn=' + encodeURIComponent('DURGA PRASAD MOPIDEVI') +
-      '&tr=' + encodeURIComponent(r.id) +
       '&am=' + encodeURIComponent(Number(r.amount).toFixed(2)) +
       '&cu=INR' +
       '&tn=' + encodeURIComponent('Ruthuragalu ' + r.id);
 
-    const appButtons = [
-      ['PhonePe', '#5f259f'],
-      ['Google Pay', '#4285f4'],
-      ['Paytm', '#00a5e8']
-    ];
-    const appHeading = el('p','Choose your payment app:','muted');
-    appHeading.style.cssText = 'margin:16px 0 8px;font-weight:700';
-    c.append(appHeading);
-    appButtons.forEach(([name, color]) => {
-      const button = el('button','Use ' + name,'wide');
-      button.type = 'button';
-      button.style.cssText = 'display:block;width:100%;margin:8px 0;background:' + color + ';color:white';
-      button.onclick = async () => {
-        try {
-          await navigator.clipboard.writeText(upiId);
-          notice('UPI ID copied. Open ' + name + ' manually, choose Pay to UPI ID, and paste it. Pay exactly ' + money(r.amount) + '.');
-        } catch {
-          notice('Open ' + name + ' manually, choose Pay to UPI ID, and enter ' + upiId + '. Pay exactly ' + money(r.amount) + '.');
-        }
-      };
-      c.append(button);
-    });
-    c.append(el('p','These buttons copy the verified UPI ID instead of sending a prefilled payment request. Open the selected app yourself and enter the amount shown above.','muted'));
+    c.append(el('h3','Scan to pay with any UPI app'));
+    const qrPanel=el('div');
+    qrPanel.style.cssText='background:#fff;padding:18px;border:1px solid #d6c4a0;border-radius:14px;text-align:center;margin:14px auto;max-width:310px';
+    const qrTarget=el('div');
+    qrTarget.id='upiQr';
+    qrTarget.style.cssText='width:240px;height:240px;margin:0 auto;display:flex;align-items:center;justify-content:center';
+    qrPanel.append(qrTarget);
+    const qrCaption=el('p','Scan this QR in PhonePe, Google Pay or Paytm. Confirm the payee and exact amount before paying.','muted');
+    qrCaption.style.margin='12px 0 0';
+    qrPanel.append(qrCaption);
+    c.append(qrPanel);
 
-    c.append(el('p','1. Copy the UPI ID below.','muted'));
+    if(window.QRCode){
+      new QRCode(qrTarget,{
+        text:upiParams,
+        width:240,
+        height:240,
+        colorDark:'#193b32',
+        colorLight:'#ffffff',
+        correctLevel:QRCode.CorrectLevel.M
+      });
+    }else{
+      qrTarget.append(el('p','QR could not load. Use the UPI ID payment option below.','error'));
+    }
+
+    const qrHelp=el('div',undefined,'note');
+    qrHelp.append(
+      el('strong','Pay exactly '+money(r.amount)),
+      el('p','If this page is open on your phone, take a screenshot and scan it from another device, or open the booking page on a second screen.'),
+      el('p','After payment succeeds, return here and submit the 12-digit UPI reference / UTR.')
+    );
+    c.append(qrHelp);
+
+    c.append(el('h3','QR not working? Pay using UPI ID'));
+    c.append(el('p','Open your UPI app, choose Pay to UPI ID, enter the UPI ID below and the exact amount shown above.','muted'));
     const upiRow=el('div');
     upiRow.style.cssText='display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0';
     const upiAddress=el('div',upiId,'code');
     upiAddress.style.cssText='flex:1 1 180px;min-width:0';
     upiRow.append(upiAddress);
-
     const copyValue=(label,value)=>{
       const button=el('button',label,'secondary');
       button.type='button';
@@ -449,16 +458,7 @@ function showBooking(){
     upiRow.append(copyUpi);
     c.append(upiRow);
 
-    const payGuide=el('div',undefined,'note');
-    payGuide.style.cssText='background:#fff0ce;color:#193b32;border:1px solid #d5ba7a;border-radius:10px;padding:16px 18px;margin:16px 0;font-size:16px;line-height:1.6';
-    payGuide.append(el('strong','↓ After copying the UPI ID'));
-    const appGuide=el('p','Open PhonePe, Google Pay or Paytm. Choose Pay to UPI ID and paste the copied ID.');
-    appGuide.style.margin='8px 0';
-    const payTotal=el('strong','Pay '+money(r.amount)+' to complete your payment.');
-    payTotal.style.cssText='display:block;font-size:20px';
-    payGuide.append(appGuide,payTotal);
-    c.append(payGuide);
-
+    c.append(el('p','Before paying, verify that the banking name is DURGA PRASAD MOPIDEVI and the amount matches the highlighted total. The QR includes your booking reference in the payment note.','muted'));
     const bookingCopy=copyValue('Copy booking ID',r.id);
     bookingCopy.style.cssText='margin:0 0 10px;padding:10px 14px;font-size:13px';
     c.append(bookingCopy);
