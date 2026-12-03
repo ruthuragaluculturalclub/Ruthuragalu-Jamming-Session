@@ -2,209 +2,703 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f4f1e5">
-<title>ఋతురాగాలు | Jamming Session</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<base target="_top">
 <style>
-:root{--ink:#292d20;--muted:#74765f;--line:#dedcc9;--card:#fffdf5;--bg:#f4f1e5;--olive:#596344;--olive2:#77815a;--gold:#b49a5a}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:linear-gradient(135deg,#fbf4e7 0%,#f5e8d2 52%,#fbf5e9 100%);color:var(--ink);font-family:Georgia,"Times New Roman",serif;-webkit-text-size-adjust:100%;overflow-x:hidden}
-.wrap{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:24px 14px 48px}
-header{position:relative;overflow:hidden;background:linear-gradient(145deg,#fffaf0f2,#f3e5cced);border:1px solid #e5d1ae;border-radius:28px;padding:25px 22px 22px;margin-bottom:18px;text-align:center;box-shadow:0 14px 38px #78582a18}
-header:before{content:"♫";position:absolute;right:20px;top:-24px;font-size:145px;line-height:1;color:#a57b4419;transform:rotate(10deg);pointer-events:none}
-.soundwave{height:54px;display:flex;justify-content:center;align-items:center;gap:6px;margin:0 auto 12px;color:#a87536}
-.soundwave span{display:block;width:6px;border-radius:8px;background:linear-gradient(#b98a4b,#7b8a49);height:22px}
-.soundwave span:nth-child(1),.soundwave span:nth-child(7){height:13px}
-.soundwave span:nth-child(2),.soundwave span:nth-child(6){height:28px}
-.soundwave span:nth-child(3),.soundwave span:nth-child(5){height:39px}
-.soundwave span:nth-child(4){height:52px}
-.brand-title{font-family:"Noto Serif Telugu","Gautami","Nirmala UI",serif;font-size:clamp(39px,10vw,68px);font-weight:800;line-height:1.28;color:#435b2c;background:linear-gradient(90deg,#355c31 8%,#9b722e 53%,#8b3c1e 92%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin:0 0 2px}
-.club-label{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 18px;font:12px/1.4 Georgia,serif;letter-spacing:.22em;color:#5b4128}
-.club-label span{display:inline-block;width:42px;height:1px;background:#a67c43}
-.club-header h1{font:800 clamp(33px,8.2vw,58px)/.98 Georgia,"Times New Roman",serif;letter-spacing:.01em;color:#2e241a;margin:0}
-.title-divider{display:flex;align-items:center;justify-content:center;gap:14px;margin:17px auto 10px;color:#a87536}
-.title-divider span{width:min(25vw,115px);height:1px;background:#b18a54}
-.title-divider b{font:18px Georgia,serif;color:#b17b38}
-.songs-index{font:12px/1.5 system-ui,sans-serif;letter-spacing:.27em;color:#6d5942;margin-bottom:12px}
-.club-header .sub{font:15px/1.5 Georgia,serif;color:#6d5135;margin:0 0 14px}
-.search{width:100%;margin-top:10px;padding:16px 18px;border:2px solid #e5cba4;border-radius:22px;font:16px system-ui,-apple-system,sans-serif;outline:none;background:#fffaf2;color:var(--ink);box-shadow:0 5px 16px #8c69351a;text-align:left}
-.search:focus{border-color:var(--olive2);box-shadow:0 0 0 3px #77815a20}
-.song-list{display:grid;gap:12px}
-.song-btn{position:relative;overflow:hidden;display:grid;grid-template-columns:58px minmax(0,1fr) 22px;grid-template-rows:auto auto;align-items:center;column-gap:14px;padding:19px 18px;background:#fffaf0ed;border:1px solid #e7d6bd;border-radius:22px;color:var(--ink);text-decoration:none;cursor:pointer;box-shadow:0 6px 20px #76572b15;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
-.song-btn:hover{transform:translateY(-2px);border-color:#c8b08b;box-shadow:0 9px 24px #76572b20}
-.song-btn:active{transform:scale(.995)}
-.song-btn:after{content:"›";grid-column:3;grid-row:1/3;align-self:center;color:#a77639;font:40px/1 Georgia,serif}
-.num{grid-column:1;grid-row:1/3;display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;margin:0;border-radius:50%;background:linear-gradient(145deg,#bd8a4b,#97672e);color:#fffaf0;font:700 21px system-ui,sans-serif;box-shadow:inset 0 1px #ffffff55}
-.song-name{grid-column:2;grid-row:1;font:700 clamp(16px,3.5vw,21px)/1.35 Georgia,"Times New Roman",serif;color:#2f281f}
-.movie{grid-column:2;grid-row:2;margin:5px 0 0;color:#766b5c;font:15px/1.4 system-ui,-apple-system,sans-serif}
-.empty{color:var(--muted);text-align:center;padding:24px;font:15px system-ui,sans-serif}
-.song-view{display:none}
-.back{border:1px solid #e5d1ae;background:#fffaf0;padding:10px 15px;margin:0 0 14px;border-radius:12px;font:600 14px system-ui,sans-serif;color:#76552e;cursor:pointer}
-.song-card{background:#fffaf0f2;border:1px solid #e7d6bd;border-radius:24px;padding:24px 20px 30px;box-shadow:0 8px 26px #3b3c2410}
-.song-card h2{margin:0;font-size:clamp(24px,5vw,32px);line-height:1.2;color:#382a1c}
-.song-card .movie-title{margin:8px 0 22px;color:#806342;font:14px system-ui,sans-serif;border-bottom:1px solid #e7d6bd;padding-bottom:16px}
-.lyrics p{margin:0 0 14px;font:17px/1.75 Georgia,"Times New Roman",serif;white-space:pre-wrap;color:#3d3d30}
-.top{position:fixed;right:16px;bottom:16px;width:46px;height:46px;border:1px solid #e5d1ae;border-radius:50%;background:#fffaf0;color:#76552e;font-size:22px;box-shadow:0 4px 16px #00000018;cursor:pointer;z-index:5}
-.music-backdrop{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;opacity:.7}
-.instrument{position:absolute;filter:drop-shadow(0 12px 10px #77552b12)}
-.guitar-art{width:clamp(110px,21vw,230px);height:auto;left:-18px;top:7%;transform:rotate(-7deg);opacity:.64}
-.piano-art{width:clamp(190px,32vw,370px);height:auto;right:-90px;top:-30px;opacity:.52}
-.note{position:absolute;color:#a77b42;font-family:Georgia,serif;opacity:.45;line-height:1}
-.note-one{font-size:76px;right:6%;top:28%}.note-two{font-size:58px;left:4%;top:57%}.note-three{font-size:82px;right:2%;bottom:9%}
-.band-stage{position:relative;isolation:isolate;height:180px;margin:0 0 20px;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#f5e7cc 0%,#e7d1a9 58%,#8c7049 59%,#6e5637 100%);border:1px solid #d4b98c}
-.band-stage:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,#fff5cfaa,transparent 62%);z-index:-1}
-.band-stage .stage-lights{position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,#fff7d355 32%,transparent 46%),linear-gradient(250deg,transparent 48%,#fff7d355 60%,transparent 73%);animation:light-sweep 6s ease-in-out infinite alternate}
-.band-member{position:absolute;bottom:24px;width:76px;height:125px;animation:sway 1.7s ease-in-out infinite alternate;transform-origin:50% 100%}
-.band-member .head{position:absolute;top:0;left:24px;width:30px;height:34px;border-radius:50%;background:#5d422b;border:3px solid #8e673d}
-.band-member .body{position:absolute;top:30px;left:14px;width:50px;height:68px;border-radius:20px 20px 8px 8px;background:#6c744c}
-.band-member .arm{position:absolute;top:43px;left:4px;width:65px;height:13px;border-radius:10px;background:#8d6942;transform:rotate(-28deg);transform-origin:90% 50%}
-.band-member .instrument{position:absolute;top:66px;left:15px;width:60px;height:28px;border-radius:50%;background:#b7813f;border:3px solid #6b4927;filter:none}
-.band-member .instrument:after{content:"";position:absolute;left:28px;top:-45px;width:7px;height:76px;background:#6a4b2e;transform:rotate(-35deg);border-radius:4px}
-.band-member.one{left:12%;animation-delay:-.4s}.band-member.two{left:39%;transform:scale(1.12);animation-delay:-1.1s}.band-member.three{right:13%;animation-delay:-.8s}
-.band-member.two .body{background:#a66c38}.band-member.three .body{background:#68744d}
-.band-member.two .arm{animation:drum .48s ease-in-out infinite alternate;transform-origin:10% 50%}
-.band-member.three .instrument{width:75px;height:44px;top:55px;border-radius:10px;background:repeating-linear-gradient(90deg,#8d6a3e 0 8px,#d8b77e 8px 10px)}
-.band-note{position:absolute;color:#95672f;font:30px Georgia,serif;animation:float-note 3.2s ease-in-out infinite}.band-note.n1{left:25%;top:18%}.band-note.n2{right:25%;top:13%;animation-delay:-1.3s}.band-note.n3{left:58%;top:35%;animation-delay:-2s}
-.band-stage .stage-label{position:absolute;bottom:7px;left:0;right:0;text-align:center;color:#fff5dc;font:10px/1.3 system-ui,sans-serif;letter-spacing:.22em;text-shadow:0 1px 3px #3d2c18}
-@keyframes sway{from{translate:0 0;rotate:-3deg}to{translate:0 -4px;rotate:3deg}}
-@keyframes drum{from{rotate:-35deg}to{rotate:35deg}}
-@keyframes float-note{0%,100%{transform:translateY(8px) rotate(-8deg);opacity:.35}50%{transform:translateY(-12px) rotate(8deg);opacity:.9}}
-@keyframes light-sweep{from{transform:translateX(-12%)}to{transform:translateX(12%)}}
-@media(min-width:700px){.wrap{padding-top:32px}.song-list{grid-template-columns:1fr 1fr}.song-card{padding:30px 34px}.guitar-art{left:1%;top:10%}.piano-art{right:-40px}}
-@media(max-width:520px){.wrap{padding:12px 12px 40px}.club-header{padding:20px 15px 17px}.brand-title{font-size:clamp(37px,11vw,55px)}.club-label{margin-bottom:15px}.club-label span{width:28px}.club-header h1{font-size:clamp(32px,9vw,45px)}.soundwave{height:43px}.soundwave span:nth-child(4){height:42px}.songs-index{font-size:11px}.song-btn{grid-template-columns:48px minmax(0,1fr) 18px;column-gap:11px;padding:16px 13px}.num{width:48px;height:48px;font-size:18px}.guitar-art{left:-45px;opacity:.38}.piano-art{right:-130px;opacity:.34}.note-one{right:3%;top:30%;font-size:52px}.band-stage{height:150px}.band-member{transform:scale(.82);transform-origin:bottom center}.band-member.two{transform:scale(.94);left:34%}.band-member.three{right:5%}}
-@media(prefers-reduced-motion:reduce){.band-stage *,body:before{animation:none!important}}
+:root{--paper:#fbf3df;--ink:#193b32;--orange:#d94c2e;--line:#c4b698}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{border-bottom:1px solid var(--line);padding:18px max(20px,calc((100vw - 1120px)/2));display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{letter-spacing:2px;font-weight:900;font-size:18px}
+.tag{font-size:11px;text-transform:uppercase;letter-spacing:2px}
+main{max-width:1160px;margin:auto;padding:40px 20px}
+.layout{display:grid;grid-template-columns:1.1fr 1fr;gap:65px;align-items:start}
+.eyebrow{color:var(--orange);font-size:12px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
+h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(48px,7vw,83px);line-height:1.02;letter-spacing:-3px;margin:20px 0}
+h1 em{color:var(--orange)}
+h2{font:32px Georgia,serif;margin:0 0 8px}
+p{margin:12px 0}
+.sub{max-width:440px;font-size:18px}
+.cassette{margin:35px 0 25px;background:#24483d;color:var(--paper);border-radius:18px;padding:24px;max-width:430px;transform:rotate(-3deg);box-shadow:8px 10px 0 #d9cbb0}
+.label{border-radius:9px;background:#e6aa55;color:#163c32;padding:15px;font-weight:900;letter-spacing:2px}
+.reels{display:flex;align-items:center;justify-content:space-around;background:var(--paper);margin-top:15px;border-radius:24px;height:70px}
+.reel{width:45px;height:45px;border:9px dashed var(--ink);border-radius:50%}
+.track{height:6px;width:95px;background:var(--orange)}
+.stats{display:flex;gap:24px;flex-wrap:wrap;margin:25px 0}
+.stats strong{display:block;font-size:30px}
+.muted,small{color:#58645a;font-size:13px}
+.card{background:#fffaf0;border:1px solid var(--line);border-radius:18px;padding:27px;box-shadow:0 8px 0 #e9dfc8}
+.pill{display:inline-block;border:1px solid currentColor;border-radius:30px;padding:5px 12px;font-size:12px;font-weight:700}
+.row{display:flex;gap:14px}
+.row>*{flex:1;min-width:0}
+label{display:block;font-size:13px;font-weight:700;margin:19px 0 6px}
+input,select,textarea{font:inherit;width:100%;padding:12px;border:1px solid #b9b7a6;border-radius:8px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid #d89343;outline-offset:2px}
+button,.button{font:700 15px system-ui;cursor:pointer;border:0;border-radius:8px;padding:15px 18px;background:var(--orange);color:white;text-decoration:none;display:inline-block;text-align:center}
+button:disabled{opacity:.5;cursor:wait}
+.wide{width:100%;margin-top:20px}
+.secondary{background:#e6e8d9;color:var(--ink)}
+.total{border-top:1px dashed var(--line);margin-top:23px;padding-top:16px;display:flex;justify-content:space-between;align-items:center}
+.total strong{font-size:30px}
+.note{padding:13px;background:#f4e8c8;border-radius:8px;font-size:13px}
+.hidden{display:none!important}
+.error{background:#fce6df;color:#8d2d18;padding:14px;border-radius:8px;overflow-wrap:anywhere}
+.success{background:#e2ecd7;padding:14px;border-radius:8px}
+.code{font:14px ui-monospace,monospace;overflow-wrap:anywhere;background:#f1ead9;padding:12px;border-radius:6px;user-select:all}
+.ticket{border:2px dashed var(--ink);padding:20px;border-radius:10px;margin:18px 0;break-inside:avoid}
+.ticket .code{font-size:12px}
+.details{margin-top:28px;border-top:1px solid var(--line);padding-top:20px}
+summary{cursor:pointer;font-weight:700}
+footer{max-width:1120px;margin:30px auto;padding:25px 20px;border-top:1px solid var(--line);font-size:12px;display:flex;justify-content:space-between;gap:20px}
+#admin{max-width:850px;margin:auto}
+article.booking{border-bottom:1px solid var(--line);padding:20px 0}
+article button{margin:10px 10px 0 0}
+.trap{position:absolute;left:-9999px}
+#live{position:sticky;top:8px;z-index:9;margin:0 auto 15px;max-width:1120px}
+nav button{padding:8px 12px;font-size:12px;background:transparent;color:var(--ink);border:1px solid var(--line)}
+body{background:#f7f1e5;color:#193b32}
+header{background:#fbf3df;border-color:#d8c9aa}
+.layout{grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.hero{max-width:530px;padding-top:16px}
+.card{color:var(--ink);background:#fffaf0;box-shadow:0 12px 35px rgba(25,59,50,.10);border-color:#d6c4a0}
+footer{color:var(--ink)}
+.ticket-counters{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:18px 0 8px;max-width:390px}
+.ticket-counters>div{background:#f4e8c8;border:1px solid #d9c9a6;border-radius:10px;padding:12px}
+.ticket-counters strong{display:block;font-size:28px;line-height:1.2}
+.ticket-counters small{display:block;margin-top:5px;line-height:1.35}
+@media(max-width:760px){
+ main{padding-top:25px}
+ .layout{grid-template-columns:1fr;gap:22px}
+ h1{font-size:58px}
+ .hero{max-width:none;padding-top:0}
+ .hero h1{font-size:56px}
+ .card{padding:21px;border-radius:12px}
+ .stats{margin:15px 0}
+ .sub{font-size:16px}
+ header .tag{display:none}
+}
+@media(max-width:380px){.ticket-counters{gap:8px}.ticket-counters>div{padding:9px}.ticket-counters strong{font-size:24px}}
+@media print{
+ header,footer,.hero,#formCard,#live,.noPrint{display:none!important}
+ .layout{display:block}
+ main{padding:0}
+ .card{border:0;box-shadow:none}
+ .ticket{page-break-inside:avoid}
+ body{background:white}
+}
 </style>
 </head>
 <body>
-<div class="music-backdrop" aria-hidden="true">
-  <svg class="instrument guitar-art" viewBox="0 0 220 620" xmlns="http://www.w3.org/2000/svg">
-    <g fill="none" stroke="#8b6536" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M105 30 L143 44 L128 220 C163 246 176 285 155 327 C139 360 106 376 79 357 C39 369 8 343 13 302 C16 269 41 246 75 237 Z" fill="#c69a5d" fill-opacity=".55" stroke-width="3"/>
-      <path d="M104 31 L144 44 L159 10 L119 0 Z" fill="#9a6c37" fill-opacity=".6" stroke-width="3"/>
-      <ellipse cx="90" cy="304" rx="31" ry="35" fill="#493d2b" fill-opacity=".85" stroke-width="3"/>
-      <ellipse cx="90" cy="304" rx="22" ry="26" stroke="#e2c48e" stroke-width="3"/>
-      <path d="M112 20 L92 282 M120 22 L100 282 M128 25 L108 282 M136 28 L116 282" stroke="#f7e6c6" stroke-width="1.4"/>
-      <path d="M100 78 L145 91 M96 116 L141 129 M92 154 L137 167 M88 192 L133 205 M82 230 L127 243" stroke="#5c472d" stroke-width="2"/>
-    </g>
-  </svg>
-  <svg class="instrument piano-art" viewBox="0 0 340 230" xmlns="http://www.w3.org/2000/svg">
-    <g transform="rotate(-16 170 115)" stroke="#8b6536" stroke-width="3" stroke-linejoin="round">
-      <rect x="12" y="32" width="316" height="164" rx="16" fill="#b88b4f" fill-opacity=".34"/>
-      <g fill="#fff9ed">
-        <rect x="27" y="47" width="38" height="132" rx="3"/><rect x="67" y="47" width="38" height="132" rx="3"/><rect x="107" y="47" width="38" height="132" rx="3"/><rect x="147" y="47" width="38" height="132" rx="3"/><rect x="187" y="47" width="38" height="132" rx="3"/><rect x="227" y="47" width="38" height="132" rx="3"/><rect x="267" y="47" width="38" height="132" rx="3"/>
-      </g>
-      <g fill="#504333" stroke="#504333">
-        <rect x="54" y="47" width="23" height="82" rx="3"/><rect x="94" y="47" width="23" height="82" rx="3"/><rect x="174" y="47" width="23" height="82" rx="3"/><rect x="214" y="47" width="23" height="82" rx="3"/><rect x="254" y="47" width="23" height="82" rx="3"/>
-      </g>
-    </g>
-  </svg>
-  <span class="note note-one">♪</span><span class="note note-two">♫</span><span class="note note-three">♬</span>
-</div>
-<div class="wrap">
-  <div id="home">
-    <header class="club-header">
-  <div class="soundwave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-  <div class="brand-title" lang="te">ఋతురాగాలు</div>
-  <div class="club-label"><span></span>CULTURAL CLUB<span></span></div>
-  <h1>JAMMING<br class="mobile-break"> SESSION</h1>
-  <div class="title-divider"><span></span><b>♥</b><span></span></div>
-  <div class="songs-index">S O N G S&nbsp;&nbsp; I N D E X</div>
-  <div class="sub">31 songs • Tap a song to open the lyrics</div>
-  <input id="search" class="search" type="search" placeholder="Search song or movie…" autocomplete="off">
+  <iframe
+  id="rpcBridge"
+  title="Booking connection"
+  style="display:none;width:0;height:0;border:0"
+  aria-hidden="true">
+</iframe>
+<header>
+  <div>
+    <div class="brand">RUTHURAGALU</div>
+    <div class="tag">Where every season has a song</div>
+  </div>
+  <nav>
+    <button id="bookNav">Book tickets</button>
+    <button id="adminNav">Organizer</button>
+  </nav>
 </header>
-    <main id="songList" class="song-list"></main>
+
+<main>
+  <div id="live" role="status" aria-live="polite"></div>
+
+  <div id="publicView" class="layout">
+    <section class="hero">
+      <div class="eyebrow">CHIRALA BEACH SPECIAL</div>
+      <h1><em>TIDE</em><br>&amp; TUNES</h1>
+      <h2 style="font-size:24px;color:#d94c2e;margin:12px 0">WHERE CHRISTMAS MEETS THE COAST</h2>
+      <p class="sub" style="font-weight:800">CHIRALA'S FIRST &amp; BIGGEST-EVER BEACH JAMMING</p>
+      <p class="muted">Let’s meet where the sea meets the sand.</p>
+      <p class="muted">Friday, 25 December 2026<br>Chirala</p>
+      <p style="margin-top:22px;font-weight:700">
+        IN COLLABORATION WITH<br>
+        <span style="font-size:21px;color:#d94c2e">VENNALA RESORTS</span>
+      </p>
+      <p>
+        <a href="https://www.instagram.com/ruthuragalu_vij/" target="_blank" rel="noopener" style="color:inherit">@ruthuragalu_vij ↗</a>
+      </p>
+    </section>
+
+    <section>
+      <div id="formCard" class="card">
+        <span class="pill" id="availability">Checking availability…</span>
+        <div class="ticket-counters" aria-label="Live ticket availability">
+          <div>
+            <strong id="earlyRemaining">—</strong>
+            <small>FIRST WAVE OFFER left (of 20) · ₹475</small>
+          </div>
+        </div>
+
+        <h2 style="margin-top:20px">Your next good memory.</h2>
+        <p class="muted">Reserve your tickets, pay via UPI, then submit your payment reference for verification.</p>
+
+        <form id="bookingForm">
+          <label for="name">Booking name</label>
+          <input id="name" name="name" autocomplete="name" maxlength="80" minlength="2" required>
+
+          <label for="phone">WhatsApp mobile number</label>
+          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit Indian mobile" required>
+
+          <label for="email">Email <span class="muted">(optional)</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="120">
+
+          <div class="row">
+            <div>
+              <label for="quantity">Number of tickets</label>
+              <select id="quantity" name="quantity"></select>
+            </div>
+            <div>
+              <label>Ticket tier</label>
+              <div id="tier" style="padding-top:12px">—</div>
+            </div>
+          </div>
+
+          <div class="trap" aria-hidden="true">
+            <label>Website<input name="website" tabindex="-1" autocomplete="off"></label>
+          </div>
+
+          <div class="total">
+            <span>Total</span>
+            <strong id="total">—</strong>
+          </div>
+
+          <p class="note">FIRST WAVE OFFER – ₹475 for the first 20 tickets. Once these are sold out, regular tickets will be ₹500. Catch the first wave. Join the music.</p>
+
+          <label style="display:flex;gap:10px;align-items:start">
+            <input type="checkbox" required style="width:auto;margin-top:4px">
+            <span>I understand payment is manually verified. A reservation is not an entry ticket. My booking details will be saved for event administration.</span>
+          </label>
+
+          <button class="wide" id="reserve" disabled>Reserve &amp; continue to payment →</button>
+        </form>
+
+        <details class="details">
+          <summary>Already booked? Resume here</summary>
+          <form id="resumeForm">
+            <label for="resumeId">Booking ID</label>
+            <input id="resumeId" required>
+            <label for="resumeKey">Private booking key</label>
+            <input id="resumeKey" type="password" required>
+            <button class="wide secondary">View booking / tickets</button>
+          </form>
+        </details>
+      </div>
+      <div id="bookingCard" class="card hidden"></div>
+    </section>
   </div>
 
-  <div id="songView" class="song-view">
-    <button class="back" onclick="showHome()">← All songs</button>
-    <article class="song-card">
-      <div class="band-stage" aria-label="Animated illustration of a three-person music band" role="img">
-  <div class="stage-lights"></div>
-  <div class="band-member one"><span class="head"></span><span class="body"></span><span class="arm"></span><span class="instrument"></span></div>
-  <div class="band-member two"><span class="head"></span><span class="body"></span><span class="arm"></span><span class="instrument"></span></div>
-  <div class="band-member three"><span class="head"></span><span class="body"></span><span class="arm"></span><span class="instrument"></span></div>
-  <span class="band-note n1">♪</span><span class="band-note n2">♫</span><span class="band-note n3">♬</span>
-  <div class="stage-label">RUTHURAGALU • JAMMING SESSION</div>
-</div>
-      <h2 id="viewTitle"></h2>
-      <div id="viewMovie" class="movie-title"></div>
-      <div id="lyrics" class="lyrics"></div>
-    </article>
-  </div>
-</div>
-<button class="top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+  <section id="admin" class="hidden">
+    <div class="card">
+      <span class="eyebrow">Organizer desk</span>
+      <h2>Payments &amp; entry.</h2>
+      <p class="muted">Keep the organizer key private. Verify each credit in your bank / UPI transaction history before approval.</p>
+      <form id="adminLogin">
+        <label for="adminKey">Organizer key</label>
+        <input id="adminKey" type="password" autocomplete="off" required>
+        <button class="wide">Unlock organizer desk</button>
+      </form>
+      <div id="adminDesk" class="hidden">
+        <button id="refreshAdmin" class="secondary">Refresh bookings</button>
+        <button id="logoutAdmin" class="secondary">Lock desk</button>
+        <h3>Entry verification</h3>
+        <form id="entryForm">
+          <label for="ticketCode">Ticket code, booking ID or customer name</label>
+          <input id="ticketCode" required autocapitalize="characters" autocomplete="off" placeholder="RG-7K4M9P, customer name or older ticket code" minlength="2" maxlength="80">
+          <button class="wide">Find booking / tickets</button>
+        </form>
+        <div id="entryResult" role="status"></div>
+        <div id="adminRows"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>RUTHURAGALU CULTURAL CLUB<br>Manual payment approval. One group code per booking. Entry counts tracked.</span>
+  <span>Where every season has a song.</span>
+</footer>
 
 <script>
-const songs = [{"no": "01", "title": "176 Beach House Lo", "movie": "OY!", "lyrics": ["176 Beach house lo prema devatha", "Yellow chudidaar white chunni tho", "Doche naa yeda oy oy antu casual ga pilicheroo", "Oy oy 20 saarlu kallo kalisero oy oy empty gunde ninda nilichero", "Oy oo oo..", "Love at 1st sight naalo kaligee love at 1st sight nannu kadipee", "Love at 1st sight naake dorikee love at 1st sightnannu korikee", "Nuta debhai aaru (176) beach house lo prema devatha", "Rupamlona beautiful chethallona dutyful", "Maatallona fundamental annitlona capable", "Andarlona careful antheleni sentimental", "Cinemalo meriseti thaara citylona dorakadu raa", "Nijangaane thagilenu thaara vizaaguu nagarapu chivarana", "Jhal jhal jarige love at 1st sight chill kaligee", "Love at 1st sight pal pal perigee love at 1st sight paikedigeee", "Hey hey..", "Dabbantene ellergy bhakthantene energy", "Nammutundi numerology inti mundu nursery", "Antaneedu allari oppukodu humorology", "Oo..undaalsindi thana borderlo cheraalsindi militarylo", "Edo undi strong thing thanalo laagindi manasunu chitikelo", "Some sambaramee", "Love at 1st sight wah varamee", "Love at 1st sight oo oo kshanamee love at 1st sight oo yugamee", "176 Beach house lo prema devatha yellow chudidaar", "White chunni thodoche naa yeda", "Oy oy antu casual ga pilicheroo oy oy 20 saarlu kallo kalisero", "Oy oy empty gunde ninda nilichero oy oo oo..", "Love at 1st sightnaalo kaligee  love at 1st sight nannu kadipee", "Love at 1st sightnaake dorikee love at 1st sight nannu korikee", "176 Beach house lo prema dhevatha"]}, {"no": "02", "title": "Monna Kanipinchav", "movie": "Surya s/o Krishnan", "lyrics": ["Surya s/o krishnan — monna kanipinchav", "Monna kanipinchavu, maimarachi poyanu", "Andaalato nannu, thutlu podicheshave", "Ennaenni nallaina, nee jaada padaleka", "Endendu vetikaanu kaalame vrudha aayane", "Paruvaala nee vennela kanaleni na vedana", "Ee podde na taodu vachhe ila", "Ooranta chusela oudam jata ee podde na taodu vachhey ila", "Ooranta chusela oudam jata", "Monna kanipinchavu, maimarachi poyanu", "Andaalato nannu, thutlu podicheshave", "Ennaenni nallaina, nee jaada padaleka", "Endendu vetikaanu kaalame vrudha aayane", "Trasulo ninne petti thukaaniki puttadi pedite", "Thulaabharam tugedi preyasi ke", "Mukham chusi palike vela toli prema chusina nenu", "Hattukoka potana andagada o..", "Needa vole venbadi untathoduga cheli", "Poga vole paruguna vastaapakkane cheli", "Vedukalu kalalu renduventa o cheli", "Monna kanipinchavu, maimarachi poyanu", "Andaalato nannu, thutlu podicheshave", "Ennaenni nallaina, nee jaada padaleka", "Endendu vetikaanu kaalame vrudha aayane", "Kadali nela ponge andam alalu vachhi taake teeram", "Manasu terukontunde ee velalo", "Tala valache yedame chale vellu vellu kalipeshave", "Pedaviki pedaviki dhuram enduke", "Pagata kalalu kanna ninnu kulukulekaneyyi", "Hrudayamanta ninne kanna darike rakane", "Nuvvvu leka naku ledu lokamannade", "Monna kanipinchaavuvu, maimarachi poyanu", "Andaalato nannu, thutlu podicheshave", "Ennaenni nallaina, nee jaada padaleka", "Endendhu vetikaanu kaalame vrudha aayene", "Paruvaala nee vennela kanaleni na vedhana", "Ee podde na thodu vachhe ila Ooranta choosela, oudam jata", "Ee podde na thodu vachhe ila Ooranta chusela, oudam jata"]}, {"no": "03", "title": "Rooba Rooba", "movie": "Orange", "lyrics": ["Rooba rooba", "Rooba! rooba!", "Hey! rooba! rooba! roopam choosthe haay rabba", "Touba toubaa hey! touba toubaa thu he meri mehabooba", "Ayyayyayyo e maayo nee venta tharumuthiondhi", "Unnattundi nannaedho upesthonde", "Santhoshamlo ee nimisham pichekkinattu undhe", "Rooba roobaa roooo", "Rooba! rooba!", "Hey! rooba! rooba! roopam choosthe haay rabba", "Touba toubaa hey! touba toubaa thu he meri mehabooba", "Inchu dhoorame addunna ela vundagala mantundhe", "Nenu thaakamani thondhara chese naa madhe", "Konte chethale chesthunna thanem chesina kaadhanadhe", "Entha sepu kalisunna aashe theeradhe", "Oo ee aanandhamlo sadhaa undaalanundhe", "Aa maikamlone madhe ooreguthondhe", "Neetho saage ee payanam aagenaa? ika e nimisham", "Rooba! rooba!", "Hey! rooba! rooba! roopam choosthe haay rabba", "Touba toubaa hey! touba toubaa thu he meri mehabooba", "Rekkalochi nattuntundhe madhe thelipothuntundhe", "Reyi pagalu maatlaadestunna chaalidhe", "Navvu naaku thega nachhindhe nadustunna kala nachhindhe", "Ninnu veedi yevaipuku aduge saagadhe", "Oo nuvvemantunnaa vinaalanipisthu vundhe", "Roju nee oosi kalalle panchuthondhe", "Neetho unte santhosham kaadhaa nithyam naa sontham", "Rooba! rooba!", "Hey! rooba! rooba! roopam choosthe haay rabba", "Touba toubaa hey! touba toubaa thu he meri mehabooba", "Ayyayyayyo e maayo nee venta tharumuthiondhi", "Unnattundi nannaedho upesthonde", "Santhoshamlo ee nimisham pichekkinattu undhe", "Rooba roobaa roooo"]}, {"no": "04", "title": "O Kaumari", "movie": "Aparichithudu", "lyrics": ["Kumari", "Kumari na preme bekki mukki bakka sikkene", "Kumari na gunde guppi roppi krungusunnade", "Kumari na matala kadali mandi endene", "Kumari na preme bekki mukki bakka sikkene", "Kumari na gunde guppi roppi krungusunnade", "Kumari na matala kadali mandi endene", "Ne odipoya nanukuntane na premanu kastha vaida vesthine", "Rakumari sukumari na manasoka virinadi virulalo alajadi", "Kumari na preme bekki mukki bakka sikkene", "Kumari na gunde guppi roppi krungusunnade", "Kumari na matala kadali mandi endene", "Tholi prema ante penu bharama idi kanupu rani nindu garbhama oh", "Prema guttu dasthe baruvopaleka oopiri agada oorvasi", "Premani thelipi kadani ante preme sachipoda preyasi", "Premalekhatho ayina madilo unnadi poorthiga seppalemu kade", "Nuvu kallu moosukunte premanu thelipe veroka margam lede", "Kumari kumari ah ah ah", "Prema bhashe rani moogavadine", "Vadi povuchunna ita choodava", "Dosili ninda poovulu nindi guvvala kosam yethikina", "Puvvala nosagi poojanu sesi korika aduguta marisina", "Aa devudikanna balamagu vadu veroka unnadule", "Kallani choosi valapunu thelipe dhairyam galavadu athade athade", "O kumari na preme bhekki mukki bakka sikkene", "Kumari na gunde guppi roppi krungusunnade", "Kumari naa maatala kadali mandi endene ye ah oh ye", "Kumari na preme bekki mukki bakka sikkene", "Kumari na gunde guppi roppi krungusunnade", "Kumari na matala kadali mandi endene", "Ne odipoya nanukuntane na premanu kastha vaida vesthine", "Rakumari sukumari na manasoka virinadi virulalo alajadi"]}, {"no": "05", "title": "Chitti", "movie": "Jathi Rathnalu", "lyrics": ["Chitti nee navvante… lakshmi patase", "Fattumani pelindhaa… naa gunde khallaase", "Atta nuv girraa girraa… melikal thirige aa oosenuvvu", "Naaku settayyaavani… signal ichhe breaking news-ye", "Vachhesaave line loki… vachhesaave", "Chimmacheekatikunna zindagilona… flood lightesaave", "Hattheri nachhesaave…masthugaa nachhesaave", "Black & white local gaani…lokamlona rangulu poosaave", "Chitti naa bul bul chitti…chitti naa chul bul chitti", "Naa rendu buggalu patti…muddhulu pettaave", "Chitti naa zil zil chitti…chittee, naa redbull chitti", "Naa facebook lo… laksha like-lu kottaave", "Yuddhamemi jaragale…sumolevi assalegarale", "Chitikelo alaa chinna navvutho…pachhajenda choopinchinaave", "Madam elizabeth… nee range ayinaa thaadu bongaram leni…", "Aawaaraa nene ayinaa mass gaadi manasuke otesaave…", "Bungalow nundi basthiki flightesaave theen maar chinnodini…", "Dj steppulu aadisthive naseeb bad unnonni… nawab chesesthive", "Athiloka sundarivi nuvvu… afterall oo tappori nenu google map ayi…", "Nee gundeku cheristhive", "Arere ichhesaave… dillu naaku ichhesaave", "Mirchi bajji laanti life-la… nuvvu onion esaave", "Arere gichhesaave… love tattoo guchhesaave", "Masthu masthu biryanilo… nimbu chekkai hulchul chesaave", "Chitti naa bul bul chitti… chitti naa chul bul chitti", "Naa rendu buggalu patti…muddhulu pettaave", "Chitti naa zil zil chitti… chittee, naa redbull chitti", "Naa facebook lo… laksha like-lu kottaave"]}, {"no": "06", "title": "Kontechuputho", "movie": "Anthapuram", "lyrics": ["Konte chooputho nee konte chooputho", "Naa manasu mellagaa challagaa dochaave..", "Chinni navvutho okka chilipi navvutho", "Yedo maayajesi anthalone mounamelane..", "Konte chooputho nee konte chooputho", "Naa manasu mellagaa challagaa dochaave..", "Chinni navvutho okka chilipi navvutho yedo", "Maayajesi anthalone mounamelane..", "Maataraani mounam manase thelipe..", "Yeda chaatumaatu gaanam kanule kalipe eevela..", "Kallo raase nee kallo raase  okka chinni kavitha premenemo..", "Adi chadivinappudu naa pedavi chappudu tholipaate naalo palikinadi..", "Pagale reyaina yugame kshanamaina kaalam neethoti karagani..", "Andani jaabilli andina eevela ee doora dooraalu tharagani..", "Odilo vaalaalanunnadi..voddani siggaaputhunnadi..", "Thadabadu gundelalo momaatamidi..", "Konte chooputho nee konte chooputho", "Naa manasu mellagaa challagaa dochaave..", "Chinni navvutho okka chilipi navvutho", "Yedo maayajesi anthalone mounamelane..", "Kallalo nidrinchi kalane mudrinchi madilo dooraavu chilipiga..", "Ninne aasinchi ninne swaasinchi neeve nenantu thelupana..", "Choopulu ninne pilichene.. naa oopiri neekai nilichene..", "Chaavuku bhayapadane nuvvunte chentha..", "Kallo raase nee kallo raase okka chinni kavitha premenemo..", "Adi chadivinappudu naa pedavi chappudu tholipaate naalo palikinadi..", "Maataraani mounam manase thelipe.", ".Yeda chaatumaatu gaanam kanule kalipe eevela..", "Konte chooputho nee konte chooputho", "Naa manasu mellagaa challagaa dochaave..", "Chinni navvutho okka chilipi navvutho", "Yedo maayajesi anthalone mounamelane."]}, {"no": "07", "title": "Ramachakani Seetha Ki", "movie": "Godavari", "lyrics": ["Neela gaganaa ghanavichalanaa", "Dharanijaa sree ramana", "Madhura vadanaa nalina", "Nayanaa manavi vinaraa raamaa", "Raama chakkani seetaki aracheta gorinta", "Inta chakkani chukkaki inkevaru mogudanta", "Rama chakkani seetaki…", "Uduta veepuna velu vidichina pudami alludu raamude", "Edama chetatanu sivimi villunu ettina raamude", "Ettagaladaa seeta jadanutaali katte velalo", "Raama chakkani seetaki..", "Erra jaabili cheyi gilli raamudedani adugutunte", "Choodaledani pedavi cheppe cheppalemani kanulu cheppe", "Nallapoosainaadu devudu nallani raghuramudu", "Raama chakkani seetaki..", "Chukkanadigaa dikkunadigaa chemmagillina choopunadigaa", "Neeru pongina kanulalona neeti terale adduniliche", "Choosukommani manasu telipe manasu maatalu kaadugaa", "Raama chakkani seetaki aracheta gorinta", "Inta chakkani chukkaki inkevaru mogudanta", "Rama chakkani seetaki", "Induvadana kundaradanaa", "Mandagamanaa bhaamaa", "Eduvalana induvadana", "Inta madanaaa prema?"]}, {"no": "08", "title": "Hello Guru", "movie": "Nirnayam", "lyrics": ["Hello guru prema kosameroi jeevitham", "Magaaditho aadadaanikelaa pourusham", "Preminchaanu deenne… kaadantondi nanne", "Maha maha sundarangule pondaleni vaadini", "Aarni…", "Hello guru prema kosameroi jeevitham", "Magaaditho aadadaanikelaa pourusham", "Ungaraala juttuvaadni voddu podugu vunnavadni", "Chaduvu sandhya galginodni chowka bheramaa", "Goppa inti kurravadni akkineni antatodni", "Kori ninnu korukunte pedda neramaa", "Naa kanna neekunna taakeedu yentammaa", "Naa yetthu naa baruvu nee kanna morammaa", "Nennante kaadanna ladiese leramma", "Naakante preminche monagaadu yevadammaa", "I love you darling because you are charming", "Yelagola nuvvu dakkite lakku chikkinatte…Why not ?", "Hello guru prema kosameroi jeevitham", "Magaaditho aadadaanikelaa pourusham", "Preminchaanu deenne… kaadantondi nanne", "Maha maha sundarangule pondaleni vaadini… Ya… ya…", "Hello guru prema kosameroi jeevitham", "Magaaditho aadadaanikelaa pourusham", "Kattukunte ninne tappa kattukone kattukonu", "Ottu pettukuntinamma bettu cheyake", "Allibilli gaaradeelu chellavinka chinnadaana", "Allukove nannu neevu malle teegalaa", "Nee chete paadistaa love songlu duetlu", "Naa chetto tinipista mana pelli bobbatlu", "Aha naa pellantaa oho naa pellantaa", "Abhimanyudu sasirekha andaala jantantaa", "Acha maine pyar kiya luccha kaam nahi kiya", "Ami tumi telakunte ninu levadeesku pota…Are you ready?", "Hello guru prema kosameroi jeevitham", "Magaaditho aadadaanikelaa pourusham", "Preminchaanu deenne… kaadantondi nanne", "Maha maha sundarangule pondaleni vaadini…Aarni", "Hello guru prema kosameroi jeevitham", "Magaaditho aadadaanikelaa pourusham"]}, {"no": "09", "title": "Nuvunte Na Jathaga", "movie": "I - Manoharudu", "lyrics": ["Veeche chirugaalini velivestha", "Ho paare nadhini aaviri chestha", "Nenunna nelantha maayam chestha", "Lene ledhe avasarame nuvve naaku priyavarame", "Nuvvunte naa jathaga nenunta upiriga", "Nuvvunte naa jathagaa nenuntaa oopiriga", "Nuvunte naa jathaga nenunta upiriga", "Nuvvunte naa jathaga naa jathaga nenunta upiriga", "Nuvvunte naa jathaga nenunta oopiriga", "Nuvunte naa jathaga nenunta upiriga", "Nuvvaina nammavuga cheliya nenevarantu", "Yevaru gurthincharuga naa premavu nuvvantu", "Nee kosam ee lokam bahumaanam chesestha", "Nuvuleni lokam lo nannu nene bali chestha", "Nuvvunte naa jathaga", "Premaku ardham edhantye ninnu nanne choopistha", "Addosthe aa premaina naa chethulatho narikestha", "Soodhi dhaaram saayatho kurulu meesam kuttestha", "Neellanu dhaache kobbarila gundelalo ninnu kappestha", "Aggi pulla anchuna roja pooyuna  puvvullona theni purugulakandhuna", "Mussale thagili mogganai molicha", "Bhoochine chusina papanai bhedhira", "Nuvvunte naa jathaga nenunta upiriga", "Nuvvunte naa jathagaa nenuntaa oopiriga", "Nuvunte naa jathaga nenunta upiriga nenunta upiriga", "Nuvvunte naa jathagaa nenuntaa oopiriga", "Nuvvu leni lokam lo ne brathakalene"]}, {"no": "10", "title": "Greekuveerudu", "movie": "Ninne Pelladathe", "lyrics": ["Greeku veerudu..greeku veerudu..", "Greeku veerudu.. naa raakumaarudu..", "Kallallone inkaa unnaadu..", "Film-star lu cricket veerulu..kallu kutti choose kurraadu..", "Dream-boy..", "Roopu lo chandrudu choopu lo sooryudu..", "Dream-boy..", "Oorani perani jaadani cheppadu..", "Emi cheppanu elaaga cheppanu entha goppavaade naa vaadu..", "Reppa moosinaa etaepu choosinaa kallamundu vaade unnaadu..", "Entho aasagaa undile kalusukovaalani..", "Evvaro vaaditho cheppareedurugaa rammani..", "Greeku veerudu..greeku veerudu.. greeku veerudu..greeku veerudu..", "Nadaka loni theevi choosi simhamainaa chinnabodaa..", "Navvu loni theeru choosi challagaali karigi podaa..", "Style lo vaadantha vaadu ledu..", "Nannu korinaa magaallu evvaru naaku nachhalede..what to do..", "Nenu korinaa ekaika purushudu ikkade ekkado unnaadu..", "Entho……..aasagaa undile kalusukovaalani..", "Enduko……aakali niddaraa undane undade..", "Greeku veerudu..greeku veerudu..", "Greeku veerudu..greeku veerudu..", "Lokamantha ekamainaa lekka cheyanannavaadu..", "Korukunna aadapilla kalla mundu nilavaledu..", "Choosthaa ennaallu daaguthaadu..", "Kanne voohalo vuyyaala looguthoo...", "Entha allarainaa chesthaadu..", "Unnapaatu gaa korukkuthinanu gaa..", "Endukantha dooram untaadu..", "Entho aasagaa undile kalusukovaalani..", "Evvaro vaaditho cheppareedurugaa rammani..", "Greeku veerudu..greeku veerudu..greeku veerudu..greeku veerudu.."]}, {"no": "11", "title": "Chaila Chaila", "movie": "Shankar Dhada MBBS", "lyrics": ["Hey chaila chaila chaila chaila  nenu ventapadda pilla peru laila......", "Hey chaila chaila chaila chaila  nenu ventapadda pilla peru laila", "Hoila hoila hoyale hoiyala nadaka chooste chikubukku raila", "Gulaabilaanti lip choosi  naa pulse rate e perigindi", "Jilebilaanti hip choosi naa heart beat e adirindi", "Paala meegadanti rangu choosi naa raktamanta marigindi", "Naa area lo eppudu leni love area naaku antunkundi", "O maaya o maaya ee prema ante maaya", "Arey gola idi gola idi teeyanaina gola", "O maaya o maaya ee prema ante maaya", "Arey gola idi gola idi teeyanaina gola", "Taravaata yemaindi anna yemainda?", "Aa roju varaku haayiga elapadite ala tirugutu gadipesevaadini", "Kaani aa roju nunchi tirugullu no chance", "Daadagiri no chance only romance..", "Tanni choosinaakane", "Drinking maanesa tellavarujamune jogging e chesa", "Day one dammu kottatam vadilesa day two dummu dulapadam aapesa", "Day three peeka kose kattitone poolu kosi teesukoccha", "Oh ya inti mundare tentu vesa oh ya ontiki andina scentu poosa", "Oh ya manchineella lorry daggara bindikooda baaguchesa", "Aa debbato chinna chirunavvuto face naa vaipu turning icchukundi", "Ademito mari aa navvuto naa manasanta raphaadesindi!!", "O maaya o maaya ee prema ante maay", "Aarey gola idi gola idi teeyanaina gola", "Chaila chaila chaila chaila", "Jeevitamlo denimeeda aasapadani nenu", "Aa ammayi meeda aasalu penchukunnaanuenno kalalu kannaanu", "Aa ammaayi naake sontham anukunnaanu", "Kaani oka roju em jarigindo yemo teleedu aa ammayiki pellaipoyindi", "Kallalona kalalu anni kadhalugaane migilene", "Kanuludaati raanu antu karigipoyene ….mari taravaata yemaindi", "Taravaata... taravaata emoutundi", "Aa marusati roju maa area loki aishwarya vacchindi", "O maaya o maaya ee prema ante maaya", "Arey gola idi gola idi teeyanaina gola", "O maaya o maaya ee prema ante maay", "Aarey gola idi gola idi teeyanaina gola", "Chaila chaila chaila chaila"]}, {"no": "12", "title": "Nijanga Nenena", "movie": "Kotha Bangaru Lokam", "lyrics": ["Nijanga nenena..ila ne jatha lo unna", "Idantha preme na..enno vintalu chustunna.", "Yedalo evaro cheri anni chestunnara", "Venake venake untu ne pai nanne thostunnara", "Hare hare hare hare hare rama mari ila ela vachesindi dheema", "Entho husharuga unnade lo lona yemma", "Hare hare hare hare hare rama mari ila ela vachesindi dheema", "Entho usharuga unnade lo lona yemma", "Nijanga nene na..ila ne jatha lo unna", "Idantha preme na..enno vintalu chustunna", "Ee vayassulo okko kshanam okko vasantham", "Na manassuke prathikshnam nuvve prapancham", "O samudramai anukshanam ponge santosham", "Adugula lona adugulu vestu nadichina dooram entho unna", "Alasata raadu gadachina kaalam enthani nammanu ga", "Nijanga nene na..ila ne jatha lo unna…", "Idantha preme na..enno vintalu chustunna", "Na kale ila nijaluga nilusthu unte", "Na gathalane kavvintalai pilusthu unte", "E varaluga ullasame kurusthu unte….", "Pedaviki chempa tagilina chota", "Paravasamedo todavutunte", "Pagale aina gaganam lona taralu cherenu ga", "Nijanga nene na..ila ne jatha lo unna", "Idantha preme na..enno vintalu chustunna.", "Yedalo evaro cheri anni chestunnara", "Venake venake untu ne pai nanne thostunnara", "Hare hare hare hare hare rama mari ila ela vachesindi dheema", "Entho usharuga unnade lo lona yemma", "Hare hare hare hare hare rama mari ila ela vachesindi dheema", "Entho usharuga unnade lo lona yemma"]}, {"no": "13", "title": "Evarevaaro", "movie": "Animal", "lyrics": ["Evarevaaro, naakedhuraina nuvvu kalisake, modhalaindhe", "Melakuvalo oh, kalila thochi marujanmedho, modhalaindhe", "Emo em chesthunnanom,", "Inka emem chesthano chesthu emaipothano mari", "Evarevaaro, naakedhuraina nuvvu kalisake , modhalaindhe", "Melakuvalo oh, kalila thochi marujanmedho oh, modhalaindhe", "Prapancham theleedhe, jathai nuvvu unte", "Pramadham anedhe ite radhe", "Samudhralakanna sogasentha lothe", "Ela eedhuthunna munchesthundhe", "Kalchuthu unnadhe, kougile kolimila", "Idhi varaku, manasuku leni paravasamedho modhalaindhe", "Melakuvalo oh, kalila thochi marujanmedho, modhalaindhe", "Emo em chesthunnanom, inka emem chesthano", "Chesthu emaipothano mari", "Evarevaaro, naakedhuraina nuvvu kalisake ae, modhalaindhe ae", "Melakuvalo oh, kalila thochi marujanmedho oh, modhalaindhe ae"]}, {"no": "14", "title": "Undiporaadhey", "movie": "Husharu", "lyrics": ["Undiporaadhey… gunde needheley…!", "Hathukoraadhey… gundeke nanney…!", "Ayyo ayyo paadham nelapai aaganannadhi", "Malli malli gaallo meghamai theluthunnadhi", "Andham ammayi aithey neela undhaa annattundhe", "Momaataale vaddhannaaye adagaalante kaugiley", "Undiporaadhey…. gunde needheley…!", "Hathukoraadey…. gundeke nanney….!", "Nisilo shashila ninne choosaka manase murise yegase ala laaga", "Yedho maikamlo neene unnaale naalo nenantu lenule", "Mande yendallo vendi vennelane mundhe nenepudu choodale", "Cheekatlo kooda needalaa neevente nenu undagaa", "Vere janmantu naake yedhukule neetho ee nimisham chaalule", "Andham ammayi aithey neela undhaa annattundhe", "Momaataale vaddhannaaye adagaalante kaugile", "Undiporaadhey… gunde needheley…!", "Hathukoraadey… gundeke nanney…!"]}, {"no": "15", "title": "Yemito", "movie": "Andhala Rakshasi", "lyrics": ["Yemito ivala rekkalochinattu vinthaga", "Aaksamanchu thakuthunna", "Gundene korukkuthinna kallu choosinanthane", "Manassu navve modhatisari", "Em marpidhi yedari yendamavi uppenai munchele", "Kale kadhuga.. neevallane bharinchaleni theepi baadhale…..", "Aagani prayanamai yugaluga sagina o kaalama..", "Nuvve aaguma thane naa chenthanundaga tharamake o dhoorama", "Nuvve leni nenu lenuga lene lenuga..", "Lokanne jayinchina nee prema valla pondhuthunna haayi mundhu odipona", "Jarindhile jallantu vaana chinuku thaki thadisindhilenaalo praname", "Ee badhake premanna maata thakkuvaindhiga", "Gundelo cheravuga uchvasalaga", "Maarake nishvasala neeke nyayama", "Nanne maarchi yerugananthaga nuvvala unnavela", "Ninnallone nindipokala nijam loki raaa…", "Kalalathone kaalayapana nijala jaada neeve antu melakuve kalai choope", "Em marpidhi nee meedha prema puttukoche em cheyanu", "Nuvve cheppava", "Ee badhake premanna maata thakkuvaindhigaa..", "Yemito ivala rekkalochinattu vinthaga", "Aaksamanchu thakuthunna", "Gundene korukkuthinna kallu choosinanthane", "Manassu navve modhatisari", "Em marpidhi yedari yendamavi uppenai munchele", "Kale kadhuga", "Neevallane bharinchaleni theepi baadhale"]}, {"no": "16", "title": "Neno Butterfly", "movie": "Viswanth & Sons", "lyrics": ["Putta mudduga ninne pattukoga", "Chutta bongaramla ninne chuttukoga", "Good morning sooryudalle tatti nidra lepinavu naalo premani", "Green signal icchukove bujji gundeloki welcome antu rammani", "Neno butterfly maara rocket ayi neelo magic-e nannilaa maarchene", "Vaammo what a high rainbow friend-nai nilicha ningipai nee vallane", "Rough ayina nuvvu tough ayina nenu mix aiye kaalam vachindile", "Loose ayindi heart-u slow aindi beatu naa theeru naake nachindile", "Hey rough ayina nuvvu tough ayina nenu mix aiye kaalam vachindile", "Loose aindi heartu slow aindi beatu naa theeru naake nachindile", "Vennelai vendi vennela nindugaa pandu vennela", "Pongene rendu kannula laa… laa… neelaa…", "Manchu bottulaaga unna nenu maaripoye diamond veruga", "Heartbeat kooda speedu maari mogutondi neede peruga", "Singamaa ninnu choosukuntu", "Hey cutie… Single anna status maarcha", "My saadi….Symphony-laa nee maata vintu", "You hottie… Kalallona nee bomma cherchaa", "Neon butterfly maara rocket ayi neelo magic-e nannilaa maarchene", "Vaammo what a high rainbow friend-nai nilichaa ningipai nee vallane", "Rough ayina nuvvu tough ayina nenu mix ayye kaalam vachindile", "Loose aindi heartu slow aindi beatu naa theeru naake nachindile", "Hey rough ayina nuvvu tough ayina nenu mix ayye kaalam vachindile", "Loose ayindi heart-u slow aindi beatu", "Naa theeru naake nachindile"]}, {"no": "17", "title": "Chuttamalle", "movie": "Devara", "lyrics": ["Chuttamalle chuttestandhi thuntari choopu", "Oorike undadhu kasepu", "Asthamaanam nee lokame naa mai marapu", "Chethanaithe nuvve nannapu", "Raa naa niddhara kulaasa nee kala echesa", "Nee kosam vayasu vaakili kaasa", "Raa naa asalu pogesa nee gundeku achesa", "Nee raakaku rangam siddham chesa", "Ahhhhhh…", "Endhuku puttindho puttindhi emo nuvvante mucchatha puttindhi", "Ahhhhhh….", "Pudataane nee pichchi attindhi nee peru pettindhi", "Vayyaaram voni kattindhi goranta pettindhi", "Ahhhhhh….", "Saamiki mukkulo kattindhi chuttamalle chuttestandhi,", "Haa chuttestandhi chuttamalle chuttesthandhe,", "Arere", "Chuttamalle chuttestandhi thuntari choopu", "Oorike undadhu kasepu", "Vambuga melesindhi nee varaala manasiri", "Hathukoleva mari sarasana cheri", "Vaasthuga penchaanitta vandakotla sogasiri", "Aasthiga allesuko kosaree, kosaree", "Chera muddaladhaadi ishtamena nee sannadi", "Muddhuroche muttesukone va ooseru chesaari", "Raa, aye bangaaru necklace-u naa vontiki nachatle", "Nee kaugilitho nannu singaarachu", "Raa, aye vennala jolaali nanu niddhara puchatle", "Naa tippalu konchem aalochinchu", "Ahhhhhh…", "Endhuku puttindho puttindhi emo nuvvante. mucchatha puttindhi", "Ahhhhhh..", "Pudataane nee pichchi attindhi nee peru pettindhi", "Vayyaaram voni kattindhi goranta pettindhi", "Ahhhhhh….", "Saamiki mukkulo kattindhi chuttamalle chuttestandhi,", "Haa chuttestandhi chuttamalle chuttesthandhe,", "Arere", "Chuttamalle chuttestandhi thuntari choopu oorike undadhu kasepu"]}, {"no": "18", "title": "Niluvadam", "movie": "Nuvu Vasta Ante Nenu Voddanatana", "lyrics": ["Niluvadhamu ninu epudaina nuvvu evvaru ani adigena", "Aa chitrame gamanisthuna koththagaa", "Nuvvu vinnadhi nee perayina ninu kaadhani anipinchaina", "Aa sangathi kanipeduthunna vinthagaa", "Nee kannula merise roopam naadhena anukuntunna", "Nee thenela pedhavulu palike teeyadhanam naa perena", "Adhi nuvve ani nuvve cheputhuvunna", "Lalalai….......", "Niluvadhamu ninu epudaina nuvvu evvaru ani adigena", "Aa chitrame gamanisthuna koththagaa", "Ha..prathi adugu thanaku thaane saagindhi nee vaypu naa maata vinnantu", "Nenaappalenanthaga", "Bhayapadaku..adhi nizame vasthondhi ee marpu nee koti chindulni", "Natyaluga marchagaa", "Nanninthaga marchendhuku neekevarricharu hakku", "Nee premane prasninchukoaa nindha nakendhuku", "Lalalai….....", "Niluvadhamu ninu epudaina nuvvu evvaru ani adigena", "Aa chitrame gamanisthuna koththagaa", "Ha..idhivaraku yedhalayaku", "Ye maathramu ledhu horethu ee jorukangaru pettenthaga", "Thadabadaku, nanu adugu cheputhanu pataalu", "Nee lethapadhalu jalapadamayetuga", "Na darine marlinchaga neekendhuku antha pantham", "Manchethilo unte kadhaa preminchatam aanatam", "Lalalai…"]}, {"no": "19", "title": "Monica", "movie": "Coolie", "lyrics": ["Monica bellucci egire vochindi", "Kadale kadham thokkitsunami- ye techindi", "Monica bellucci thagedhe energy", "Adhire andhalunna toofanu le ammadi", "Takkuna chusindho high pulse ye body", "Hoyale chepalake nerpinchuleyy", "Kalake colur vesey jilebi lady", "Saltu touch chesthe sweet avvane", "Monicaaaaaa..", "My dear monica love you monica baby ma monica", "Kichu kichu maa kichhi khichhi maa", "Monicaa...", "Love you monica baby maa monica", "Kichu kichu maa kichhi kichhi maa", "Nazarana pattukova nayagaram vethakava", "Nannu neeve hathukora hathukora", "Oka maatu kalavavaa mathu ekke thiragava", "Paruvale pattuveera pattuveera", "Poye time vasthe edchi aravadhe pooja aatallo", "Innocent kane vaddu", "Sagame kokunte nijamu maatodde paduchu kaalamlo", "Decency lene ledhoy", "Moon eh erupekke andala rani manasu paipaine padabaakilla", "Inume cherukayye boppayi lorry bhasha chey padithe maarenilaa", "Monicaaaaa..", "My dear monica love you monica baby maa monica", "Khichi khichii maa khichi khichi maa", "Monicaa…", "Love you monica baby maa monica", "Khichi khichi maa khichi khichi maa"]}, {"no": "20", "title": "Puuvullo", "movie": "Jeans", "lyrics": ["Puuvullo daagunnaa.. pallento atisayam", "Aa seetakokachilakaa.. olhlento atisayam", "Venuvulo gaalee.. sangeetaale atisayam", "Guruvevvaru lenee.. koyila paate atisayam", "Atisayame achcheruvande.. neeve naa atisayam", "Aa girulu ee tarulu e jharulu lenapudu", "Mundunna premegaa atisayam o..o..", "Padahaaru praayaana paruvamlo", "Andarikee putteti premegaa atisayam", "Puuvullo daagunnaa.. pallento atisayam", "Aa seetakokachilakaa.. olhlento atisayam", "Venuvulo gaalee.. sangeetaale atisayam", "Guruvevvaru lenee.. koyila paate atisayam", "Atisayame achcheruvande.. neeve naa atisayam", "Tarare..e.e.tararaee...tarreera..", "Hooooo...", "Tarare..e.e.tararaee...tarreera..", "Hooooo...", "E vaasana leni kommalapai..", "Suvaasana kaligina poolunnai poola vaasana atisayame", "Aa sandram ichchina meghamlo..", "Oka chitikedaina uppundaa vaana neeru atisayame", "Vidyutte lekundaa.. velaade deepaala..", "Veligeti minugurulu atisayame", "Tanuvuna praanam.. e chotanunnado", "Praanamlona prema.. e chotanunnado", "Aalochiste atisayame", "Aa girulu ee tarulu e jharulu lenapudu", "Mundunna premegaa atisayam o..o..", "Padahaaru praayaana paruvamlo andarikee", "Putteti premegaa atisayam", "Puuvullo daagunnaa.. pallento atisayam", "Aa seetakokachilakaa.. olhlento atisayam", "Venuvulo gaalee.. sangeetaale atisayam", "Guruvevvaru lenee.. koyila paate atisayam", "Atisayame achcheruvande..neeve naa atisayam", "Ala vennelanti oka deevi..", "Iru kaallanta nadichoste neevenaa atisayame", "Jagamuna atisayaalu edainaa..", "O maatlaade poovvaanai enimidova atisayame", "Ningi laanti nee kalloo..", "Paalu gaare chekkillooteneluure adharaaloo.. atisayamoo", "Maguva cheti velloo.. atisayame", "Makutaalaanti golloo.. atisayame", "Kadile ompulu.. atisayame", "Aa girulu ee tarulu e jharulu lenapudu", "Mundunna premegaa atisayam o..o..", "Padahaaru praayaana paruvamlo andarikee", "Putteti premegaa atisayam", "Puuvullo daagunnaa.. pallento atisayam", "Aa seetakokachilakaa.. olhlento atisayam", "Venuvulo gaalee.. sangeetaale atisayam", "Guruvevvaru lenee..koyila paate atisayam", "Atisayame achcheruvande.. neeve naa atisayam"]}, {"no": "21", "title": "Boom Boom", "movie": "Dude", "lyrics": ["Anthu leni premanu lopala dhaachukune thanthu thelanidhaa..", "Gonthu dhaati vellaka aagina premanu aapinadhevarata nenenaa!", "Naa maatuna baadhaku maatala cure-u vaa!", "Kannu kanna kalalakuoxygen store-u vaa!", "Cheruva cheruvaauthunna star-u vaa", "Naa jatha kaagalavaa!", "Naa manasunu nadipina tholi tholi veluguvaa! thalapunu thadipina tholakari chinukuvaa!", "Virisina pedhavula chiru chiru nagavuku neevey kaaranamaa!", "Boom boom boom sound-ayyo nee power-u bhoogolam gundello full shiver-u", "Ennennaina tell-u nee pai neggey vaarey nill-u", "Raajaadhi raajaina raw version raavana", "Rey dummy pattaasaa ne chura chura 10000 waala hey", "Petrege puppet-aa oh yegaraku chal thu kaun hain saala", "I'm just chillin aaya cool aah! aaya hoo proper style la", "Ledhraa jaali nee paathra netitho closebetaa, doubt-ah idhi yama pose", "Boom boom boom sound-ayyo nee power-u bhoogolam gundello full shiver-u", "Ennennaina tell-u nee pai neggey vaarey nill-u", "Raajaadhi raajainaraw version raavana"]}, {"no": "22", "title": "Sye Sa Sa Sye", "movie": "Sye", "lyrics": ["Manakutaga manishokodundi vaadilona vedi unte yaayaayaa", "Edurupadi egapadipotu vaaditoti aadukunte yaayaayaa", "Chantaina bujjaina musugesukocchindi muurtaina", "Jaanaina seenaina boyfriend kaaboye devaraina", "Sye ….. sa sa sa sye nuvvu sai anna anukunna sai", "Chantaina bujjaina na na na musugesukocchindi muurtaina mu mu mu", "Jaanaina johnn seenaina boyfriend kaaboye devaraina", "Sye ….. sa sa sa sye nuvvu sai anna anukunna sai", "Faceki maskunna chaltahai chal chal chal manasuki veskokura", "Parichayam avakunna parvaanai nai nai nai figureni misskaakura", "Unnadi maalo vacancy take a chance baby", "Kalisanamedo frequency make a move baby", "Kissistu kilo lekkana up up aapaina kolichestu gajalekkana one more inch", "Nacchinavanni chesinavaadiki vecchani currency ichesenduku sai", "Sye sye sye sye sye sye sye sye", "Sa sa sai sa sa sye", "Sye sye sye sye sye sye sye sye", "Nee kudi naaku edamaindi sai", "Artsaina scienceaina aa maatakoste ee groupaina", "Huskaina riskaina eduroste etoti kisskaina", "Sai .. sa sa sa sye ee samayana yuvakaina sa sa sa sai", "Fifty percent dressullo viluvetelisindile", "Hundred percent andamlo aataku tayyarele", "Modalettaaloka oneday match", "Come on baby come on", "Manakenduku night practice", "Get on baby get on", "Mee body playgroundga nobody umpiring", "Muchemmate scoreboardga yaayaaya", "Aadinchenduku odichenduku mee chetullo outayenduku sai", "Sa sye sa sye sa sye", "Sa sa sai", "Sa sye sa sye sa sye", "Meeremanna anukunna sai"]}, {"no": "23", "title": "Magaallu Vatti Maayagaallu", "movie": "Golimar", "lyrics": ["Magaallu vatti maayagaalle prevante yevito theleede", "Nattetlo munchesi pothaare eedukuda inthe", "Magaallu vatti maayagaalle prevante yevito theleede", "Nattetlo munchesi pothaare eedukuda inthe", "Magaalla vollantha thimmiranthe maalaaga lifelong vundaranthe", "Magaalla pothhi kukka thokalantidanthe eedukuda inthe", "Magaallu vatti maayagaalle prevante yevito theleede", "Nattetlo munchesi pothaare eedukuda in the"]}, {"no": "24", "title": "Inkem Inkem", "movie": "Geetha Govindam", "lyrics": ["Inkem inkem inkem kaavale chaalle idhi chaale", "Neekai nuvve vacchi vaalave ikapai thiranalley", "Gundellona vegam penchave", "Gummamloki holy thecchave", "Nuvvu pakkanunte inthenemone", "Naakokko ganta okko janme", "Malli putti chasthunnane", "Inkem inkem inkem kaavaale chaalle idhi chaale", "Neekai nuvve vacchi vaalave ikapai thiranalley", "Oohalaku dhorakani sogasaa ooprini vadhalani golusaaa", "Neeku mudi padinadhi thelusaa manasuna prathi kosaa", "Nee kanula merupula varasaa repinadhi vayasuna rabhasaa", "Naa chilipi kalalaku bhahusaa idhi velugula dhasaa", "Nee yedhuta nilabadu chanuvey veesaa", "Andhukuni gaganapu konaley choosa", "Inkem inkem inkem kaavaalechaalle idhi chaale", "Neekai nuvve vacchi vaalaave ikapai thiranalley", "Maayalaku kadhalani maguvaa maatalaku karagani madhuuvaa", "Panthamulu viduvani biguvaa jariginadhadagavaa", "Naa kadhani theluputa suluvaa jaalipadi numishamu vinavaa", "Yendukani gadikoka godavaa chelimiga melagavaa", "Naa peru thalachithe ubike laavaa challabadi nanu nuvu karuninchevaa", "Inkem inkem inkem kaavale chaalle idhi chaale", "Neekai nuvve vacchi vaalave ikapai thiranalley", "Gundellona vegam penchaavey gummamloki holy thecchaave", "Nuvvu pakkanunte inthenemone naakokko ganta okko janme", "Malli putti chasthunnaaney", "Inkem inkem inkem kavale chaalle idhi chaale", "Neekai nuvve vacchi vaalave ikapai thiranalley"]}, {"no": "25", "title": "Pataku Pranam", "movie": "Vasuu", "lyrics": ["Paataku pranam pallavi aitey oo.. ...pallavi aitey", "Premaku pranam preyasi kaada oo... preyasi kaada", "Paataku pranam pallavi aitey oo... pallavi aitey", "Premaku pranam preyasi kaada oo..... preyasi kaada", "Ba bahaba evaremanukunna vinadee prema", "Ba bahaba eduremautunna kanadee prema", "Ba bahaba kanule teruchunna kala ee prema", "Ba bahaba nidure raakunna nijamee prema", "O chelee ssakhee priyaa you love me now", "For ever and ever priyaa nanne", "Paataku pranam pallavi aitey oo.. ...pallavi aitey", "Premaku pranam preyasi kaada oo... preyasi kaada", "O.. ho ho vayasaagaka ninu kalisina nanu marachina", "Padhe padhe paraakule", "O....nee aasalo nee dhyasalo chigurinchaga adey adey idaayele", "Preminche manassunde premante telussanthey", "Adi premidyamtho emo ninne i love you antunde", "Nuvvante chala ishtam love ante entho ishtam", "Innaallu nalo nakey teliyani aanandaala preme ishtam", "Paataku pranam pallavi aitey .. ...pallavi aitey", "Premaku pranam preyasi kaada oo... preyasi kaada", "Ho... anukinnade nijamainadi edurainadi ilaa ilaa ee velalo", "Haa... ha haa... anukokule alavaatulo", "Porapaatuga alaa alaa nee teerulo", "Na ventey neevuntey needalle thoduntey", "Pedavippalanna cheppalanna kisse missaulemo", "Kuttinde teneteega puttinde teepi benga khilladi eedey aadi paadi", "Kodey koosidemo babu", "Pa papa pa pa papa papa paapa", "Ppppaataku pranam pallavi aitey o.... pallavi aitey", "Premaku pranam premikudele o ho ..... premikudele", "Ba bahaba evaremanukunna vinadee prema", "Ba bahaba eduremautunna kanadee prema", "Ba bahaba kanule", "Terichunna kala ee prema", "Ba bahaba nidure raakunna nijamee prema", "O chelee ssakhi priya you love me now for ever and ever priyaa nanne.", "Paataku pranam pallavi aitey oo.. ...pallavi aitey", "Premaku pranam preyasi kaada oo... preyasi kaada"]}, {"no": "26", "title": "Chanchala", "movie": "Suriya s/o Krishnan", "lyrics": ["Adhey nanne nanne chera vache chanchala", "Amey letha pacha tamalapaku vannela", "Abba sogasu telupu matakooda palakala", "Arey ippude ippude thechi pettu chanchala", "Adhi leni naadu nippu segalu gundelaa", "Adhey nanne nanne chera vache chanchala", "Amey letha pacha tamalapaku vannela", "Abba sogasu telupu matakooda palakala", "Arey ippude ippude thechi pettu chanchala", "Adhi leni naadu nippu segalu gundelaa", "Aa okkaganu okate naa gundelona ninde", "Arey koncham koncham taane  nannu peelchi pippi chese", "Adhi oke maata anna bhale misimi bangaru moota", "Ippudentha mothukunna adhi marali radhu ranna", "Aa okkaganu okate naa gundelona ninde", "Arey koncham koncham taanenannu peelchi pippi chese", "Adavini gurram malle atta tirigina nanne", "Oka puvvulaaga puvvulaaga marchivesindhiii", "Padakalo thonguntene naa kalale cherige", "Aame soyagalu navvipoye muthyam laga", "Edo iddarini itta inthaga kalipechatta", "Oh daagudu mootha aatalenno adi paadame", "Kallaku ganthalu katti chethulu chaachi nikai nene vethukuthu vunna", "Thanu ga evaipellindho thanu ga evaipellindho thanu ga evaipellindho", "Adhey nanne nanne chera vache chanchala", "Amey letha pacha tamalapaku vannela", "Abba sogasu telupu matakooda palakala", "Arey ippude ippude thechi pettu chanchala", "Adhi leni naadu nippu segalu gundelaa", "Bathuke raatnam lera tega tirugunu lera", "Adi paina kinda paina kinda avuthadhi kadharaa", "Modata paiki egiraanu ney borla padda", "Kora meenu malle madugu vidichi thannuku chacha", "Evaro kooda vastharu evaro vidichi potharu", "Adhi evaru endhuku annadi mana chetilo ledhe", "Velugula devatha okate yedhane kalavara parachi edo maayalu chesi", "Taane yemai poyindhoo taane yemai poyindhoo taane yemai poyindhoo", "Adhey nanne nanne chera vache chanchala", "Amey letha pacha tamalapaku vannela", "Abba sogasu telupu matakooda palakala", "Arey ippude ippude thechi pettu chanchala", "Adhi leni naadu nippu segalu gundelaa", "Aa okkaganu okate naa gundelone ninde", "Arey koncham koncham taane", "Nannu peelchi pippi chese", "Adhi oke maata anna bhale misimi bangaru moota", "Ippudentha mothukunna adhi marali radhu ranna"]},{"no":"27","title":"Botany","movie":"Shiva","lyrics":["Botany paathamundi matinee aata undi","Deniko vote-u chepparaa","History lecture-undi mystery picture-undi","Sodaraa edi besturaa","Botany claasante bore-u bore-u","History rustu kanna restu melu","Paatalu fight-lunna film chudu","Brekulu disc-olu chuputaaru","Jagada jagada jagada jagadajaam","Jagada jagada jagada jagadajaam","Jagada jagada jagada jagadajaam","Jagada jagada jagada jagadajaam","Duvvene kodijuttu","Navvene edchinattu","Evvare kotta navaabu","Kannene chudanattu kannule telabettu","Evvaree vinta gareebu","Jorugaa vacchaade james-u bond-u","Geeragaa vestaade eela soundu","Needalaa ventaade veedi brandu","Poseule chustunte vollu mandu","Jagada jagada jagada jagadajaam","Jagada jagada jagada jagadajaam","Jagada jagada jagada jagadajaam","Jagada jagada jagada jagadajaam","Ayyo marchine taluchukunte","Murchale munchukocche","Maargame cheppu guruvaa","Hey chee taalam raadu marchita marchi","Taalamlo paadura vedavaa","Marchine taluchukunte","Murchale munchukocche","Maargame cheppu guruvaa","Kondalaa coursu vundi","Entakee tagganandi endiraa inta godavaa","Endukee hairaanaa verrinaanna","Vellaraa suluvaina daarilonaa","Undigaa september maarchi painaa","Hoy vaayidaa paddatundi denikainaa","Maximum markulicchu","Maths lo dhyaasa unchu","Koddigaa vollu vancharaa orey","Tandanaa tandanana tandanaa","Tandananan tandanaa tandananannaa","Craapupai unna sradda graphupai pettukaasta","First rank pondavacchuro","Tandanaa tandanana tandanaa","Tandananan tandanaa tandananannaa","Are em sar","Lekkalu ekkaalu telvanollu","Lakkutoni lacchalalla munigipotaru","Puskaalto kusteelu pattetollu","Sarkaari clerkulayyi murigipotaru","Jagada jagada jagada jagadajaam","Jagada jagada jagada jagadajaam","Jagada jagada jagada jagadajaam","Jagada jagada jagada jagadajaam"]},{"no":"28","title":"Cheliya Cheliya","movie":"Garshana","lyrics":["Cheliya cheliyaa.. cheliya cheliyaa","Alala odilo.. eduruchoostunnaa","Tanavu nadilo.. munigivunnaa","Chemata jadilo.. tadisipotunnaa","Chiguru yadalo.. chitiga maarinadi","Viraha jwaale.. segalu repinadi","Manchu kurisindi.. chilipi nee oohalo","Kaalamantaa.. manadi kaadu ani","Jnaapaakaale.. chelimi kaanukani","Vadilipoyaavu.. nyaayamaa.. priyatamaa","Cheliya cheliyaa.. cheliya cheliyaa","Alala odilo.. eduruchoostunnaa","Tanavu nadilo.. munigivunnaa","Chemata jadilo.. tadisipotunnaa","Tadisipotunnaa.. tadisipotunnaa","Swaasaa neeve.. telusukove","Swaati chinukai.. taraliraave","Nee jate.. lenide.. narakame.. ee lokam","Jaali naapai kalagademe..","jaada ayinaa teliyademe","Pratikshanam.. manasilaa..","vetikene.. neekosam","Endukammaa.. neekee mounam","Telisi koodaa.. inkaa dooram","Parugu teestaavu.. nyaayamaa priyatamaa","Cheliya cheliyaa.. cheliya cheliyaa","Alala odilo.. eduruchoostunnaa","Tanavu nadilo.. munigivunnaa","Chemata jadilo.. tadisipotunnaa","Gundelona.. valapu gaayam","Manta repe.. pidapa kaalam","Pranayamaa.. pralayamaa...","telusunaa.. neekainaa","Dooramainaa.. chelimi deepam","Bhaaramainaa.. bratuku saapam","Priyatamaa.. hrudayamaa..","taraliraa.. nedainaa","Kalavu kaavaa.. naa kannullo","Nimishamainaa.. nee kougililo","Seda teeraali.. cheravaa nestamaa","Cheliya cheliyaa.. cheliya cheliyaa","Alala odilo.. eduruchoostunnaa","Tanavu nadilo.. munigivunnaa","Chemata jadilo.. tadisipotunnaa","Chiguru yadalo.. chitiga maarinadi","Viraha jwaale.. segalu repinadi","Manchu kurisindi.. chilipi nee oohalo","Kaalamantaa.. manadi kaadu ani","Jnaapaakaale.. chelimi kaanukani","Vadilipoyaavu.. nyaayamaa..","priyatamaa.. priyatamaa"]},{"no":"29","title":"Orey Anjanelu","movie":"Amurutham Serial","lyrics":["Ayyolu Hammolu!!","Inthena Brathuku","ho ho ho","Hahalu hoholu Untayi vethuku","ha ha ha","Mana chetullone leda remote controlu","Itte marcheddamu edupugottu programlu","Vaarthallo headlines aa","manakoche chilipe kashtalu","Iodine tho","ayipoye!","gaayale manaku gandaalu!!","Eto vellipothu _ _","ninnu chusindi anukova trouble u _ _","Hello how do u do!! antundi nee levelu","Aathidya istanante matram vastunda","teerigga neetho kalakshepam chestunda","Gaalaina raadayya","needasale iruku addillu","Kaalaina peduthunda nee intlo penu","thuphanasalu","Orey anjanelu _ _","tega aayasa padipoku chaalu","manam eeduthunnam","oka chemchadu bhava sagaraalu","currentu rentu etc mana kashtalu","currylo kaaram ekkuva ayite kannillu","Night anta domaltho","fightinge manaki global war","bhariga feel ayye tension","em padaku golimar!!"]},
-{"no":"30","title":"Oka maru","movie":"Ghajini","lyrics":["Oka maaru kalisina andham","Ala laaga yegisina kaalam","Oka maaru kalisina andham","Ala laaga yegisina kaalam","Kantikedhuruga kanabadagaane","Anthey thadabadinaane","Kantikedhuruga kanabadagaane","Anthey thadabadinaane","Thana alley kadhale podupu","Vedha jalle kalale merupu","Yedhalone thana peru kottukundhi ninne","Adhi nannu pilichinadhi tharunam","Nuli vechhaga thaakina kiranam","Kannu therichina kaluvanu chusaane","Oka maaru kalisina andham","Ala laaga yegisina kaalam","Kantikedhuruga kanabadagaane","Anthey thadabadinaane","Kantikedhuruga kanabadagaane","Anthey thadabadinaane","Paatha padhanisa dhenikadhi nasa","Nadukalu brathukuna marchinadhe","Saayamkala vela dhoruku chiru thindi","Vaasanalu vaaduka chesindhe","Guchi koona challagaa neesa","Nanu thake konda mallikaa neesa","Sari jodu nenega anumaanam inkela","Avoka maaru kalisina andam","Ha ala laaga yegisina kaalam","Kantikedhuruga kanabadagaane","Anthey thadabadinaane","Kantikedhuruga kanabadagaane","Anthey thadabadinaane","Naa na naa nana naana (3x)","Peru adigithe thene palukula","Jallullo muddhaga thadisane","Paala maduguna manasu aduguna","Kalisina kanulanu valachane","Manchuna kadigina muthyama","Nee merise nagave chandrama","Ho kanulaara chudale thadi aari povale","Lara laa la lara lara laa laa","O lara laa la lara lara laa laa","Kantikedhuruga kanabadagane","Anthey thadabadinane","Kantikedhuruga kanabadagane","Anthe thadabadinane","Thana alley kadhale podupu","Vedha jalle kalale merupu","Yedalone thana peru kottukundhi ninne","Adhi nannu pilichinadhi tharunam","Nuli vechhaga thaakina kiranam","Kannu therichina kaluvanu choosaane"]},
-{"no":"31","title":"Anitha o Anitha","movie":"Private song","lyrics":["Na pranama nannu vidipokumaa","ni premalo nannu karaganiku ma","padepadhe na manase","ninne kalavaristhundi","vadhanna vinakunda ninnekorukuntundi","anita anita anita oo vanita","na andhamyina anita","dayaledha kasthayina","na pedha prema paina","Naa pranamaa nannu veedipokuma","nee premalo nannu karaganeekuma..","created by @Narendra_Nk","Nammavuga cheliya nenu nijame chepthunna","ni prema ane panjarana","chikkukuni padi unna","kalalo kuda ni rupam","nannukalavaraparichene","kanupapa ninnu chudalani kannire pettene","nuvvoka chota nenokachota","ninnu chudakundane kshnam undalenuga","na pata ki pranamnive na","repeti swapnam nive na","assala ranivi nive na","gundepu gayam cheyake","Anithaa aa anitha o vanitha","na andhamaina anitha","dayaledha kaasthaina","na pedha prema paina..","Naa pranamaa nannu veedipokuma","nee premalo nannu karaganeekuma.."]}
-];
+let saleTimer=null;
+let config=null,current=null,privateKey='',organizerKey='';
+const $=id=>document.getElementById(id);
+const money=n=>'₹'+Number(n).toLocaleString('en-IN');
 
-const list = document.getElementById("songList");
-const search = document.getElementById("search");
-const home = document.getElementById("home");
-const view = document.getElementById("songView");
+const bridgeFrame = document.getElementById("rpcBridge");
+const pendingRpc = new Map();
+let rpcCounter = 0;
 
-function renderList(filter="") {
-  const q = filter.trim().toLowerCase();
-  const matches = songs.filter(s =>
-    !q || (s.title + " " + s.movie).toLowerCase().includes(q)
+window.addEventListener("message", event => {
+  if (event.source !== bridgeFrame.contentWindow) return;
+
+  const data = event.data;
+  if (!data || data.type !== "RUTHU_RPC_RESULT") return;
+
+  const pending = pendingRpc.get(data.id);
+  if (!pending) return;
+
+  pendingRpc.delete(data.id);
+  clearTimeout(pending.timer);
+
+  if (data.success) {
+    pending.resolve(data.result);
+  } else {
+    pending.reject(new Error(data.error || "Booking request failed."));
+  }
+});
+
+const bridgeReady = new Promise(resolve => {
+  bridgeFrame.addEventListener("load", resolve, { once: true });
+
+  bridgeFrame.src =
+    "https://script.google.com/macros/s/AKfycbxJQ2i7UII_EL2kIeJgil4RxqiWNADCEDRvB7aGA8SbEs_2ZRCjH5y-IEKfT5h7iPU/exec?mode=bridge";
+});
+
+function rpc(fn, ...args) {
+  return bridgeReady.then(() => new Promise((resolve, reject) => {
+    const id = "ruthu-" + Date.now() + "-" + (++rpcCounter);
+
+    const timer = setTimeout(() => {
+      pendingRpc.delete(id);
+      reject(new Error("Booking server took too long to respond. Please try again."));
+    }, 30000);
+
+    pendingRpc.set(id, { resolve, reject, timer });
+
+    bridgeFrame.contentWindow.postMessage({
+      type: "RUTHU_RPC",
+      id,
+      fn,
+      args
+    }, "*");
+  }));
+}
+function el(tag,text,cls){
+  let x=document.createElement(tag);
+  if(text!==undefined)x.textContent=text;
+  if(cls)x.className=cls;
+  return x;
+}
+function notice(s,bad=false){
+  $('live').replaceChildren(el('div',s,bad?'error':'success'));
+}
+async function work(button,fn){
+  button.disabled=true;
+  try{await fn();}
+  catch(e){notice(e.message||String(e),true);}
+  finally{button.disabled=false;}
+}
+function random(){
+  return Array.from(crypto.getRandomValues(new Uint8Array(24)),n=>n.toString(16).padStart(2,'0')).join('');
+}
+function storageSet(v){
+  try{localStorage.setItem('rg-booking',JSON.stringify(v));}
+  catch(e){notice('Save the booking ID and private key below. Browser storage is unavailable.');}
+}
+function price(){
+  if(!config)return;
+  const early=!!config.earlyOpen;
+  $('tier').textContent=early?'FIRST WAVE OFFER · '+money(config.early):'REGULAR · '+money(config.regular);
+  $('total').textContent=money(Number($('quantity').value)*(early?config.early:config.regular));
+}
+async function refresh(){
+  config=await rpc('getPublicConfig');
+  $('earlyRemaining').textContent=config.earlyOpen===false?'Sold out':String(config.earlyRemaining);
+  const counter=$('earlyRemaining').nextElementSibling;
+  if(counter){
+    counter.textContent=config.earlyOpen===false
+      ?'FIRST WAVE OFFER SOLD OUT · Regular '+money(config.regular)
+      :'FIRST WAVE OFFER left (of '+config.earlyLimit+') · '+money(config.early);
+  }
+  const early=!!config.earlyOpen;
+  const available=Math.min(config.remaining,early?config.earlyRemaining:config.max,config.max);
+  $('availability').textContent=config.remaining===0
+    ?'Currently full'
+    :available===0
+      ?'Payments being verified — check back soon'
+      :(early?'FIRST WAVE OFFER sales':'Regular ticket sales');
+  $('quantity').replaceChildren();
+  for(let i=1;i<=available;i++){
+    let o=el('option',String(i));
+    o.value=i;
+    $('quantity').append(o);
+  }
+  $('reserve').disabled=available===0;
+  price();
+}
+$('quantity').onchange=price;
+
+$('bookingForm').onsubmit=e=>{
+  e.preventDefault();
+  work($('reserve'),async()=>{
+    let attempt;
+    try{attempt=JSON.parse(sessionStorage.getItem('rg-attempt'));}
+    catch{}
+    if(!attempt){
+      attempt={requestId:random(),token:random()};
+      try{sessionStorage.setItem('rg-attempt',JSON.stringify(attempt));}
+      catch{}
+    }
+    privateKey=attempt.token;
+    const p=Object.fromEntries(new FormData(e.target));
+    Object.assign(p,attempt,{expectedType:config.earlyOpen?'EARLY':'REGULAR'});
+    const r=await rpc('reserveBooking',p);
+    current=r;
+    storageSet({id:r.id,token:privateKey});
+    try{sessionStorage.removeItem('rg-attempt');}
+    catch{}
+    showBooking();
+  });
+};
+
+function showBooking(){
+  const r=current,c=$('bookingCard');
+  $('formCard').classList.add('hidden');
+  c.classList.remove('hidden');
+  c.replaceChildren(
+    el('span',r.status,'pill'),
+    el('h2',r.status==='CONFIRMED'?'You’re on the list.':'Your booking'),
+    el('p',r.name+' · '+r.quantity+' ticket(s) · '+money(r.amount))
   );
-  list.innerHTML = "";
-  if (!matches.length) {
-    list.innerHTML = '<div class="empty">No song found.</div>';
+  c.append(el('p','Booking ID','muted'),el('div',r.id,'code'));
+  const saved=el('div',undefined,'noPrint');
+  saved.append(
+    el('p','Private booking key — save this to retrieve your tickets. Keep it private.','muted'),
+    el('div',privateKey,'code')
+  );
+  c.append(saved);
+
+  if(r.status==='RESERVED'){
+    c.append(el('p','Pay before '+new Date(r.expires).toLocaleString('en-IN')+'. Do not pay after this time.','note'));
+    const upiId=config?.upi||'7306177456@ybl';
+    c.append(el('h3','Pay manually using any UPI app'));
+
+    const amountBox=el('div');
+    amountBox.style.cssText='background:#17372d;color:#fff6df;border:3px solid #d6aa43;border-radius:14px;padding:22px 16px;text-align:center;margin:18px 0';
+    amountBox.append(el('div','EXACT AMOUNT TO PAY'));
+    const amountValue=el('strong',money(r.amount));
+    amountValue.style.cssText='display:block;font-size:clamp(36px,8vw,52px);line-height:1.2;margin:10px 0';
+    amountBox.append(amountValue,el('div',r.quantity+' '+(r.type==='EARLY'?'FIRST WAVE OFFER':'Regular')+' '+(Number(r.quantity)===1?'ticket':'tickets')));
+    c.append(amountBox);
+
+    c.append(el('p','1. Copy the UPI ID below.','muted'));
+    const upiRow=el('div');
+    upiRow.style.cssText='display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0';
+    const upiAddress=el('div',upiId,'code');
+    upiAddress.style.cssText='flex:1 1 180px;min-width:0';
+    upiRow.append(upiAddress);
+
+    const copyValue=(label,value)=>{
+      const button=el('button',label,'secondary');
+      button.type='button';
+      button.style.flex='1 1 140px';
+      button.style.marginTop='10px';
+      button.onclick=async()=>{
+        try{
+          if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');
+          await navigator.clipboard.writeText(value);
+          notice(label+' — copied.');
+        }catch{
+          const manual=el('input');
+          manual.type='text';
+          manual.readOnly=true;
+          manual.value=value;
+          manual.setAttribute('aria-label',label+' — select and copy');
+          c.append(manual);
+          manual.focus();
+          manual.select();
+          notice('Automatic copy is unavailable. Select and copy the highlighted value.');
+        }
+      };
+      return button;
+    };
+    const copyUpi=copyValue('Copy UPI ID',upiId);
+    copyUpi.style.cssText='flex:0 0 auto;margin:0;padding:13px 18px;align-self:center';
+    upiRow.append(copyUpi);
+    c.append(upiRow);
+
+    const payGuide=el('div',undefined,'note');
+    payGuide.style.cssText='background:#fff0ce;color:#193b32;border:1px solid #d5ba7a;border-radius:10px;padding:16px 18px;margin:16px 0;font-size:16px;line-height:1.6';
+    payGuide.append(el('strong','↓ After copying the UPI ID'));
+    const appGuide=el('p','Open PhonePe, Google Pay or Paytm. Choose Pay to UPI ID and paste the copied ID.');
+    appGuide.style.margin='8px 0';
+    const payTotal=el('strong','Pay '+money(r.amount)+' to complete your payment.');
+    payTotal.style.cssText='display:block;font-size:20px';
+    payGuide.append(appGuide,payTotal);
+    c.append(payGuide);
+
+    const bookingCopy=copyValue('Copy booking ID',r.id);
+    bookingCopy.style.cssText='margin:0 0 10px;padding:10px 14px;font-size:13px';
+    c.append(bookingCopy);
+
+    c.append(el('p','2. Before paying, verify that the banking name is DURGA PRASAD MOPIDEVI and the amount matches the highlighted total above. Add your booking ID as the note if your app allows it.','muted'));
+    c.append(el('p','3. After a successful payment, return here and submit the 12-digit UPI reference / UTR below.','muted'));
+    c.append(el('p','If your app declines the payment, do not submit a UTR as paid. Check your transaction history before trying again. If money was debited, contact @ruthuragalu_vij with the booking ID and payment reference.','note'));
+
+    const form=el('form');
+    const label=el('label','12-digit UPI reference / UTR');
+    label.htmlFor='utr';
+    const inp=el('input');
+    inp.id='utr';
+    inp.required=true;
+    inp.inputMode='numeric';
+    inp.pattern='[0-9]{12}';
+    inp.maxLength=12;
+    const b=el('button','I’ve paid — submit for verification','wide');
+    form.append(label,inp,b);
+    form.onsubmit=e=>{
+      e.preventDefault();
+      work(b,async()=>{
+        current=await rpc('submitPayment',r.id,privateKey,inp.value);
+        notice('Payment reference recorded. Entry tickets appear after organizer approval.');
+        showBooking();
+      });
+    };
+    c.append(form);
+  }
+
+  if(r.status==='PAYMENT_REVIEW'){
+    c.append(el('p','Payment submitted for manual verification. You do not have an entry ticket yet. Use Refresh status below after approval. Do not pay again.','note'));
+  }
+  if(r.status==='EXPIRED'){
+    c.append(el('p','Reservation expired. If you already paid, contact @ruthuragalu_vij with your booking ID and UTR. Do not pay again.','error'));
+  }
+  if(r.status==='REJECTED'){
+    c.append(el('p','Booking rejected. Contact @ruthuragalu_vij for the reason and any payment / refund follow-up.','error'));
+  }
+  if(r.status==='CONFIRMED'){
+    const checked=r.tickets.filter(t=>t.checkedAt).length;
+    const pass=el('div',undefined,'ticket');
+    pass.append(
+      el('span','RUTHURAGALU • GROUP ENTRY PASS','eyebrow'),
+      el('h3','Valid for '+r.quantity+' people'),
+      el('p',r.name),
+      el('div',r.id,'code'),
+      el('p',checked+' checked in · '+(Number(r.quantity)-checked)+' remaining','muted'),
+      el('p','Show this one code at entry. Your group can arrive together or separately. Keep the code private.','note')
+    );
+    c.append(pass);
+  }
+
+  const controls=el('div',undefined,'noPrint');
+  const ref=el('button','Refresh status','secondary wide');
+  ref.onclick=()=>work(ref,async()=>{
+    current=await rpc('lookupBooking',r.id,privateKey);
+    showBooking();
+  });
+  controls.append(ref);
+  if(r.status==='CONFIRMED'){
+    const print=el('button','Print / save tickets as PDF','wide');
+    print.onclick=()=>window.print();
+    controls.append(print);
+  }
+  const back=el('button','Back to booking page','secondary wide');
+  back.onclick=()=>{
+    $('bookingCard').classList.add('hidden');
+    $('formCard').classList.remove('hidden');
+    refresh().catch(e=>notice(e.message,true));
+  };
+  controls.append(back);
+  c.append(controls);
+}
+
+$('resumeForm').onsubmit=e=>{
+  e.preventDefault();
+  work(e.target.querySelector('button'),async()=>{
+    privateKey=$('resumeKey').value.trim();
+    current=await rpc('lookupBooking',$('resumeId').value.trim(),privateKey);
+    storageSet({id:current.id,token:privateKey});
+    showBooking();
+  });
+};
+
+$('adminNav').onclick=()=>{
+  $('publicView').classList.add('hidden');
+  $('admin').classList.remove('hidden');
+};
+$('bookNav').onclick=()=>{
+  $('publicView').classList.remove('hidden');
+  $('admin').classList.add('hidden');
+};
+
+function whatsappConfirmation(r){
+  return [
+    '🌊🎶 You’re part of TIDE & TUNES! 🎶🌊',
+    '',
+    'Hi '+r.name+'! 👋',
+    'Thank you for booking with Ruthuragalu and joining Chirala’s first and biggest-ever beach jamming! 💛',
+    'Your payment is verified and your booking is confirmed. We can’t wait to sing along, smile and make beautiful memories with you! 🎤🎸',
+    '',
+    '📅 Friday, 25 December 2026',
+    '📍 Chirala',
+    '🎶 TIDE & TUNES – WHERE CHRISTMAS MEETS THE COAST',
+    '🤝 In collaboration with Vennala Resorts',
+    '🎟️ Number of tickets: '+r.quantity,
+    '💰 Payment received: '+money(r.amount),
+    '📋 Booking ID: '+r.id,
+    '',
+    '🔐 Your group entry code: '+r.id,
+    '👥 Valid for '+r.quantity+' people',
+    '',
+    'Please save this message and show your group code at entry. Your group may arrive together or separately; our team will record how many enter each time. Keep your code private. 💌',
+    '',
+    'Bring your voices, your smiles and your love for music. Let’s make this Christmas by the shore a night to remember! 🥳🎵',
+    '',
+    '📸 @ruthuragalu_vij',
+    '',
+    'With love, Team Ruthuragalu 💛'
+  ].join('\n');
+}
+
+async function loadAdmin(){
+  const rows=await rpc('adminList',organizerKey);
+  $('adminRows').replaceChildren(el('h3',rows.filter(r=>r.status==='PAYMENT_REVIEW').length+' payment(s) awaiting review'));
+  for(const r of rows.slice().reverse()){
+    const a=el('article',undefined,'booking');
+    a.append(
+      el('strong',r.name+' • '+r.status),
+      el('div',r.id+' · '+r.phone,'muted'),
+      el('p',r.quantity+' '+r.type+' ticket(s) · '+money(r.amount)+' · UTR: '+(r.utr||'not submitted'))
+    );
+    if(r.status==='PAYMENT_REVIEW'){
+      const approve=el('button','Verify & approve');
+      approve.onclick=()=>{
+        if(!confirm('Have you independently verified a successful bank credit of '+money(r.amount)+' with UTR '+r.utr+'? Approve '+r.quantity+' tickets for '+r.name+'?'))return;
+        work(approve,async()=>{
+          await rpc('adminAction',organizerKey,r.id,'APPROVE','Bank credit verified');
+          notice('Payment approved. Use Send WhatsApp confirmation below to open the customer chat, then tap Send.');
+          await loadAdmin();
+        });
+      };
+      a.append(approve);
+    }
+    if(['PAYMENT_REVIEW','RESERVED'].includes(r.status)){
+      const reject=el('button','Reject / release','secondary');
+      reject.onclick=()=>{
+        const reason=prompt('Reason and any refund follow-up (this does not refund money):');
+        if(!reason)return;
+        work(reject,async()=>{
+          await rpc('adminAction',organizerKey,r.id,'REJECT',reason);
+          await loadAdmin();
+        });
+      };
+      a.append(reject);
+    }
+    if(r.status==='CONFIRMED'){
+      a.append(el('p',r.tickets.filter(t=>t.checkedAt).length+' / '+r.quantity+' checked in'));
+      const mobile=String(r.phone||'').replace(/\D/g,'').replace(/^91(?=\d{10}$)/,'');
+      if(/^[6-9]\d{9}$/.test(mobile)){
+        const wa=el('a','Send WhatsApp confirmation','button wide');
+        wa.href='https://wa.me/91'+mobile+'?text='+encodeURIComponent(whatsappConfirmation(r));
+        wa.target='_blank';
+        wa.rel='noopener noreferrer';
+        wa.style.cssText='display:block;text-align:center;background:#187447;color:white;margin-top:12px';
+        a.append(
+          wa,
+          el('p','Opens a prepared WhatsApp message. Review the recipient and tap Send in WhatsApp. Opening the chat does not send the message.','note')
+        );
+      }else{
+        a.append(el('p','Check the customer mobile number before sending confirmation.','error'));
+      }
+    }
+    $('adminRows').append(a);
+  }
+}
+
+$('adminLogin').onsubmit=e=>{
+  e.preventDefault();
+  work(e.target.querySelector('button'),async()=>{
+    organizerKey=$('adminKey').value;
+    await loadAdmin();
+    $('adminKey').value='';
+    $('adminLogin').classList.add('hidden');
+    $('adminDesk').classList.remove('hidden');
+  });
+};
+$('refreshAdmin').onclick=e=>work(e.target,loadAdmin);
+$('logoutAdmin').onclick=()=>{
+  organizerKey='';
+  $('adminRows').replaceChildren();
+  $('entryResult').replaceChildren();
+  $('adminDesk').classList.add('hidden');
+  $('adminLogin').classList.remove('hidden');
+};
+
+async function searchEntry(){
+  const box=$('entryResult');
+  box.replaceChildren();
+  const found=await rpc('searchEntryBookings',organizerKey,$('ticketCode').value.trim());
+  if(!found.matches.length){
+    box.append(el('p','No matching booking found. Check the code or name.','error'));
     return;
   }
-  matches.forEach(s => {
-    const a = document.createElement("a");
-    a.className = "song-btn";
-    a.href = "#song-" + s.no;
-    a.innerHTML = '<span class="num">' + s.no + '</span><span class="song-name">' +
-      escapeHtml(s.title) + '</span><div class="movie">' + escapeHtml(s.movie) + '</div>';
-    a.onclick = (e) => {
-      e.preventDefault();
-      showSong(s.no);
-    };
-    list.appendChild(a);
-  });
+  box.append(el('p',found.total+' matching booking(s). Verify the name and booking ID before admitting anyone.','note'));
+  if(found.total>20){
+    box.append(el('p','Showing the first 20 matches. Enter a more specific name or full code.','note'));
+  }
+  for(const r of found.matches){
+    const card=el('article',undefined,'booking');
+    card.append(
+      el('strong',r.name+' • '+r.status),
+      el('p','Booking: '+r.id+' · '+r.quantity+' ticket(s)'),
+      el('p','Mobile ending '+String(r.phone).slice(-4),'muted')
+    );
+    if(r.status!=='CONFIRMED'){
+      card.append(el('p','Entry unavailable: this booking is not confirmed.','error'));
+      box.append(card);
+      continue;
+    }
+    const checked=r.tickets.filter(t=>t.checkedAt).length;
+    const remaining=Number(r.quantity)-checked;
+    card.append(el('div',r.id,'code'),el('p',checked+' checked in · '+remaining+' remaining',remaining>0?'success':'error'));
+    if(remaining>0){
+      const label=el('label','How many people are entering now?');
+      const select=el('select');
+      label.append(select);
+      for(let n=1;n<=remaining;n++){
+        const option=el('option',String(n));
+        option.value=String(n);
+        select.append(option);
+      }
+      card.append(label);
+      const admit=el('button','Admit selected people','wide');
+      admit.type='button';
+      const requestId=random();
+      admit.onclick=()=>work(admit,async()=>{
+        const count=Number(select.value);
+        if(!confirm('Admit '+count+' people for '+r.name+' ('+r.id+')?'))return;
+        const done=await rpc('checkInGroup',organizerKey,r.id,count,requestId);
+        notice(done.admitted+' admitted · '+done.checkedIn+' checked in · '+done.remaining+' remaining.');
+        await searchEntry();
+      });
+      card.append(admit);
+    }else{
+      card.append(el('p','FULLY CHECKED IN — no places remaining.','error'));
+    }
+    box.append(card);
+  }
 }
 
-function showSong(no) {
-  const s = songs.find(x => x.no === no);
-  if (!s) return;
-  document.getElementById("viewTitle").textContent = s.no + ". " + s.title;
-  document.getElementById("viewMovie").textContent = s.movie;
-  const lyrics = document.getElementById("lyrics");
-  lyrics.innerHTML = "";
-  s.lyrics.forEach(line => {
-    const p = document.createElement("p");
-    p.textContent = line;
-    lyrics.appendChild(p);
-  });
-  home.style.display = "none";
-  view.style.display = "block";
-  window.scrollTo({top:0,behavior:"smooth"});
-  history.replaceState(null, "", "#song-" + s.no);
-}
+$('entryForm').onsubmit=e=>{
+  e.preventDefault();
+  work(e.target.querySelector('button'),searchEntry);
+};
 
-function showHome() {
-  view.style.display = "none";
-  home.style.display = "block";
-  history.replaceState(null, "", "#songs");
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function escapeHtml(str) {
-  return str.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#039;"}[c]));
-}
-
-search.addEventListener("input", e => renderList(e.target.value));
-
-renderList();
-
-if (location.hash.startsWith("#song-")) {
-  showSong(location.hash.replace("#song-",""));
-}
+refresh().catch(e=>notice(e.message,true));
+try{
+  const prior=JSON.parse(localStorage.getItem('rg-booking'));
+  if(prior){
+    $('resumeId').value=prior.id;
+    $('resumeKey').value=prior.token;
+  }
+}catch{}
 </script>
 </body>
 </html>
