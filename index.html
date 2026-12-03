@@ -260,24 +260,25 @@ const bridgeReady = new Promise(resolve => {
     "https://script.google.com/macros/s/AKfycbxJQ2i7UII_EL2kIeJgil4RxqiWNADCEDRvB7aGA8SbEs_2ZRCjH5y-IEKfT5h7iPU/exec?mode=bridge";
 });
 
-function rpc(fn, ...args) {
-  return bridgeReady.then(() => new Promise((resolve, reject) => {
-    const id = "ruthu-" + Date.now() + "-" + (++rpcCounter);
+async function rpc(fn, ...args) {
+  const response = await fetch(
+    "https://ruthuragalu-booking.ruthuragaluculturalclub.workers.dev/",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ fn, args })
+    }
+  );
 
-    const timer = setTimeout(() => {
-      pendingRpc.delete(id);
-      reject(new Error("Booking server took too long to respond. Please try again."));
-    }, 30000);
+  const data = await response.json();
 
-    pendingRpc.set(id, { resolve, reject, timer });
+  if (!response.ok || !data.success) {
+    throw new Error(data.error || "Booking request failed.");
+  }
 
-    bridgeFrame.contentWindow.postMessage({
-      type: "RUTHU_RPC",
-      id,
-      fn,
-      args
-    }, "*");
-  }));
+  return data.result;
 }
 function el(tag,text,cls){
   let x=document.createElement(tag);
