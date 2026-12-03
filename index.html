@@ -381,6 +381,18 @@ function showBooking(){
     amountBox.append(amountValue,el('div',r.quantity+' '+(r.type==='EARLY'?'FIRST WAVE OFFER':'Regular')+' '+(Number(r.quantity)===1?'ticket':'tickets')));
     c.append(amountBox);
 
+    const upiIntent =
+      'upi://pay?pa=' + encodeURIComponent(upiId) +
+      '&pn=' + encodeURIComponent('DURGA PRASAD MOPIDEVI') +
+      '&am=' + encodeURIComponent(Number(r.amount).toFixed(2)) +
+      '&cu=INR' +
+      '&tn=' + encodeURIComponent('Ruthuragalu ' + r.id);
+
+    const payNow = el('a','Pay by any UPI app','button wide');
+    payNow.href = upiIntent;
+    payNow.style.cssText = 'display:block;width:100%;margin:14px 0 8px;background:#187447;color:white';
+    c.append(payNow,el('p','If no payment app opens, use the manual UPI steps below.','muted'));
+
     c.append(el('p','1. Copy the UPI ID below.','muted'));
     const upiRow=el('div');
     upiRow.style.cssText='display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0';
