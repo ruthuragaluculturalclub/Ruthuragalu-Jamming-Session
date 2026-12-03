@@ -129,10 +129,9 @@ footer{color:var(--ink)}
     <section>
       <div id="formCard" class="card">
         <span class="pill" id="availability">Checking availability…</span>
-        <div class="ticket-counters" aria-label="Live ticket availability">
+        <div class="ticket-counters" aria-label="Ticket offer">
           <div>
-            <strong id="earlyRemaining">—</strong>
-            <small>FIRST WAVE OFFER left (of 20) · ₹475</small>
+            <strong style="font-size:20px">FIRST WAVE OFFER · ₹475</strong>
           </div>
         </div>
 
@@ -310,13 +309,6 @@ function price(){
 }
 async function refresh(){
   config=await rpc('getPublicConfig');
-  $('earlyRemaining').textContent=config.earlyOpen===false?'Sold out':String(config.earlyRemaining);
-  const counter=$('earlyRemaining').nextElementSibling;
-  if(counter){
-    counter.textContent=config.earlyOpen===false
-      ?'FIRST WAVE OFFER SOLD OUT · Regular '+money(config.regular)
-      :'FIRST WAVE OFFER left (of '+config.earlyLimit+') · '+money(config.early);
-  }
   const early=!!config.earlyOpen;
   const available=Math.min(config.remaining,early?config.earlyRemaining:config.max,config.max);
   $('availability').textContent=config.remaining===0
