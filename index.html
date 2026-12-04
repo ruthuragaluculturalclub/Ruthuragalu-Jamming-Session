@@ -599,11 +599,12 @@ async function downloadEntryPass(r,share=true){
   }
   const shade=c.createLinearGradient(0,285,0,685);shade.addColorStop(0,'rgba(30,9,18,.06)');shade.addColorStop(1,'rgba(30,9,18,.62)');c.fillStyle=shade;c.fillRect(145,285,1110,400);c.restore();
   c.strokeStyle=gold;c.lineWidth=9;c.strokeRect(137,277,1126,416);c.strokeStyle=cream;c.lineWidth=2;c.strokeRect(151,291,1098,388);
-  // Rich burgundy title plaque, inspired by the old Dandiya pass's layered brush banner.
-  c.save();c.translate(700,540);c.beginPath();c.moveTo(-480,-95);c.lineTo(470,-95);c.lineTo(500,-60);c.lineTo(475,75);c.lineTo(420,93);c.lineTo(-465,93);c.lineTo(-500,58);c.closePath();c.fillStyle=burg;c.fill();c.strokeStyle=lightGold;c.lineWidth=5;c.stroke();c.strokeStyle='rgba(241,217,158,.55)';c.lineWidth=1.5;c.strokeRect(-450,-75,900,150);c.restore();
-  txt('SAND & SONGS',700,535,'bold 76px Georgia',lightGold,'center');
-  txt('TIDE & TUNES',700,590,'bold 34px Georgia',cream,'center');
-  txt('WHERE CHRISTMAS MEETS THE COAST',700,650,'bold 14px Arial',cream,'center');
+  // Small, elegant title treatment directly on the artwork — no heavy plaque or box.
+  c.save();c.textAlign='center';c.shadowColor='rgba(25,12,15,.75)';c.shadowBlur=12;c.shadowOffsetY=3;
+  txt('SAND & SONGS',700,555,'bold 48px Georgia',lightGold,'center');
+  txt('TIDE & TUNES',700,602,'bold 27px Georgia',cream,'center');
+  txt('WHERE CHRISTMAS MEETS THE COAST',700,645,'bold 13px Arial',cream,'center');
+  c.restore();
   // Musical ornament accents.
   txt('♫',105,510,'bold 72px Georgia',burg,'center');txt('♪',1295,510,'bold 72px Georgia',burg,'center');
   flourish(95,740,1);flourish(1305,740,-1);
