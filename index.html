@@ -286,7 +286,18 @@ function el(tag,text,cls){
 function notice(s,bad=false){
   $('live').replaceChildren(el('div',s,bad?'error':'success'));
 }
+function clearValidationNotice(){
+  const message=$('live').firstElementChild;
+  if(message?.classList.contains('error')) $('live').replaceChildren();
+}
+document.addEventListener('input',e=>{
+  if(e.target.matches('input,select,textarea')) clearValidationNotice();
+});
+document.addEventListener('change',e=>{
+  if(e.target.matches('input,select,textarea')) clearValidationNotice();
+});
 async function work(button,fn){
+  clearValidationNotice();
   button.disabled=true;
   try{await fn();}
   catch(e){notice(e.message||String(e),true);}
