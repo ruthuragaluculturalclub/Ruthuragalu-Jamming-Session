@@ -565,69 +565,75 @@ $('bookNav').onclick=()=>{
 async function downloadEntryPass(r,share=true){
   const canvas=document.createElement('canvas');canvas.width=1400;canvas.height=1800;
   const c=canvas.getContext('2d'),W=1400,H=1800;
-  const ink='#071b29',deep='#06131f',cream='#fff8ec',gold='#e8c88f',coral='#e7a17f',muted='#c7d0d2';
-  const txt=(v,x,y,font,color=cream,align='left')=>{c.font=font;c.fillStyle=color;c.textAlign=align;c.fillText(v,x,y);};
+  const gold='#d9b778',pale='#f3dfb6',paper='#e8d7b7',navy='#081b26',dark='#06131c',rust='#a95e3d';
+  const txt=(v,x,y,font,color=pale,align='left')=>{c.font=font;c.fillStyle=color;c.textAlign=align;c.fillText(v,x,y);};
   const line=(x1,y1,x2,y2,color,width=1)=>{c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.strokeStyle=color;c.lineWidth=width;c.stroke();};
-  // Editorial festival credential: cinematic image, asymmetric title, restrained information panel.
-  c.fillStyle=deep;c.fillRect(0,0,W,H);
+  const rounded=(x,y,w,h,r,fill,stroke)=>{c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=fill;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=2;c.stroke();}};
+  // Collectible expedition-pass aesthetic: engraved frame, monumental coastal gateway, restrained metallic palette.
+  c.fillStyle=dark;c.fillRect(0,0,W,H);
+  const bg=c.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#193746');bg.addColorStop(.5,'#0a202c');bg.addColorStop(1,'#040d14');c.fillStyle=bg;c.fillRect(0,0,W,H);
+  // Fine double-rule passport border and corner ornaments.
+  c.strokeStyle=gold;c.lineWidth=3;c.strokeRect(34,34,W-68,H-68);
+  c.strokeStyle='rgba(217,183,120,.55)';c.lineWidth=1.5;c.strokeRect(49,49,W-98,H-98);
+  const corner=(x,y,sx,sy)=>{c.save();c.translate(x,y);c.scale(sx,sy);c.strokeStyle=gold;c.lineWidth=2;c.beginPath();c.moveTo(0,70);c.quadraticCurveTo(0,0,70,0);c.moveTo(14,70);c.quadraticCurveTo(14,14,70,14);c.moveTo(0,34);c.lineTo(34,0);c.stroke();c.restore();};
+  corner(55,55,1,1);corner(W-55,55,-1,1);corner(55,H-55,1,-1);corner(W-55,H-55,-1,-1);
+  // Masthead with official-looking issuer hierarchy.
+  txt('RUTHURAGALU',700,125,'bold 40px Georgia',pale,'center');
+  txt('A TELUGU CULTURAL CLUB',700,163,'bold 13px Arial',gold,'center');
+  txt('IN ASSOCIATION WITH  •  VENNALA RESORTS',700,207,'bold 15px Arial',paper,'center');
+  line(150,238,1250,238,'rgba(217,183,120,.7)',2);
+  // A real beach concert photograph sits inside a drawn monumental arch.
   const photo=new Image();photo.crossOrigin='anonymous';
   photo.src='https://static.wixstatic.com/media/599909_af68d56854a047af813550c903f802a8~mv2.png/v1/fill/w_980%2Ch_653%2Cal_c%2Cq_90%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/599909_af68d56854a047af813550c903f802a8~mv2.png';
+  c.save();
+  c.beginPath();c.moveTo(150,840);c.lineTo(150,510);c.quadraticCurveTo(150,300,700,300);c.quadraticCurveTo(1250,300,1250,510);c.lineTo(1250,840);c.closePath();c.clip();
   try{
     await new Promise((resolve,reject)=>{photo.onload=resolve;photo.onerror=reject;});
-    const ih=1190,scale=Math.max(W/photo.naturalWidth,ih/photo.naturalHeight);
-    const sw=W/scale,sh=ih/scale,sx=(photo.naturalWidth-sw)/2,sy=(photo.naturalHeight-sh)/2;
-    c.drawImage(photo,sx,sy,sw,sh,0,0,W,ih);
+    const x=150,y=300,w=1100,h=540,scale=Math.max(w/photo.naturalWidth,h/photo.naturalHeight);
+    const sw=w/scale,sh=h/scale,sx=(photo.naturalWidth-sw)/2,sy=(photo.naturalHeight-sh)/2;
+    c.drawImage(photo,sx,sy,sw,sh,x,y,w,h);
   }catch(e){
-    const bg=c.createLinearGradient(0,0,W,ih);bg.addColorStop(0,'#e9a17d');bg.addColorStop(.48,'#27576a');bg.addColorStop(1,'#092332');c.fillStyle=bg;c.fillRect(0,0,W,ih);
+    const sky=c.createLinearGradient(0,300,0,840);sky.addColorStop(0,'#d98d66');sky.addColorStop(.55,'#e9b887');sky.addColorStop(.56,'#2b6571');sky.addColorStop(1,'#102c3b');c.fillStyle=sky;c.fillRect(150,300,1100,540);
   }
-  // Cinematic left-side veil keeps the type legible while leaving the beach concert visible.
-  const veil=c.createLinearGradient(0,0,1120,0);
-  veil.addColorStop(0,'rgba(3,17,27,.96)');veil.addColorStop(.48,'rgba(3,17,27,.76)');veil.addColorStop(.78,'rgba(3,17,27,.20)');veil.addColorStop(1,'rgba(3,17,27,.02)');
-  c.fillStyle=veil;c.fillRect(0,0,W,1190);
-  const fade=c.createLinearGradient(0,850,0,1190);fade.addColorStop(0,'rgba(6,19,31,0)');fade.addColorStop(1,'#06131f');c.fillStyle=fade;c.fillRect(0,850,W,340);
-  // A clean co-branded masthead, not a boxed logo strip.
-  txt('RUTHURAGALU',82,108,'bold 39px Georgia',cream);
-  txt('A TELUGU CULTURAL CLUB',85,145,'bold 13px Arial',gold);
-  txt('PRESENTS',85,177,'bold 11px Arial',muted);
-  line(790,72,790,166,'rgba(232,200,143,.7)',2);
-  txt('IN ASSOCIATION WITH',840,103,'bold 12px Arial',gold);
-  txt('VENNALA RESORTS',840,146,'bold 29px Georgia',cream);
-  // The event title owns the composition.
-  txt('THE BEACH  /  THE MUSIC  /  THE MEMORIES',88,330,'bold 15px Arial',gold);
-  txt('SAND &',78,505,'bold 116px Georgia',cream);
-  txt('SONGS',78,625,'bold 142px Georgia',cream);
-  c.fillStyle=coral;c.fillRect(88,671,112,7);
-  txt('TIDE & TUNES',88,755,'bold 42px Georgia',gold);
-  txt('WHERE CHRISTMAS MEETS',88,820,'bold 17px Arial',cream);
-  txt('THE COAST',88,849,'bold 17px Arial',cream);
-  // Subtle festival marker over the image.
-  c.save();c.translate(1280,790);c.rotate(-Math.PI/2);txt('CHIRALA  •  25 DECEMBER 2026',0,0,'bold 13px Arial','rgba(255,248,236,.9)','center');c.restore();
-  // Information zone: clear hierarchy, generous spacing, no receipt-like boxes.
-  c.fillStyle=deep;c.fillRect(0,1115,W,685);
-  c.fillStyle=coral;c.fillRect(0,1115,140,6);
-  txt('YOUR FESTIVAL ENTRY',82,1200,'bold 15px Arial',gold);
-  txt('PAYMENT CONFIRMED',1318,1200,'bold 12px Arial',muted,'right');
-  txt('FRIDAY  /  25 DECEMBER 2026',82,1280,'bold 25px Georgia',cream);
-  txt('VENNALA RESORTS  ·  CHIRALA',1318,1280,'bold 17px Arial',gold,'right');
-  line(82,1320,1318,1320,'rgba(232,200,143,.35)',1);
-  txt('WELCOME TO THE COAST,',82,1390,'bold 13px Arial',muted);
-  let guest=String(r.name||'Guest').trim();
-  c.font='bold 51px Georgia';
-  if(c.measureText(guest).width>1210)c.font='bold 38px Georgia';
-  if(c.measureText(guest).width>1210)guest=guest.slice(0,30)+'…';
-  txt(guest,82,1460,c.font,cream);
-  line(82,1500,1318,1500,'rgba(232,200,143,.35)',1);
-  txt('BOOKING ID',82,1560,'bold 12px Arial',muted);
-  txt(String(r.id||''),82,1610,'bold 26px monospace',gold);
-  txt('ADMISSION',1318,1560,'bold 12px Arial',muted,'right');
-  txt(String(r.quantity||1)+' '+(Number(r.quantity)===1?'GUEST':'GUESTS'),1318,1610,'bold 29px Georgia',cream,'right');
-  txt('SHOW THIS PASS AT THE ENTRY  ·  VALID FOR '+String(r.quantity||1)+' PEOPLE',82,1690,'bold 13px Arial',muted);
-  txt('@RUTHURAGALU_VIJ',82,1750,'bold 13px Arial',gold);
-  txt('WITH LOVE, TEAM RUTHURAGALU',1318,1750,'bold 12px Arial',muted,'right');
+  const shade=c.createLinearGradient(0,300,0,840);shade.addColorStop(0,'rgba(3,13,19,.12)');shade.addColorStop(.65,'rgba(3,13,19,.05)');shade.addColorStop(1,'rgba(3,13,19,.78)');c.fillStyle=shade;c.fillRect(150,300,1100,540);
+  c.restore();
+  // Ornamental arch follows the photograph and creates a ceremonial portal.
+  c.strokeStyle=gold;c.lineWidth=7;c.beginPath();c.moveTo(140,850);c.lineTo(140,510);c.quadraticCurveTo(140,288,700,288);c.quadraticCurveTo(1260,288,1260,510);c.lineTo(1260,850);c.stroke();
+  c.strokeStyle='rgba(243,223,182,.7)';c.lineWidth=2;c.beginPath();c.moveTo(163,842);c.lineTo(163,515);c.quadraticCurveTo(163,315,700,315);c.quadraticCurveTo(1237,315,1237,515);c.lineTo(1237,842);c.stroke();
+  // Seal medallion: sun over waves, with a small music-note mark.
+  c.save();c.translate(700,870);
+  c.beginPath();c.arc(0,0,78,0,Math.PI*2);c.fillStyle=navy;c.fill();c.strokeStyle=gold;c.lineWidth=4;c.stroke();
+  c.beginPath();c.arc(0,0,65,0,Math.PI*2);c.strokeStyle='rgba(217,183,120,.65)';c.lineWidth=1.5;c.stroke();
+  c.beginPath();c.arc(0,-12,24,Math.PI,Math.PI*2);c.fillStyle=rust;c.fill();
+  c.fillStyle=gold;c.fillRect(-43,10,86,3);
+  for(let i=0;i<3;i++){c.beginPath();c.moveTo(-42,24+i*12);c.quadraticCurveTo(0,8+i*12,42,24+i*12);c.strokeStyle=gold;c.lineWidth=2;c.stroke();}
+  txt('♪',0,13,'bold 29px Georgia',pale,'center');
+  c.restore();
+  txt('THE COASTAL EDITION',700,1000,'bold 15px Arial',gold,'center');
+  txt('SAND & SONGS',700,1088,'bold 83px Georgia',pale,'center');
+  txt('TIDE & TUNES',700,1150,'bold 38px Georgia',gold,'center');
+  txt('WHERE CHRISTMAS MEETS THE COAST',700,1192,'bold 15px Arial',paper,'center');
+  // Credential details on a warm, engraved-paper panel.
+  rounded(83,1240,1234,435,8,'#e8d7b7',gold);
+  txt('OFFICIAL FESTIVAL CREDENTIAL',125,1300,'bold 15px Arial','#563c27');
+  txt('25 DECEMBER 2026',1275,1300,'bold 16px Arial','#563c27','right');
+  line(125,1325,1275,1325,'rgba(86,60,39,.45)',1.5);
+  txt('ADMITTED GUEST',125,1380,'bold 12px Arial','#795d3c');
+  let guest=String(r.name||'Guest').trim();c.font='bold 45px Georgia';if(c.measureText(guest).width>1080)c.font='bold 34px Georgia';if(c.measureText(guest).width>1080)guest=guest.slice(0,28)+'…';
+  txt(guest,125,1440,c.font,'#172a30');
+  line(125,1470,1275,1470,'rgba(86,60,39,.35)',1);
+  txt('PASS / BOOKING ID',125,1520,'bold 12px Arial','#795d3c');
+  txt(String(r.id||''),125,1565,'bold 23px monospace','#563c27');
+  txt('ADMIT',1275,1520,'bold 12px Arial','#795d3c','right');
+  txt(String(r.quantity||1)+' '+(Number(r.quantity)===1?'GUEST':'GUESTS'),1275,1565,'bold 27px Georgia','#172a30','right');
+  txt('VENNALA RESORTS  ·  CHIRALA',125,1625,'bold 15px Arial','#563c27');
+  txt('SHOW THIS PASS AT THE ENTRY',1275,1625,'bold 12px Arial','#795d3c','right');
+  txt('RUTHURAGALU  •  A TELUGU CULTURAL CLUB',700,1730,'bold 13px Arial',gold,'center');
+  txt('WITH LOVE, TEAM RUTHURAGALU',700,1760,'bold 11px Arial',paper,'center');
   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.97));if(!blob)throw new Error('Could not create the entry pass image. Please try again.');
   const safeId=String(r.id||'booking').replace(/[^a-z0-9_-]/gi,'');
   const file=new File([blob],'Ruthuragalu-Entry-Pass-'+safeId+'.jpg',{type:'image/jpeg'});
-  if(share&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Ruthuragalu Entry Pass'});return;}
+  if(share&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Ruthuragalu Festival Pass'});return;}
   const link=document.createElement('a');link.download=file.name;link.href=URL.createObjectURL(blob);document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),1500);
   notice(share?'Entry pass image downloaded. Open WhatsApp and attach the image to send it.':'Sample preview downloaded. This is not a valid ticket.');
 }
