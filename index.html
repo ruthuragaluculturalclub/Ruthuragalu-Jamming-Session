@@ -576,10 +576,17 @@ async function downloadEntryPass(r,share=true){
   const flower=(x,y,scale=1)=>{c.save();c.translate(x,y);c.scale(scale,scale);for(let i=0;i<8;i++){c.rotate(Math.PI/4);c.beginPath();c.ellipse(0,-28,13,26,0,0,Math.PI*2);c.fillStyle=i%2?'#d78a79':'#e8b9a1';c.fill();c.strokeStyle=gold;c.lineWidth=1.4;c.stroke();}c.beginPath();c.arc(0,0,13,0,Math.PI*2);c.fillStyle=gold;c.fill();c.restore();};
   const leaf=(x,y,angle,scale=1,color='#54715b')=>{c.save();c.translate(x,y);c.rotate(angle);c.scale(scale,scale);c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(58,-42,116,0);c.quadraticCurveTo(58,42,0,0);c.fillStyle=color;c.fill();c.strokeStyle='#d8c08d';c.lineWidth=1.5;c.stroke();c.beginPath();c.moveTo(0,0);c.lineTo(110,0);c.stroke();c.restore();};
   const flourish=(x,y,flip=1)=>{c.save();c.translate(x,y);c.scale(flip,1);c.strokeStyle=gold;c.lineWidth=3;c.beginPath();c.moveTo(0,0);c.bezierCurveTo(35,-45,75,-40,80,0);c.bezierCurveTo(85,32,45,35,42,8);c.bezierCurveTo(40,-10,63,-14,67,2);c.moveTo(0,0);c.bezierCurveTo(25,42,62,50,100,20);c.stroke();c.restore();};
-  // Soft coastal palette: sunlit sand, sea-glass aqua and a warm shoreline.
-  const bg=c.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#fff7e8');bg.addColorStop(.34,'#e8f2e9');bg.addColorStop(.68,'#d5ebe6');bg.addColorStop(1,'#f5e5ca');c.fillStyle=bg;c.fillRect(0,0,W,H);
-  const shore=c.createLinearGradient(0,0,W,0);shore.addColorStop(0,'rgba(238,205,157,.16)');shore.addColorStop(.5,'rgba(255,255,255,.08)');shore.addColorStop(1,'rgba(112,177,171,.12)');c.fillStyle=shore;c.fillRect(0,0,W,H);
-  for(let i=0;i<2200;i++){const x=(i*197)%W,y=(i*317)%H;c.fillStyle=i%2?'rgba(57,91,78,.022)':'rgba(255,255,255,.16)';c.fillRect(x,y,2,2);}
+  // A more expressive coastal backdrop: turquoise shallows, sunlit sand and flowing surf.
+  const bg=c.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#d9efeb');bg.addColorStop(.28,'#f4f5e8');bg.addColorStop(.62,'#c5e4df');bg.addColorStop(1,'#f0d7b0');c.fillStyle=bg;c.fillRect(0,0,W,H);
+  // Warm shoreline glow drifting diagonally across the paper.
+  const glow=c.createRadialGradient(1120,1380,30,1120,1380,760);glow.addColorStop(0,'rgba(255,224,171,.52)');glow.addColorStop(1,'rgba(255,224,171,0)');c.fillStyle=glow;c.fillRect(0,0,W,H);
+  // Layered tide ribbons along both sides, like a stylised aerial shoreline.
+  const wave=(side,y,amp,color,width)=>{c.beginPath();if(side==='left'){c.moveTo(48,y);c.bezierCurveTo(92,y-amp,118,y+amp,150,y);c.bezierCurveTo(175,y-amp*.7,190,y+amp*.6,215,y+8);}else{c.moveTo(1185,y+8);c.bezierCurveTo(1215,y-amp*.6,1230,y+amp*.7,1250,y);c.bezierCurveTo(1282,y+amp,1308,y-amp,1352,y);}c.strokeStyle=color;c.lineWidth=width;c.stroke();};
+  for(let y=330;y<1660;y+=92){wave('left',y,22,'rgba(47,133,132,.22)',5);wave('right',y+38,18,'rgba(47,133,132,.19)',5);}
+  // Foam-like fine contours give the background a recognisable beach-and-sea feel.
+  c.save();c.lineCap='round';for(let j=0;j<7;j++){c.beginPath();c.moveTo(60,1500+j*24);c.bezierCurveTo(310,1440+j*20,420,1580+j*18,690,1515+j*22);c.bezierCurveTo(940,1450+j*18,1080,1570+j*16,1340,1495+j*20);c.strokeStyle=j%2?'rgba(255,255,255,.22)':'rgba(46,133,132,.10)';c.lineWidth=j%2?5:3;c.stroke();}c.restore();
+  // Fine sunlit sand grain, kept subtle so the ticket details stay crisp.
+  for(let i=0;i<2600;i++){const x=(i*197)%W,y=(i*317)%H;c.fillStyle=i%2?'rgba(57,91,78,.025)':'rgba(255,255,255,.18)';c.fillRect(x,y,2,2);}
   // Ornate double frame and filigree corners.
   c.strokeStyle=gold;c.lineWidth=7;c.strokeRect(28,28,W-56,H-56);c.strokeStyle='#8f6339';c.lineWidth=2;c.strokeRect(44,44,W-88,H-88);c.strokeStyle='rgba(201,155,79,.55)';c.lineWidth=1;c.strokeRect(57,57,W-114,H-114);
   [[72,72,1,1],[1328,72,-1,1],[72,1728,1,-1],[1328,1728,-1,-1]].forEach(([x,y,sx,sy])=>{c.save();c.translate(x,y);c.scale(sx,sy);flourish(0,0,1);c.restore();});
