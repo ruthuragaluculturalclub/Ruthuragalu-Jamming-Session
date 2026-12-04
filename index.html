@@ -572,7 +572,7 @@ $('bookNav').onclick=()=>{
 
 async function downloadEntryPass(r,share=true){
   const photo=new Image();
-  photo.src=new URL('./Ruthuragalu_Entry_Pass_Master_Template.png.png',document.baseURI).href;
+  photo.src=new URL('./Ruthuragalu_Entry_Pass_Master_Template.png.png?v=20261204c',document.baseURI).href;
   try{await photo.decode();}catch(e){throw new Error('The new teal-and-gold entry-pass template could not be loaded. Please refresh and try again.');}
 
   // Render at 2x the master artwork's native 1024 × 1536 resolution.
@@ -584,22 +584,21 @@ async function downloadEntryPass(r,share=true){
   c.imageSmoothingQuality='high';
   c.drawImage(photo,0,0,W,H);
 
-  // Erase the template's printed "DD MONTH YYYY" placeholder using clean
-  // texture sampled from the empty part of this same date row (right of the text).
-  // Mirrored tiles keep the fill natural and avoid a flat rectangular patch.
+  // Erase the printed "DD MONTH YYYY" placeholder using a clean teal patch.
+  // Source coordinates refer to the 1024×1536 original; destination is scaled.
   c.save();
   c.beginPath();
   c.rect(205*scale,1278*scale,225*scale,40*scale);
   c.clip();
-  for(let x=205, i=0; x<430; x+=50, i++){
-    const width=Math.min(50,430-x);
+  for(let x=205,i=0;x<430;x+=55,i++){
+    const w=Math.min(55,430-x);
     c.save();
-    if(i%2===1){
-      c.translate((x+width)*scale,0);
+    if(i%2){
+      c.translate((x+w)*scale,0);
       c.scale(-1,1);
-      c.drawImage(photo,430*scale,1278*scale,width*scale,40*scale,0,1278*scale,width*scale,40*scale);
+      c.drawImage(photo,430,1280,w,40,0,1278*scale,w*scale,40*scale);
     }else{
-      c.drawImage(photo,430*scale,1278*scale,width*scale,40*scale,x*scale,1278*scale,width*scale,40*scale);
+      c.drawImage(photo,430,1280,w,40,x*scale,1278*scale,w*scale,40*scale);
     }
     c.restore();
   }
