@@ -64,6 +64,31 @@ footer{max-width:1160px;margin:28px auto 0;padding:24px 24px 32px;border-top:1px
 @media(max-width:480px){.brand{font-size:19px;letter-spacing:2px}.tag{font-size:9px;letter-spacing:1.5px}nav{gap:6px}nav button{padding:8px 10px;font-size:11px}main{padding:27px 14px 20px}.layout{gap:22px}.hero h1{font-size:clamp(35px,10vw,48px);letter-spacing:-1px}.hero .sub{font-size:15px}.card{padding:20px}.row{gap:9px}footer{padding:20px 16px 28px;flex-direction:column;gap:8px}.ticket-counters{gap:8px}.ticket-counters>div{padding:10px}}
 @media(max-width:380px){.ticket-counters strong{font-size:18px}}
 @media print{header,footer,.hero,#formCard,#live,.noPrint{display:none!important}.layout{display:block}main{padding:0}.card{border:0;box-shadow:none}.ticket{page-break-inside:avoid}body{background:white}}
+
+/* Full-bleed beach cover: content sits directly over the photograph */
+header{background:rgba(9,35,39,.18);color:#fffaf1;border-bottom:1px solid rgba(255,250,241,.22);box-shadow:none;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.brand,.tag{color:#fffaf1;text-shadow:0 2px 12px rgba(0,0,0,.55)}
+.hero,.card{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.hero{padding:28px 12px 26px}
+.card{padding:clamp(23px,3vw,34px)}
+#formCard:before{display:none!important}
+.ticket-counters>div{background:transparent!important;border:0!important;border-radius:0!important;padding:8px 0!important}
+.pill{background:rgba(255,250,241,.16);border-color:rgba(255,250,241,.55);color:#fffaf1;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.hero .eyebrow,.hero h1,.hero h2,.hero .sub,.hero .muted,.hero p,.hero a,
+#formCard h2,#formCard p,#formCard label,#formCard .total span,#formCard .total strong,
+#formCard .ticket-counters strong,#formCard .ticket-counters small,#formCard summary{
+ color:#fffaf1!important;text-shadow:0 2px 12px rgba(0,0,0,.72)
+}
+.hero h1 em{color:#f3d49a!important}
+.hero .muted:nth-of-type(2){background:transparent!important;border-left:2px solid #f3d49a;border-radius:0}
+.hero p[style*="font-weight:700"] span{color:#f3d49a!important}
+input,select,textarea{background:rgba(255,250,241,.88);border-color:rgba(255,250,241,.72);color:#173b39}
+.note{background:rgba(255,250,241,.16);border:1px solid rgba(255,250,241,.36);color:#fffaf1}
+.total{border-top-color:rgba(255,250,241,.45)}
+.details{border-top-color:rgba(255,250,241,.4)}
+footer{color:#fffaf1;border-top-color:rgba(255,250,241,.35);text-shadow:0 2px 10px rgba(0,0,0,.7)}
+@media(max-width:800px){.hero{padding:23px 8px}}
+
 </style>
 </head>
 <body>
