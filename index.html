@@ -583,9 +583,12 @@ async function downloadEntryPass(r,share=true){
   // Deep, restrained photo grade; keep the actual shoreline and performers visible.
   const shade=c.createLinearGradient(0,0,0,1030);shade.addColorStop(0,'rgba(5,17,27,.66)');shade.addColorStop(.40,'rgba(5,17,27,.10)');shade.addColorStop(.72,'rgba(5,17,27,.08)');shade.addColorStop(1,'rgba(5,17,27,.78)');c.fillStyle=shade;c.fillRect(0,0,W,1030);
   // Small masthead and oversized editorial title.
-  txt('RUTHURAGALU',92,105,'bold 27px Arial',cream);
-  txt('P R E S E N T S',94,143,'16px Arial',gold);
-  line(92,174,340,174,'rgba(245,238,226,.72)',2);
+  // Brand masthead: make Ruthuragalu unmistakable at first glance.
+  c.fillStyle='rgba(7,20,30,.68)';c.fillRect(66,58,590,142);
+  c.strokeStyle='rgba(232,203,145,.9)';c.lineWidth=2;c.strokeRect(66,58,590,142);
+  txt('RUTHURAGALU',96,125,'bold 48px Georgia','#fff8ed');
+  txt('A TELUGU CULTURAL CLUB',100,160,'bold 15px Arial','#e8cb91');
+  txt('P R E S E N T S',100,185,'bold 13px Arial','#fff8ed');
   // Hero title lock-up: a bold, high-contrast festival masthead.
   c.save();
   c.shadowColor='rgba(0,0,0,.48)';c.shadowBlur=26;c.shadowOffsetX=0;c.shadowOffsetY=8;
@@ -602,10 +605,9 @@ async function downloadEntryPass(r,share=true){
   // Hard transition into a warm paper stock panel: deliberately unlike a generic ticket template.
   c.fillStyle=cream;c.fillRect(0,1030,W,770);
   c.fillStyle=gold;c.fillRect(0,1030,18,770);
-  txt('YOUR NIGHT BY THE SEA',88,1110,'bold 16px Arial','#80633e');
-  txt('OFFICIAL ENTRY PASS',88,1175,'bold 40px Georgia',ink);
-  txt('PAYMENT CONFIRMED',1310,1165,'bold 14px Arial','#80633e','right');
-  line(88,1210,1312,1210,'rgba(16,29,39,.25)',1.5);
+  txt('OFFICIAL ENTRY PASS',88,1110,'bold 38px Georgia',ink);
+  txt('PAYMENT CONFIRMED',1312,1105,'bold 14px Arial','#80633e','right');
+  line(88,1145,1312,1145,'rgba(16,29,39,.25)',1.5);
   txt('GUEST',88,1270,'bold 13px Arial','#7d756b');
   let guest=String(r.name||'Guest').trim();c.font='bold 54px Georgia';if(c.measureText(guest).width>1180)c.font='bold 40px Georgia';if(c.measureText(guest).width>1180)guest=guest.slice(0,30)+'…';
   txt(guest,88,1340,c.font,ink);
@@ -615,11 +617,15 @@ async function downloadEntryPass(r,share=true){
   txt('ADMISSION',1312,1435,'bold 13px Arial','#7d756b','right');
   txt(''+String(r.quantity||1)+' '+(Number(r.quantity)===1?'GUEST':'GUESTS'),1312,1490,'bold 30px Georgia',ink,'right');
   line(88,1535,1312,1535,'rgba(16,29,39,.22)',1);
-  txt('FRIDAY  /  25 DECEMBER 2026',88,1600,'bold 22px Arial',ink);
-  txt('VENNALA RESORTS  ·  CHIRALA',1312,1600,'bold 19px Arial','#80633e','right');
-  txt('SHOW THIS PASS AT THE ENTRY  ·  VALID FOR '+String(r.quantity||1)+' PEOPLE',88,1675,'bold 14px Arial',ink);
-  txt('@RUTHURAGALU_VIJ',88,1730,'bold 13px Arial','#80633e');
-  txt('WITH LOVE, TEAM RUTHURAGALU',1312,1730,'bold 13px Arial','#80633e','right');
+  txt('FRIDAY  /  25 DECEMBER 2026',88,1585,'bold 22px Arial',ink);
+  txt('CHIRALA',1312,1585,'bold 19px Arial','#80633e','right');
+  // Partner credit is deliberately treated as a co-brand, not a tiny footer.
+  c.fillStyle='#e8ddca';c.fillRect(70,1615,1260,92);
+  txt('IN ASSOCIATION WITH',98,1650,'bold 12px Arial','#80633e');
+  txt('VENNALA RESORTS',98,1687,'bold 30px Georgia',ink);
+  txt('SHOW THIS PASS AT THE ENTRY  ·  VALID FOR '+String(r.quantity||1)+' PEOPLE',1310,1665,'bold 13px Arial','#5c554c','right');
+  txt('@RUTHURAGALU_VIJ',88,1745,'bold 13px Arial','#80633e');
+  txt('WITH LOVE, TEAM RUTHURAGALU',1312,1745,'bold 13px Arial','#80633e','right');
   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.97));if(!blob)throw new Error('Could not create the entry pass image. Please try again.');
   const safeId=String(r.id||'booking').replace(/[^a-z0-9_-]/gi,'');
   const file=new File([blob],'Ruthuragalu-Entry-Pass-'+safeId+'.jpg',{type:'image/jpeg'});
