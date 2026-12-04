@@ -573,63 +573,62 @@ $('bookNav').onclick=()=>{
 async function downloadEntryPass(r,share=true){
   const canvas=document.createElement('canvas');canvas.width=1400;canvas.height=1800;
   const c=canvas.getContext('2d'),W=1400,H=1800;
-  try{await document.fonts.ready;await document.fonts.load('700 62px "Noto Serif Telugu"');}catch(e){}
-  const gold='#f6d18b',cream='#fff5e5',navy='#071e2b',coral='#c94a42';
+  try{await document.fonts.ready;await document.fonts.load('800 64px "Noto Serif Telugu"');}catch(e){}
+  const gold='#f4d18d',cream='#fff5e7',navy='#061b29';
   const txt=(v,x,y,font,color=cream,align='left')=>{c.font=font;c.fillStyle=color;c.textAlign=align;c.fillText(v,x,y);};
   const round=(x,y,w,h,r,fill,stroke=null,lw=2)=>{c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=fill;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke();}};
   const line=(x1,y1,x2,y2,color,width=2)=>{c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.strokeStyle=color;c.lineWidth=width;c.stroke();};
-  // Use the actual uploaded Santa-on-the-beach photograph as the pass artwork.
   const photo=new Image();photo.src=new URL('./ruthuragalu-santa-beach.jpg',document.baseURI).href;
-  try{await photo.decode();}catch(e){throw new Error('The beach pass photo could not be loaded. Please refresh the page and try again.');}
-  const scale=Math.max(W/photo.width,H/photo.height),dw=photo.width*scale,dh=photo.height*scale;
-  c.drawImage(photo,(W-dw)/2,(H-dh)/2,dw,dh);
-  // Cinematic colour grade and carefully placed overlays keep all ticket text readable.
-  const shade=c.createLinearGradient(0,0,0,H);
-  shade.addColorStop(0,'rgba(3,20,30,.60)');shade.addColorStop(.34,'rgba(3,20,30,.04)');
-  shade.addColorStop(.53,'rgba(3,20,30,.28)');shade.addColorStop(.68,'rgba(3,17,27,.88)');
-  shade.addColorStop(1,'rgba(2,13,23,.98)');
-  c.fillStyle=shade;c.fillRect(0,0,W,H);
-  // Brand plaque — correct Telugu spelling is typeset separately over the photo.
-  round(95,65,1210,300,26,'rgba(3,24,35,.78)',gold,3);
-  txt('ఋతురాగాలు',700,145,'700 66px "Noto Serif Telugu", "Noto Sans Telugu", Gautami, "Nirmala UI", serif',gold,'center');
-  txt('RUTHURAGALU',700,205,'bold 37px Georgia',cream,'center');
-  txt('A TELUGU CULTURAL CLUB',700,238,'bold 15px Arial','#f4dfbd','center');
-  line(390,263,1010,263,'rgba(246,209,139,.8)',2);
-  txt('IN ASSOCIATION WITH',700,300,'bold 14px Arial','#f4dfbd','center');
-  txt('VENNALA RESORTS',700,340,'bold 30px Georgia',gold,'center');
-  // Event title over the photographic scene.
-  c.save();c.shadowColor='rgba(0,0,0,.75)';c.shadowBlur=24;
-  txt('SAND & SONGS',700,565,'bold 76px Georgia',cream,'center');
-  txt('TIDE & TUNES',700,625,'bold 43px Georgia',gold,'center');
-  txt('WHERE CHRISTMAS MEETS THE COAST',700,670,'bold 19px Arial',cream,'center');
+  try{await photo.decode();}catch(e){throw new Error('The beach pass photo could not be loaded. Please refresh and try again.');}
+  // Important: the uploaded artwork is a complete poster. Crop to the actual Santa/coast photograph only,
+  // excluding its baked-in (incorrect) signboard and fake ticket/QR so no lettering is duplicated.
+  c.fillStyle=navy;c.fillRect(0,0,W,H);
+  const sx=0,sy=330,sw=720,sh=410,dx=0,dy=285,dw=1400,dh=798;
+  c.drawImage(photo,sx,sy,sw,sh,dx,dy,dw,dh);
+  const vignette=c.createLinearGradient(0,285,0,1083);
+  vignette.addColorStop(0,'rgba(2,18,28,.10)');vignette.addColorStop(.48,'rgba(2,18,28,.05)');vignette.addColorStop(1,'rgba(2,18,28,.82)');
+  c.fillStyle=vignette;c.fillRect(0,285,1400,798);
+  // Single clean brand masthead, separate from the photo.
+  c.fillStyle='#061b29';c.fillRect(0,0,W,285);
+  round(80,35,1240,220,24,'rgba(8,39,52,.98)',gold,3);
+  txt('ఋతురాగాలు',700,112,'800 64px "Noto Serif Telugu", "Noto Sans Telugu", Gautami, "Nirmala UI", serif',gold,'center');
+  txt('RUTHURAGALU',700,165,'bold 38px Georgia',cream,'center');
+  txt('A TELUGU CULTURAL CLUB',700,195,'bold 14px Arial','#ead9bb','center');
+  line(400,211,1000,211,'rgba(244,209,141,.7)',2);
+  txt('IN ASSOCIATION WITH',700,237,'bold 12px Arial','#ead9bb','center');
+  txt('VENNALA RESORTS',700,267,'bold 25px Georgia',gold,'center');
+  // One event title over the clean photographic crop.
+  c.save();c.shadowColor='rgba(0,0,0,.8)';c.shadowBlur=20;
+  txt('SAND & SONGS',700,890,'bold 70px Georgia',cream,'center');
+  txt('TIDE & TUNES',700,944,'bold 39px Georgia',gold,'center');
+  txt('WHERE CHRISTMAS MEETS THE COAST',700,980,'bold 17px Arial',cream,'center');
   c.restore();
-  // Premium ticket information deck.
-  round(70,895,1260,825,30,'rgba(3,20,31,.94)',gold,4);
-  txt('✦  YOUR FESTIVAL ENTRY PASS  ✦',700,965,'bold 28px Georgia',gold,'center');
-  line(145,1000,1255,1000,'rgba(246,209,139,.6)',2);
-  txt('GUEST NAME',155,1060,'bold 15px Arial','#f2ce8e');
-  let guest=String(r.name||'Guest').trim();c.font='bold 43px Georgia';if(c.measureText(guest).width>570)c.font='bold 32px Georgia';if(c.measureText(guest).width>570)guest=guest.slice(0,25)+'…';
-  txt(guest,155,1120,c.font,cream);
-  round(155,1150,260,52,22,'rgba(246,209,139,.13)',gold,1.5);
-  txt(String(r.quantity||1)+' '+(Number(r.quantity)===1?'GUEST':'GUESTS'),285,1184,'bold 19px Arial',gold,'center');
-  round(790,1030,455,145,20,'rgba(160,40,48,.88)',gold,3);
-  txt('BOOKING ID  /  PASS ID',1017,1078,'bold 15px Arial',cream,'center');
-  let passId=String(r.id||'');c.font='bold 28px monospace';if(c.measureText(passId).width>395)c.font='bold 21px monospace';
-  txt(passId,1017,1135,c.font,gold,'center');
-  line(155,1235,1245,1235,'rgba(246,209,139,.45)',2);
-  txt('DATE',155,1290,'bold 14px Arial','#f2ce8e');
-  txt('25 DECEMBER 2026',155,1335,'bold 25px Georgia',cream);
-  txt('LOCATION',1245,1290,'bold 14px Arial','#f2ce8e','right');
-  txt('VENNALA RESORTS  •  CHIRALA',1245,1335,'bold 23px Georgia',cream,'right');
-  txt('SHOW THIS PASS AT THE ENTRY',700,1400,'bold 20px Georgia',gold,'center');
-  // Unique QR payload is intentionally unchanged for the existing scanner.
+  // Separate dark ticket panel; no text or QR is baked into the background image.
+  round(65,1050,1270,690,28,'rgba(3,20,31,.98)',gold,4);
+  txt('✦  YOUR FESTIVAL ENTRY PASS  ✦',700,1110,'bold 27px Georgia',gold,'center');
+  line(140,1140,1260,1140,'rgba(244,209,141,.55)',2);
+  txt('GUEST NAME',150,1195,'bold 14px Arial','#f2ce8e');
+  let guest=String(r.name||'Guest').trim();c.font='bold 42px Georgia';if(c.measureText(guest).width>560)c.font='bold 31px Georgia';if(c.measureText(guest).width>560)guest=guest.slice(0,25)+'…';
+  txt(guest,150,1252,c.font,cream);
+  round(150,1280,260,48,22,'rgba(244,209,141,.12)',gold,1.5);
+  txt(String(r.quantity||1)+' '+(Number(r.quantity)===1?'GUEST':'GUESTS'),280,1312,'bold 18px Arial',gold,'center');
+  round(790,1170,455,135,18,'#842c35',gold,3);
+  txt('BOOKING ID  /  PASS ID',1017,1212,'bold 14px Arial',cream,'center');
+  let passId=String(r.id||'');c.font='bold 27px monospace';if(c.measureText(passId).width>390)c.font='bold 20px monospace';
+  txt(passId,1017,1270,c.font,gold,'center');
+  line(150,1350,1250,1350,'rgba(244,209,141,.4)',2);
+  txt('DATE',150,1395,'bold 13px Arial','#f2ce8e');
+  txt('25 DECEMBER 2026',150,1435,'bold 23px Georgia',cream);
+  txt('LOCATION',1250,1395,'bold 13px Arial','#f2ce8e','right');
+  txt('VENNALA RESORTS  •  CHIRALA',1250,1435,'bold 21px Georgia',cream,'right');
+  txt('SHOW THIS PASS AT THE ENTRY',700,1485,'bold 18px Georgia',gold,'center');
   const qrHolder=document.createElement('div');
-  new QRCode(qrHolder,{text:'RUTHURAGALU|'+String(r.id||''),width:170,height:170,colorDark:'#071f2b',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+  new QRCode(qrHolder,{text:'RUTHURAGALU|'+String(r.id||''),width:150,height:150,colorDark:'#071f2b',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
   const qrCanvas=qrHolder.querySelector('canvas');
   if(!qrCanvas)throw new Error('Could not generate the entry QR code. Please refresh and try again.');
-  round(605,1430,190,190,16,'#ffffff',gold,4);c.drawImage(qrCanvas,615,1440,170,170);
-  txt('SCAN AT ENTRY',700,1655,'bold 15px Arial',cream,'center');
-  txt('WITH LOVE, TEAM RUTHURAGALU  •  @RUTHURAGALU_VIJ',700,1690,'bold 14px Arial','#f4dfbd','center');
+  round(620,1510,160,160,14,'#ffffff',gold,3);c.drawImage(qrCanvas,625,1515,150,150);
+  txt('SCAN AT ENTRY',700,1690,'bold 14px Arial',cream,'center');
+  txt('WITH LOVE, TEAM RUTHURAGALU  •  @RUTHURAGALU_VIJ',700,1720,'bold 13px Arial','#ead9bb','center');
   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.97));if(!blob)throw new Error('Could not create the entry pass image. Please try again.');
   const safeId=String(r.id||'booking').replace(/[^a-z0-9_-]/gi,'');
   const file=new File([blob],'Ruthuragalu-Entry-Pass-'+safeId+'.jpg',{type:'image/jpeg'});
