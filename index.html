@@ -79,7 +79,6 @@ footer{max-width:1160px;margin:28px auto 0;padding:24px 24px 32px;border-top:1px
     <div class="tag">Where every season has a song</div>
   </div>
   <nav>
-    <button id="bookNav">Book tickets</button>
     <button id="adminNav">Organizer</button>
   </nav>
 </header>
@@ -599,11 +598,6 @@ $('adminNav').onclick=()=>{
   $('publicView').classList.add('hidden');
   $('admin').classList.remove('hidden');
 };
-$('bookNav').onclick=()=>{
-  $('publicView').classList.remove('hidden');
-  $('admin').classList.add('hidden');
-};
-
 async function downloadEntryPass(r,share=true,returnBlob=false){
   const photo=new Image();
   photo.src=new URL('./Ruthuragalu_Entry_Pass_Master_Template.png.png?v=20261204c',document.baseURI).href;
