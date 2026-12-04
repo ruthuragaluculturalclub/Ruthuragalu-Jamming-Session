@@ -397,6 +397,15 @@ function showBooking(){
     qrPanel.append(qrCaption);
     c.append(qrPanel);
 
+    const bankName=el('div',undefined,'note');
+    bankName.style.cssText='margin:14px 0 18px;padding:15px 17px;text-align:center;background:linear-gradient(110deg,#123c3b,#1b5551);border:1px solid #d8bd88;border-radius:12px;color:#fffaf1;box-shadow:0 8px 20px rgba(18,60,59,.14)';
+    const bankLabel=el('div','VERIFY PAYEE NAME BEFORE PAYING');
+    bankLabel.style.cssText='font-size:10px;font-weight:800;letter-spacing:1.8px;color:#e7d2a8;margin-bottom:5px';
+    const bankValue=el('strong','DURGA PRASAD MOPIDEVI');
+    bankValue.style.cssText='display:block;font-size:17px;letter-spacing:.5px;color:#fffaf1';
+    bankName.append(bankLabel,bankValue);
+    c.append(bankName);
+
     if(window.QRCode){
       new QRCode(qrTarget,{
         text:upiParams,
