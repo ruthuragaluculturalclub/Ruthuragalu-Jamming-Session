@@ -718,10 +718,7 @@ async function sendEntryPassWhatsApp(r){
   try{
     const result=await rpc('createTicketPortalLink',organizerKey,r.id);
     const portalUrl=window.location.origin+window.location.pathname+'?ticket='+encodeURIComponent(result.token);
-    const message=whatsappConfirmation(r).replace(
-      '\nWith love, Team Ruthuragalu 💛',
-      '\n🎫 Your personalised entry pass: '+portalUrl+'\nOpen this secure link to view and save your pass. Keep the link private.\n\nWith love, Team Ruthuragalu 💛'
-    );
+    const message='Your booking is confirmed! 🎉\n\nYour entry pass is ready. Download it using the link below:\n'+portalUrl+'\n\nSee you at SAND & SONGS!\nTeam Ruthuragalu 💛';
     chat.location.href='https://wa.me/'+mobile+'?text='+encodeURIComponent(message);
     notice('WhatsApp opened with the confirmation and secure ticket-pass link prefilled. Review it and tap Send.');
   }catch(e){
