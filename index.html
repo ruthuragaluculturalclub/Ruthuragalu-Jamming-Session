@@ -663,7 +663,7 @@ async function downloadEntryPass(r,share=true){
   link.click();
   link.remove();
   setTimeout(()=>URL.revokeObjectURL(link.href),2000);
-  notice(share?'Entry pass image downloaded. Open WhatsApp and attach the image to send it.':'Sample preview downloaded. This is not a valid ticket.');
+  notice(share?'Entry pass image downloaded.':'Entry pass image downloaded. Attach it in the WhatsApp chat before sending.');
 }
 function whatsappConfirmation(r){
   return [
@@ -692,6 +692,32 @@ function whatsappConfirmation(r){
     '',
     'With love, Team Ruthuragalu 💛'
   ].join('\n');
+}
+
+function whatsappEntryPassMessage(r){
+  return whatsappConfirmation(r).replace(
+    '\nWith love, Team Ruthuragalu 💛',
+    '\n🎫 Your personalised entry pass image is attached. Please save it and show it at entry.\n\nWith love, Team Ruthuragalu 💛'
+  );
+}
+
+async function sendEntryPassWhatsApp(r){
+  let mobile=String(r.phone||'').replace(/\D/g,'');
+  if(mobile.startsWith('0')&&mobile.length===11)mobile=mobile.slice(1);
+  if(mobile.length===10)mobile='91'+mobile;
+  if(!/^91[6-9]\d{9}$/.test(mobile)){
+    throw new Error('This booking does not have a valid Indian WhatsApp mobile number. Please correct the customer number first.');
+  }
+  const url='https://wa.me/'+mobile+'?text='+encodeURIComponent(whatsappEntryPassMessage(r));
+  const chat=window.open(url,'_blank');
+  if(!chat)throw new Error('WhatsApp could not be opened. Please allow pop-ups for this booking website and try again.');
+  try{
+    await downloadEntryPass(r,false);
+    notice('Customer WhatsApp chat opened with the confirmation prefilled. Attach the downloaded entry-pass image in that chat, then tap Send.');
+  }catch(e){
+    try{chat.close();}catch{}
+    throw e;
+  }
 }
 
 async function loadAdmin(){
@@ -739,10 +765,10 @@ async function loadAdmin(){
         const wa=el('button','Send Entry Pass on WhatsApp','wide');
         wa.type='button';
         wa.style.cssText='display:block;text-align:center;background:#187447;color:white;margin-top:12px';
-        wa.onclick=()=>work(wa,async()=>downloadEntryPass(r));
+        wa.onclick=()=>work(wa,async()=>sendEntryPassWhatsApp(r));
         a.append(
           wa,
-          el('p','Opens your sharing panel with only the entry-pass image. Choose WhatsApp and select the customer chat.','note')
+          el('p',"Opens this customer's WhatsApp chat with the confirmation prefilled. Attach the downloaded pass image before sending.",'note')
         );
       }else{
         a.append(el('p','Check the customer mobile number before sending confirmation.','error'));
