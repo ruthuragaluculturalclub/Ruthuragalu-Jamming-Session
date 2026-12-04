@@ -565,53 +565,55 @@ $('bookNav').onclick=()=>{
 async function downloadEntryPass(r,share=true){
   const canvas=document.createElement('canvas');canvas.width=1400;canvas.height=1800;
   const c=canvas.getContext('2d'),W=1400,H=1800;
-  const ink='#071522',gold='#e8cb91',ivory='#fff8ed',muted='#e1ddd3';
-  const txt=(v,x,y,font,color=ivory,align='center')=>{c.font=font;c.fillStyle=color;c.textAlign=align;c.fillText(v,x,y);};
-  const rr=(x,y,w,h,r,fill,stroke)=>{c.beginPath();c.roundRect(x,y,w,h,r);if(fill){c.fillStyle=fill;c.fill();}if(stroke){c.strokeStyle=stroke;c.lineWidth=2;c.stroke();}};
-  // Real beachside live-music photograph (Pixabay, free under Pixabay Content License).
+  const ink='#101d27',cream='#f5eee2',gold='#c9a66b',soft='#d8d0c4';
+  const txt=(v,x,y,font,color=cream,align='left')=>{c.font=font;c.fillStyle=color;c.textAlign=align;c.fillText(v,x,y);};
+  const line=(x1,y1,x2,y2,color,width=1)=>{c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.strokeStyle=color;c.lineWidth=width;c.stroke();};
+  // Art direction: a photographic festival cover above a tactile, editorial admission panel.
+  c.fillStyle=cream;c.fillRect(0,0,W,H);
   const photo=new Image();photo.crossOrigin='anonymous';
   photo.src='https://cdn.pixabay.com/photo/2014/08/25/03/38/band-426829_1280.jpg';
   try{
     await new Promise((resolve,reject)=>{photo.onload=resolve;photo.onerror=reject;});
-    const scale=Math.max(W/photo.naturalWidth,H/photo.naturalHeight);
-    const sw=W/scale,sh=H/scale,sx=(photo.naturalWidth-sw)/2,sy=(photo.naturalHeight-sh)/2;
-    c.drawImage(photo,sx,sy,sw,sh,0,0,W,H);
+    const heroH=1030,scale=Math.max(W/photo.naturalWidth,heroH/photo.naturalHeight);
+    const sw=W/scale,sh=heroH/scale,sx=(photo.naturalWidth-sw)/2,sy=(photo.naturalHeight-sh)/2;
+    c.drawImage(photo,sx,sy,sw,sh,0,0,W,heroH);
   }catch(e){
-    const bg=c.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#25394b');bg.addColorStop(.55,'#b77962');bg.addColorStop(1,'#071522');c.fillStyle=bg;c.fillRect(0,0,W,H);
-    txt('BEACHSIDE LIVE MUSIC',700,800,'bold 42px Arial',ivory);
+    const bg=c.createLinearGradient(0,0,W,1000);bg.addColorStop(0,'#d28d70');bg.addColorStop(.55,'#365968');bg.addColorStop(1,'#101d27');c.fillStyle=bg;c.fillRect(0,0,W,1030);
   }
-  // Cinematic overlays retain the real photograph while making the pass text readable.
-  const top=c.createLinearGradient(0,0,0,900);top.addColorStop(0,'rgba(4,15,27,.76)');top.addColorStop(.55,'rgba(4,15,27,.26)');top.addColorStop(1,'rgba(4,15,27,0)');c.fillStyle=top;c.fillRect(0,0,W,900);
-  const bottom=c.createLinearGradient(0,850,0,H);bottom.addColorStop(0,'rgba(4,15,27,0)');bottom.addColorStop(.22,'rgba(4,15,27,.74)');bottom.addColorStop(.48,'rgba(4,15,27,.94)');bottom.addColorStop(1,'rgba(4,15,27,.98)');c.fillStyle=bottom;c.fillRect(0,820,W,H-820);
-  // Fine cinematic frame and understated metallic corner details.
-  c.strokeStyle='rgba(232,203,145,.92)';c.lineWidth=3;c.strokeRect(30,30,W-60,H-60);
-  c.strokeStyle='rgba(255,248,237,.5)';c.lineWidth=1;c.strokeRect(45,45,W-90,H-90);
-  c.fillStyle=gold;[[66,66],[W-66,66],[66,H-66],[W-66,H-66]].forEach(([x,y])=>{c.beginPath();c.arc(x,y,5,0,Math.PI*2);c.fill();});
-  // Headline over open sky; live performance remains visible behind it.
-  txt('R U T H U R A G A L U   P R E S E N T S',700,132,'bold 22px Arial',ivory);
-  txt('A BEACHside LIVE MUSIC EXPERIENCE'.toUpperCase(),700,174,'bold 17px Arial',gold);
-  txt('SAND & SONGS',700,305,'bold 88px Georgia',ivory);
-  txt('TIDE & TUNES',700,390,'bold 62px Georgia',gold);
-  rr(405,425,590,48,24,'rgba(4,15,27,.58)','rgba(255,248,237,.65)');
-  txt('WHERE CHRISTMAS MEETS THE COAST',700,456,'bold 17px Arial',ivory);
-  // Ticket information sits on a deep, clean lower panel.
-  txt('OFFICIAL ENTRY PASS  •  PAYMENT CONFIRMED',700,1115,'bold 20px Arial',gold);
-  txt('WELCOME,',700,1180,'bold 15px Arial',muted);
-  let guest=String(r.name||'Guest').trim();c.font='bold 52px Georgia';if(c.measureText(guest).width>1080)c.font='bold 39px Georgia';if(c.measureText(guest).width>1080)guest=guest.slice(0,30)+'…';
-  txt(guest,700,1250,c.font,ivory);
-  c.strokeStyle='rgba(232,203,145,.55)';c.lineWidth=1.5;c.beginPath();c.moveTo(150,1290);c.lineTo(1250,1290);c.stroke();
-  txt('BOOKING ID / GROUP ENTRY CODE',430,1340,'bold 14px Arial',muted);
-  txt(String(r.id||''),430,1390,'bold 28px monospace',gold);
-  rr(800,1315,390,82,12,'rgba(232,203,145,.10)',gold);
-  txt('ADMIT',995,1350,'bold 14px Arial',muted);
-  txt(String(r.quantity||1)+' '+(Number(r.quantity)===1?'GUEST':'GUESTS'),995,1383,'bold 23px Arial',ivory);
-  c.strokeStyle='rgba(232,203,145,.4)';c.beginPath();c.moveTo(150,1440);c.lineTo(1250,1440);c.stroke();
-  txt('FRIDAY  •  25 DECEMBER 2026',700,1490,'bold 22px Arial',ivory);
-  txt('VENNALA RESORTS  •  CHIRALA',700,1535,'bold 19px Arial',gold);
-  txt('IN COLLABORATION WITH VENNALA RESORTS',700,1575,'14px Arial',muted);
-  txt('SHOW THIS PASS AT THE ENTRY',700,1640,'bold 18px Arial',gold);
-  txt('VALID FOR '+String(r.quantity||1)+' PEOPLE  •  KEEP YOUR GROUP CODE PRIVATE',700,1680,'14px Arial',muted);
-  txt('@RUTHURAGALU_VIJ  •  WITH LOVE, TEAM RUTHURAGALU',700,1725,'14px Arial',muted);
+  // Deep, restrained photo grade; keep the actual shoreline and performers visible.
+  const shade=c.createLinearGradient(0,0,0,1030);shade.addColorStop(0,'rgba(5,17,27,.66)');shade.addColorStop(.40,'rgba(5,17,27,.10)');shade.addColorStop(.72,'rgba(5,17,27,.08)');shade.addColorStop(1,'rgba(5,17,27,.78)');c.fillStyle=shade;c.fillRect(0,0,W,1030);
+  // Small masthead and oversized editorial title.
+  txt('RUTHURAGALU',92,105,'bold 27px Arial',cream);
+  txt('P R E S E N T S',94,143,'16px Arial',gold);
+  line(92,174,340,174,'rgba(245,238,226,.72)',2);
+  txt('SAND',88,410,'bold 150px Georgia',cream);
+  txt('& SONGS',92,545,'bold 112px Georgia',cream);
+  txt('TIDE & TUNES',98,620,'bold 43px Arial',gold);
+  txt('A CHRISTMAS COASTAL MUSIC EXPERIENCE',98,666,'bold 17px Arial',cream);
+  // A quiet event/date seal floats in the upper-right rather than cluttering the photo.
+  c.save();c.translate(1190,245);c.rotate(Math.PI/2);
+  txt('CHIRALA  •  BEACH EDITION',0,0,'bold 16px Arial',cream,'center');c.restore();
+  // Hard transition into a warm paper stock panel: deliberately unlike a generic ticket template.
+  c.fillStyle=cream;c.fillRect(0,1030,W,770);
+  c.fillStyle=gold;c.fillRect(0,1030,18,770);
+  txt('YOUR NIGHT BY THE SEA',88,1110,'bold 16px Arial','#80633e');
+  txt('OFFICIAL ENTRY PASS',88,1175,'bold 40px Georgia',ink);
+  txt('PAYMENT CONFIRMED',1310,1165,'bold 14px Arial','#80633e','right');
+  line(88,1210,1312,1210,'rgba(16,29,39,.25)',1.5);
+  txt('GUEST',88,1270,'bold 13px Arial','#7d756b');
+  let guest=String(r.name||'Guest').trim();c.font='bold 54px Georgia';if(c.measureText(guest).width>1180)c.font='bold 40px Georgia';if(c.measureText(guest).width>1180)guest=guest.slice(0,30)+'…';
+  txt(guest,88,1340,c.font,ink);
+  line(88,1378,1312,1378,'rgba(16,29,39,.22)',1);
+  txt('BOOKING ID  /  GROUP ENTRY CODE',88,1435,'bold 13px Arial','#7d756b');
+  txt(String(r.id||''),88,1490,'bold 27px monospace',ink);
+  txt('ADMISSION',1312,1435,'bold 13px Arial','#7d756b','right');
+  txt(''+String(r.quantity||1)+' '+(Number(r.quantity)===1?'GUEST':'GUESTS'),1312,1490,'bold 30px Georgia',ink,'right');
+  line(88,1535,1312,1535,'rgba(16,29,39,.22)',1);
+  txt('FRIDAY  /  25 DECEMBER 2026',88,1600,'bold 22px Arial',ink);
+  txt('VENNALA RESORTS  ·  CHIRALA',1312,1600,'bold 19px Arial','#80633e','right');
+  txt('SHOW THIS PASS AT THE ENTRY  ·  VALID FOR '+String(r.quantity||1)+' PEOPLE',88,1675,'bold 14px Arial',ink);
+  txt('@RUTHURAGALU_VIJ',88,1730,'bold 13px Arial','#80633e');
+  txt('WITH LOVE, TEAM RUTHURAGALU',1312,1730,'bold 13px Arial','#80633e','right');
   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.97));if(!blob)throw new Error('Could not create the entry pass image. Please try again.');
   const safeId=String(r.id||'booking').replace(/[^a-z0-9_-]/gi,'');
   const file=new File([blob],'Ruthuragalu-Entry-Pass-'+safeId+'.jpg',{type:'image/jpeg'});
