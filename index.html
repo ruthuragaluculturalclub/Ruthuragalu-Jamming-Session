@@ -615,22 +615,24 @@ async function downloadEntryPass(r,share=true){
   c.save();c.beginPath();c.roundRect(105,830,1190,735,24);c.fillStyle='#fff8e9';c.fill();c.strokeStyle=gold;c.lineWidth=5;c.stroke();c.strokeStyle='rgba(100,29,50,.55)';c.lineWidth=1.5;c.strokeRect(122,847,1156,701);c.restore();
   txt('YOUR FESTIVAL INVITATION',700,895,'bold 17px Georgia',burg,'center');
   line(190,920,1210,920,gold,2);
-  txt('WELCOME,',175,985,'bold 13px Arial','#8a694b');
-  let guest=String(r.name||'Guest').trim();c.font='bold 47px Georgia';if(c.measureText(guest).width>1040)c.font='bold 35px Georgia';if(c.measureText(guest).width>1040)guest=guest.slice(0,28)+'…';
-  txt(guest,175,1048,c.font,burg);
-  line(175,1080,1225,1080,'rgba(201,155,79,.6)',1.5);
-  txt('BOOKING ID / PASS ID',175,1130,'bold 13px Arial','#8a694b');
-  txt(String(r.id||''),175,1177,'bold 25px monospace',burg);
-  txt('ADMIT',1225,1130,'bold 13px Arial','#8a694b','right');
-  txt(String(r.quantity||1)+' '+(Number(r.quantity)===1?'GUEST':'GUESTS'),1225,1177,'bold 30px Georgia',burg,'right');
-  line(175,1210,1225,1210,'rgba(201,155,79,.6)',1.5);
-  // Three information columns, evenly spaced.
-  const cols=[{x:175,label:'DATE',value:'25 DECEMBER 2026'},{x:700,label:'VENUE',value:'VENNALA RESORTS'},{x:1225,label:'LOCATION',value:'CHIRALA'}];
-  cols.forEach((v,i)=>{txt(v.label,v.x,1270,'bold 12px Arial','#8a694b',i===2?'right':i===1?'center':'left');txt(v.value,v.x,1310,'bold 17px Georgia',burg,i===2?'right':i===1?'center':'left');});
-  line(175,1345,1225,1345,'rgba(201,155,79,.6)',1.5);
-  txt('SHOW THIS PASS AT THE ENTRY',700,1405,'bold 17px Georgia',burg,'center');
-  txt('VALID FOR '+String(r.quantity||1)+' '+(Number(r.quantity)===1?'PERSON':'PEOPLE'),700,1440,'bold 13px Arial','#8a694b','center');
-  txt('A NIGHT OF MUSIC  •  A MEMORY BY THE SEA',700,1505,'italic 16px Georgia',burg,'center');
+  // Compact guest details: name and booking ID share the first row.
+  txt('WELCOME,',175,978,'bold 13px Arial','#8a694b');
+  let guest=String(r.name||'Guest').trim();c.font='bold 42px Georgia';if(c.measureText(guest).width>690)c.font='bold 32px Georgia';if(c.measureText(guest).width>690)guest=guest.slice(0,24)+'…';
+  txt(guest,175,1032,c.font,burg);
+  txt('BOOKING ID / PASS ID',1225,978,'bold 12px Arial','#8a694b','right');
+  let passId=String(r.id||'');c.font='bold 19px monospace';if(c.measureText(passId).width>470)c.font='bold 15px monospace';
+  txt(passId,1225,1032,c.font,burg,'right');
+  line(175,1065,1225,1065,'rgba(201,155,79,.6)',1.5);
+  txt('ADMIT',175,1115,'bold 12px Arial','#8a694b');
+  txt(String(r.quantity||1)+' '+(Number(r.quantity)===1?'GUEST':'GUESTS'),175,1155,'bold 26px Georgia',burg);
+  line(175,1182,1225,1182,'rgba(201,155,79,.6)',1.5);
+  // Date and location remain at the sides; the former venue column becomes the entry reminder.
+  txt('DATE',175,1240,'bold 12px Arial','#8a694b');
+  txt('25 DECEMBER 2026',175,1280,'bold 16px Georgia',burg);
+  txt('LOCATION',1225,1240,'bold 12px Arial','#8a694b','right');
+  txt('CHIRALA',1225,1280,'bold 17px Georgia',burg,'right');
+  txt('SHOW THIS PASS AT THE ENTRY',700,1238,'bold 15px Georgia',burg,'center');
+  txt('A NIGHT OF MUSIC  •  A MEMORY BY THE SEA',700,1275,'italic 13px Georgia','#8a694b','center');
   // Decorative footer branding.
   flower(220,1655,.55);flower(1180,1655,.55);
   txt('RUTHURAGALU',700,1648,'bold 22px Georgia',burg,'center');
