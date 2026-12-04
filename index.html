@@ -560,6 +560,58 @@ $('bookNav').onclick=()=>{
   $('admin').classList.add('hidden');
 };
 
+function downloadEntryPass(r){
+  const canvas=document.createElement('canvas');
+  canvas.width=1200;
+  canvas.height=1600;
+  const ctx=canvas.getContext('2d');
+  const w=canvas.width,h=canvas.height;
+  const paper='#fbf3df',ink='#193b32',orange='#d94c2e',gold='#d6aa63',muted='#66736a';
+  ctx.fillStyle=paper;ctx.fillRect(0,0,w,h);
+  ctx.strokeStyle='#d7c49d';ctx.lineWidth=5;ctx.strokeRect(38,38,w-76,h-76);
+  ctx.strokeStyle='#193b32';ctx.lineWidth=2;ctx.strokeRect(58,58,w-116,h-116);
+  ctx.fillStyle=ink;ctx.fillRect(60,60,w-120,390);
+  ctx.textAlign='center';
+  ctx.fillStyle='#f8edcf';ctx.font='bold 34px Arial';ctx.fillText('RUTHURAGALU PRESENTS',w/2,132);
+  ctx.fillStyle=gold;ctx.font='bold 23px Arial';ctx.fillText('CHIRALA BEACH SPECIAL',w/2,178);
+  ctx.fillStyle='#fff8e8';ctx.font='bold 78px Georgia';ctx.fillText('SAND & SONGS',w/2,285);
+  ctx.fillStyle='#e7ad70';ctx.font='bold 62px Georgia';ctx.fillText('TIDE & TUNES',w/2,365);
+  ctx.fillStyle='#f8edcf';ctx.font='bold 22px Arial';ctx.fillText('WHERE CHRISTMAS MEETS THE COAST',w/2,415);
+
+  ctx.textAlign='center';
+  ctx.fillStyle=orange;ctx.font='bold 27px Arial';ctx.fillText('PAYMENT CONFIRMED  •  ENTRY PASS',w/2,535);
+  ctx.fillStyle=ink;ctx.font='bold 25px Arial';ctx.fillText('THIS PASS IS ISSUED TO',w/2,620);
+  ctx.fillStyle=ink;ctx.font='bold 62px Georgia';
+  let guest=String(r.name||'Guest').trim();
+  if(ctx.measureText(guest).width>990){ctx.font='bold 48px Georgia';}
+  if(ctx.measureText(guest).width>990){guest=guest.slice(0,32)+'…';}
+  ctx.fillText(guest,w/2,710);
+
+  ctx.fillStyle='#f1e5c9';ctx.fillRect(120,775,960,190);
+  ctx.strokeStyle='#d4c09a';ctx.lineWidth=2;ctx.strokeRect(120,775,960,190);
+  ctx.fillStyle=muted;ctx.font='bold 22px Arial';ctx.fillText('BOOKING ID / GROUP ENTRY CODE',w/2,825);
+  ctx.fillStyle=ink;ctx.font='bold 43px monospace';ctx.fillText(String(r.id||''),w/2,895);
+  ctx.fillStyle=orange;ctx.font='bold 26px Arial';ctx.fillText('VALID FOR '+String(r.quantity||1)+' '+(Number(r.quantity)===1?'PERSON':'PEOPLE'),w/2,1015);
+
+  ctx.strokeStyle='#c8b894';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(150,1080);ctx.lineTo(1050,1080);ctx.stroke();
+  const left=190,right=1010;
+  ctx.textAlign='left';ctx.fillStyle=muted;ctx.font='bold 22px Arial';
+  ctx.fillText('DATE',left,1155);ctx.fillText('VENUE',right-230,1155);
+  ctx.fillStyle=ink;ctx.font='bold 32px Arial';
+  ctx.fillText('FRIDAY, 25 DEC 2026',left,1210);ctx.fillText('CHIRALA',right-230,1210);
+  ctx.textAlign='center';
+  ctx.fillStyle=muted;ctx.font='22px Arial';ctx.fillText('IN COLLABORATION WITH',w/2,1310);
+  ctx.fillStyle=orange;ctx.font='bold 31px Arial';ctx.fillText('VENNALA RESORTS',w/2,1360);
+  ctx.fillStyle=ink;ctx.font='bold 23px Arial';ctx.fillText('SHOW THIS PASS AT THE ENTRY',w/2,1440);
+  ctx.fillStyle=muted;ctx.font='20px Arial';ctx.fillText('Your group may arrive together or separately. Keep this pass private.',w/2,1482);
+  ctx.fillStyle=ink;ctx.font='bold 20px Arial';ctx.fillText('@RUTHURAGALU_VIJ  •  WITH LOVE, TEAM RUTHURAGALU',w/2,1535);
+
+  const link=document.createElement('a');
+  link.download='Ruthuragalu-Entry-Pass-'+String(r.id||'booking').replace(/[^a-z0-9_-]/gi,'')+'.jpg';
+  link.href=canvas.toDataURL('image/jpeg',0.94);
+  document.body.appendChild(link);link.click();link.remove();
+}
+
 function whatsappConfirmation(r){
   return [
     '🌊🎶 You’re part of TIDE & TUNES! 🎶🌊',
@@ -625,6 +677,10 @@ async function loadAdmin(){
     }
     if(r.status==='CONFIRMED'){
       a.append(el('p',r.tickets.filter(t=>t.checkedAt).length+' / '+r.quantity+' checked in'));
+      const pass=el('button','Download Entry Pass Image','wide');
+      pass.type='button';
+      pass.onclick=()=>work(pass,async()=>downloadEntryPass(r));
+      a.append(pass);
       const mobile=String(r.phone||'').replace(/\D/g,'').replace(/^91(?=\d{10}$)/,'');
       if(/^[6-9]\d{9}$/.test(mobile)){
         const wa=el('a','Send WhatsApp confirmation','button wide');
