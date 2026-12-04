@@ -584,12 +584,26 @@ async function downloadEntryPass(r,share=true){
   c.imageSmoothingQuality='high';
   c.drawImage(photo,0,0,W,H);
 
-  // Remove the printed date placeholder by cloning the nearby clean teal texture.
-  // This keeps the date row natural instead of drawing over "DD MONTH YYYY".
-  c.drawImage(photo,
-    205*scale,1248*scale,220*scale,20*scale,
-    205*scale,1280*scale,220*scale,38*scale
-  );
+  // Erase the template's printed "DD MONTH YYYY" placeholder using clean
+  // texture sampled from the empty part of this same date row (right of the text).
+  // Mirrored tiles keep the fill natural and avoid a flat rectangular patch.
+  c.save();
+  c.beginPath();
+  c.rect(205*scale,1278*scale,225*scale,40*scale);
+  c.clip();
+  for(let x=205, i=0; x<430; x+=50, i++){
+    const width=Math.min(50,430-x);
+    c.save();
+    if(i%2===1){
+      c.translate((x+width)*scale,0);
+      c.scale(-1,1);
+      c.drawImage(photo,430*scale,1278*scale,width*scale,40*scale,0,1278*scale,width*scale,40*scale);
+    }else{
+      c.drawImage(photo,430*scale,1278*scale,width*scale,40*scale,x*scale,1278*scale,width*scale,40*scale);
+    }
+    c.restore();
+  }
+  c.restore();
 
   const drawCentered=(value,x,y,maxWidth,fontSize,color='#51251b')=>{
     const text=String(value??'').trim();
