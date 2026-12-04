@@ -574,85 +574,62 @@ async function downloadEntryPass(r,share=true){
   const canvas=document.createElement('canvas');canvas.width=1400;canvas.height=1800;
   const c=canvas.getContext('2d'),W=1400,H=1800;
   try{await document.fonts.ready;await document.fonts.load('700 62px "Noto Serif Telugu"');}catch(e){}
-  const gold='#f6c978',cream='#fff4dc',navy='#092c38',deep='#061c2a',coral='#f47b59',sea='#087b80';
+  const gold='#f6d18b',cream='#fff5e5',navy='#071e2b',coral='#c94a42';
   const txt=(v,x,y,font,color=cream,align='left')=>{c.font=font;c.fillStyle=color;c.textAlign=align;c.fillText(v,x,y);};
   const round=(x,y,w,h,r,fill,stroke=null,lw=2)=>{c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=fill;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke();}};
   const line=(x1,y1,x2,y2,color,width=2)=>{c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.strokeStyle=color;c.lineWidth=width;c.stroke();};
-  const wave=(y,amp,color,width)=>{c.beginPath();c.moveTo(0,y);for(let x=0;x<=W;x+=70)c.quadraticCurveTo(x+35,y+Math.sin(x/125)*amp,x+70,y+Math.sin((x+70)/125)*amp);c.strokeStyle=color;c.lineWidth=width;c.stroke();};
-  // Full-bleed cinematic coast: sunset sky, glowing horizon and deep tropical water.
-  const sky=c.createLinearGradient(0,0,0,1120);sky.addColorStop(0,'#183b4c');sky.addColorStop(.38,'#d77d66');sky.addColorStop(.68,'#ffbd79');sky.addColorStop(1,'#08777d');c.fillStyle=sky;c.fillRect(0,0,W,1120);
-  const sun=c.createRadialGradient(710,680,12,710,680,390);sun.addColorStop(0,'rgba(255,239,183,.95)');sun.addColorStop(.18,'rgba(255,199,128,.48)');sun.addColorStop(1,'rgba(255,180,110,0)');c.fillStyle=sun;c.fillRect(250,220,900,850);
-  c.fillStyle='#0b6974';c.fillRect(0,820,W,980);
-  const seaGrad=c.createLinearGradient(0,820,0,1800);seaGrad.addColorStop(0,'#0b6974');seaGrad.addColorStop(.42,'#064956');seaGrad.addColorStop(1,'#052b39');c.fillStyle=seaGrad;c.fillRect(0,820,W,980);
-  for(let i=0;i<12;i++)wave(865+i*58,10+i%3*4,i%2?'rgba(255,231,190,.25)':'rgba(31,183,174,.22)',2+i%3);
-  // Palm silhouettes frame the scene.
-  const palm=(x,y,scale,flip)=>{c.save();c.translate(x,y);c.scale(scale*flip,scale);c.strokeStyle='#092d34';c.lineWidth=25;c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(20,-170,-25,-410);c.stroke();c.fillStyle='#073b3d';for(let k=0;k<9;k++){let ang=-2.85+k*.36;c.save();c.rotate(ang);c.beginPath();c.moveTo(-8,-395);c.quadraticCurveTo(-100,-480,-230,-420);c.quadraticCurveTo(-115,-390,-8,-395);c.fill();c.restore();}c.restore();};
-  palm(20,900,1.05,1);palm(1380,850,.92,-1);
-  // Festive coastal string with warm bulbs.
-  c.strokeStyle='rgba(12,36,43,.9)';c.lineWidth=5;c.beginPath();c.moveTo(0,70);c.quadraticCurveTo(700,230,1400,65);c.stroke();
-  for(let i=0;i<11;i++){const x=45+i*131,y=95+Math.sin(i/10*Math.PI)*105;c.strokeStyle='#16343a';c.lineWidth=3;c.beginPath();c.moveTo(x,y-14);c.lineTo(x,y);c.stroke();c.fillStyle='#ffd58a';c.shadowColor='#ffc56e';c.shadowBlur=20;c.beginPath();c.arc(x,y+8,9,0,Math.PI*2);c.fill();c.shadowBlur=0;}
-  // Santa in a relaxed beach chair, drawn as original canvas artwork.
-  c.save();c.translate(280,735);c.rotate(-.12);
-  c.fillStyle='#b96c43';c.beginPath();c.moveTo(-135,80);c.lineTo(70,315);c.lineTo(155,285);c.lineTo(-70,55);c.closePath();c.fill();
-  c.strokeStyle='#f4d5a2';c.lineWidth=15;c.beginPath();c.moveTo(-155,75);c.lineTo(100,340);c.moveTo(-95,40);c.lineTo(160,300);c.stroke();
-  c.fillStyle='#b51f2d';c.beginPath();c.ellipse(0,-30,125,165,-.2,0,Math.PI*2);c.fill();
-  c.fillStyle='#fff0dc';c.beginPath();c.ellipse(-2,82,117,26,0,0,Math.PI*2);c.fill();
-  c.fillStyle='#f0c29c';c.beginPath();c.arc(0,-190,78,0,Math.PI*2);c.fill();
-  c.fillStyle='#fff4e4';c.beginPath();c.arc(0,-178,85,.1,Math.PI-.1);c.fill();
-  c.fillStyle='#fff4e4';c.beginPath();c.ellipse(0,-222,94,24,0,0,Math.PI*2);c.fill();
-  c.fillStyle='#c21f31';c.beginPath();c.moveTo(-85,-230);c.quadraticCurveTo(-65,-365,50,-335);c.quadraticCurveTo(110,-315,92,-242);c.closePath();c.fill();
-  c.fillStyle='#fff4e4';c.beginPath();c.arc(86,-255,20,0,Math.PI*2);c.fill();
-  c.fillStyle='#33251f';c.beginPath();c.ellipse(-28,-202,27,12,0,0,Math.PI*2);c.ellipse(35,-202,27,12,0,0,Math.PI*2);c.fill();
-  c.strokeStyle='#fff4e4';c.lineWidth=13;c.beginPath();c.moveTo(-42,-130);c.quadraticCurveTo(0,-85,55,-130);c.stroke();
-  c.fillStyle='#fff4e4';c.beginPath();c.arc(0,-122,48,0,Math.PI*2);c.fill();
+  // Use the actual uploaded Santa-on-the-beach photograph as the pass artwork.
+  const photo=new Image();photo.src=new URL('./ruthuragalu-santa-beach.jpg',document.baseURI).href;
+  try{await photo.decode();}catch(e){throw new Error('The beach pass photo could not be loaded. Please refresh the page and try again.');}
+  const scale=Math.max(W/photo.width,H/photo.height),dw=photo.width*scale,dh=photo.height*scale;
+  c.drawImage(photo,(W-dw)/2,(H-dh)/2,dw,dh);
+  // Cinematic colour grade and carefully placed overlays keep all ticket text readable.
+  const shade=c.createLinearGradient(0,0,0,H);
+  shade.addColorStop(0,'rgba(3,20,30,.60)');shade.addColorStop(.34,'rgba(3,20,30,.04)');
+  shade.addColorStop(.53,'rgba(3,20,30,.28)');shade.addColorStop(.68,'rgba(3,17,27,.88)');
+  shade.addColorStop(1,'rgba(2,13,23,.98)');
+  c.fillStyle=shade;c.fillRect(0,0,W,H);
+  // Brand plaque — correct Telugu spelling is typeset separately over the photo.
+  round(95,65,1210,300,26,'rgba(3,24,35,.78)',gold,3);
+  txt('ఋతురాగాలు',700,145,'700 66px "Noto Serif Telugu", "Noto Sans Telugu", Gautami, "Nirmala UI", serif',gold,'center');
+  txt('RUTHURAGALU',700,205,'bold 37px Georgia',cream,'center');
+  txt('A TELUGU CULTURAL CLUB',700,238,'bold 15px Arial','#f4dfbd','center');
+  line(390,263,1010,263,'rgba(246,209,139,.8)',2);
+  txt('IN ASSOCIATION WITH',700,300,'bold 14px Arial','#f4dfbd','center');
+  txt('VENNALA RESORTS',700,340,'bold 30px Georgia',gold,'center');
+  // Event title over the photographic scene.
+  c.save();c.shadowColor='rgba(0,0,0,.75)';c.shadowBlur=24;
+  txt('SAND & SONGS',700,565,'bold 76px Georgia',cream,'center');
+  txt('TIDE & TUNES',700,625,'bold 43px Georgia',gold,'center');
+  txt('WHERE CHRISTMAS MEETS THE COAST',700,670,'bold 19px Arial',cream,'center');
   c.restore();
-  // Guitar silhouette and beach lantern.
-  c.save();c.translate(485,900);c.rotate(.25);c.fillStyle='#d99b45';c.beginPath();c.ellipse(0,0,48,68,0,0,Math.PI*2);c.ellipse(0,-60,35,39,0,0,Math.PI*2);c.fill();c.fillRect(-9,-180,18,145);c.fillStyle='#5b3825';c.fillRect(-4,-175,8,165);c.restore();
-  c.save();c.translate(570,980);round(-28,-65,56,72,8,'rgba(255,207,127,.2)',gold,3);c.fillStyle='#ffcf7f';c.shadowColor='#ffcf7f';c.shadowBlur=28;c.beginPath();c.arc(0,-30,17,0,Math.PI*2);c.fill();c.shadowBlur=0;c.restore();
-  // Main title plaque: modern beach-club sign, not the previous parchment frame.
-  round(115,105,1170,250,28,'rgba(5,35,45,.84)',gold,4);
-  const teluguBrand='ఋతురాగాలు';
-  txt(teluguBrand,700,180,'700 64px "Noto Serif Telugu", "Noto Sans Telugu", Gautami, "Nirmala UI", serif',gold,'center');
-  txt('RUTHURAGALU',700,229,'bold 34px Georgia',cream,'center');
-  txt('A TELUGU CULTURAL CLUB',700,260,'bold 14px Arial','#f5d9ad','center');
-  line(360,281,1040,281,gold,2);
-  txt('IN ASSOCIATION WITH',700,310,'bold 13px Arial','#f5d9ad','center');
-  txt('VENNALA RESORTS',700,342,'bold 27px Georgia',gold,'center');
-  // Festival title on the open sunset, with a subtle shadow for legibility.
-  c.save();c.shadowColor='rgba(0,0,0,.55)';c.shadowBlur=18;
-  txt('SAND & SONGS',820,500,'bold 62px Georgia',cream,'center');
-  txt('TIDE & TUNES',820,555,'bold 36px Georgia',gold,'center');
-  txt('WHERE CHRISTMAS MEETS THE COAST',820,598,'bold 17px Arial',cream,'center');
-  c.restore();
-  round(525,1030,350,66,33,'#a92335',gold,3);
-  txt('✦  BOOKING CONFIRMED  ✦',700,1072,'bold 20px Georgia',cream,'center');
-  // Ticket details use a dark, high-contrast lower deck; every value remains live.
-  round(80,1120,1240,575,28,'rgba(4,27,39,.94)',gold,4);
-  txt('YOUR FESTIVAL ENTRY PASS',700,1170,'bold 24px Georgia',gold,'center');
-  line(145,1195,1255,1195,'rgba(246,201,120,.55)',2);
-  txt('GUEST NAME',155,1240,'bold 13px Arial','#f3c982');
-  let guest=String(r.name||'Guest').trim();c.font='bold 38px Georgia';if(c.measureText(guest).width>570)c.font='bold 29px Georgia';if(c.measureText(guest).width>570)guest=guest.slice(0,25)+'…';
-  txt(guest,155,1290,c.font,cream);
-  round(155,1310,230,42,18,'rgba(246,201,120,.15)',gold,1.5);
-  txt(String(r.quantity||1)+' '+(Number(r.quantity)===1?'GUEST':'GUESTS'),270,1338,'bold 16px Arial',gold,'center');
-  round(810,1210,430,125,18,'#a92335',gold,3);
-  txt('BOOKING ID  /  PASS ID',1025,1248,'bold 14px Arial',cream,'center');
-  let passId=String(r.id||'');c.font='bold 25px monospace';if(c.measureText(passId).width>370)c.font='bold 19px monospace';
-  txt(passId,1025,1300,c.font,gold,'center');
-  line(155,1375,1245,1375,'rgba(246,201,120,.45)',1.5);
-  txt('DATE',155,1420,'bold 12px Arial','#f3c982');
-  txt('25 DECEMBER 2026',155,1458,'bold 20px Georgia',cream);
-  txt('LOCATION',1245,1420,'bold 12px Arial','#f3c982','right');
-  txt('CHIRALA',1245,1458,'bold 20px Georgia',cream,'right');
-  txt('SHOW THIS PASS AT THE ENTRY',700,1510,'bold 17px Georgia',gold,'center');
-  // Dynamic, unique QR — keep the real scanner payload intact.
+  // Premium ticket information deck.
+  round(70,895,1260,825,30,'rgba(3,20,31,.94)',gold,4);
+  txt('✦  YOUR FESTIVAL ENTRY PASS  ✦',700,965,'bold 28px Georgia',gold,'center');
+  line(145,1000,1255,1000,'rgba(246,209,139,.6)',2);
+  txt('GUEST NAME',155,1060,'bold 15px Arial','#f2ce8e');
+  let guest=String(r.name||'Guest').trim();c.font='bold 43px Georgia';if(c.measureText(guest).width>570)c.font='bold 32px Georgia';if(c.measureText(guest).width>570)guest=guest.slice(0,25)+'…';
+  txt(guest,155,1120,c.font,cream);
+  round(155,1150,260,52,22,'rgba(246,209,139,.13)',gold,1.5);
+  txt(String(r.quantity||1)+' '+(Number(r.quantity)===1?'GUEST':'GUESTS'),285,1184,'bold 19px Arial',gold,'center');
+  round(790,1030,455,145,20,'rgba(160,40,48,.88)',gold,3);
+  txt('BOOKING ID  /  PASS ID',1017,1078,'bold 15px Arial',cream,'center');
+  let passId=String(r.id||'');c.font='bold 28px monospace';if(c.measureText(passId).width>395)c.font='bold 21px monospace';
+  txt(passId,1017,1135,c.font,gold,'center');
+  line(155,1235,1245,1235,'rgba(246,209,139,.45)',2);
+  txt('DATE',155,1290,'bold 14px Arial','#f2ce8e');
+  txt('25 DECEMBER 2026',155,1335,'bold 25px Georgia',cream);
+  txt('LOCATION',1245,1290,'bold 14px Arial','#f2ce8e','right');
+  txt('VENNALA RESORTS  •  CHIRALA',1245,1335,'bold 23px Georgia',cream,'right');
+  txt('SHOW THIS PASS AT THE ENTRY',700,1400,'bold 20px Georgia',gold,'center');
+  // Unique QR payload is intentionally unchanged for the existing scanner.
   const qrHolder=document.createElement('div');
-  new QRCode(qrHolder,{text:'RUTHURAGALU|'+String(r.id||''),width:150,height:150,colorDark:'#071f2b',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+  new QRCode(qrHolder,{text:'RUTHURAGALU|'+String(r.id||''),width:170,height:170,colorDark:'#071f2b',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
   const qrCanvas=qrHolder.querySelector('canvas');
   if(!qrCanvas)throw new Error('Could not generate the entry QR code. Please refresh and try again.');
-  round(615,1540,170,170,14,'#ffffff',gold,4);c.drawImage(qrCanvas,625,1550,150,150);
-  txt('SCAN AT ENTRY',700,1732,'bold 13px Arial',cream,'center');
-  txt('WITH LOVE, TEAM RUTHURAGALU  •  @RUTHURAGALU_VIJ',700,1765,'bold 12px Arial','#f4d8ad','center');
+  round(605,1430,190,190,16,'#ffffff',gold,4);c.drawImage(qrCanvas,615,1440,170,170);
+  txt('SCAN AT ENTRY',700,1655,'bold 15px Arial',cream,'center');
+  txt('WITH LOVE, TEAM RUTHURAGALU  •  @RUTHURAGALU_VIJ',700,1690,'bold 14px Arial','#f4dfbd','center');
   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.97));if(!blob)throw new Error('Could not create the entry pass image. Please try again.');
   const safeId=String(r.id||'booking').replace(/[^a-z0-9_-]/gi,'');
   const file=new File([blob],'Ruthuragalu-Entry-Pass-'+safeId+'.jpg',{type:'image/jpeg'});
