@@ -359,7 +359,34 @@ $('bookingForm').onsubmit=e=>{
   });
 };
 
+function startReservationCountdown(expires,display){
+  if(saleTimer)clearInterval(saleTimer);
+  const expiry=new Date(expires).getTime();
+  if(!Number.isFinite(expiry)){
+    display.textContent='Could not read the reservation expiry. Please refresh booking status.';
+    return;
+  }
+  const update=()=>{
+    const remaining=Math.max(0,expiry-Date.now());
+    const totalSeconds=Math.floor(remaining/1000);
+    const minutes=String(Math.floor(totalSeconds/60)).padStart(2,'0');
+    const seconds=String(totalSeconds%60).padStart(2,'0');
+    if(remaining<=0){
+      display.textContent='RESERVATION EXPIRED';
+      display.style.color='#8d3e2d';
+      display.parentElement.style.background='#f8e7e1';
+      display.parentElement.style.borderColor='#ebc9bc';
+      clearInterval(saleTimer);
+      saleTimer=null;
+      return;
+    }
+    display.textContent=minutes+':'+seconds;
+  };
+  update();
+  if(expiry>Date.now())saleTimer=setInterval(update,1000);
+}
 function showBooking(){
+  if(saleTimer){clearInterval(saleTimer);saleTimer=null;}
   const r=current,c=$('bookingCard');
   $('formCard').classList.add('hidden');
   c.classList.remove('hidden');
@@ -377,7 +404,17 @@ function showBooking(){
   c.append(saved);
 
   if(r.status==='RESERVED'){
-    c.append(el('p','Pay before '+new Date(r.expires).toLocaleString('en-IN')+'. Do not pay after this time.','note'));
+    const expiryPanel=el('div',undefined,'note');
+    expiryPanel.style.cssText='margin:16px 0;padding:17px 18px;text-align:center;background:linear-gradient(115deg,#123c3b,#1b5551);border:1px solid #d8bd88;border-radius:13px;color:#fffaf1;box-shadow:0 8px 20px rgba(18,60,59,.12)';
+    const expiryLabel=el('div','PAYMENT SECTION ACTIVE UNTIL');
+    expiryLabel.style.cssText='font-size:10px;font-weight:800;letter-spacing:1.6px;color:#e7d2a8';
+    const expiryDate=el('div',new Date(r.expires).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}));
+    expiryDate.style.cssText='font-size:13px;margin:5px 0 10px;color:#fffaf1';
+    const countdown=el('strong','');
+    countdown.style.cssText='display:block;font:700 34px/1.2 "DM Sans",sans-serif;letter-spacing:2px;color:#fffaf1;font-variant-numeric:tabular-nums';
+    expiryPanel.append(expiryLabel,expiryDate,countdown);
+    c.append(expiryPanel);
+    startReservationCountdown(r.expires,countdown);
     const upiId=config?.upi||'7306177456@ybl';
     c.append(el('h3','Pay manually using any UPI app'));
 
