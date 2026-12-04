@@ -571,38 +571,43 @@ $('bookNav').onclick=()=>{
 };
 
 async function downloadEntryPass(r,share=true){
-  const canvas=document.createElement('canvas');canvas.width=1400;canvas.height=2100;
-  const c=canvas.getContext('2d'),scale=1400/720;
-  try{await document.fonts.ready;await document.fonts.load('700 31px Georgia');}catch(e){}
-  const photo=new Image();photo.src=new URL('./ruthuragalu-santa-beach.jpg',document.baseURI).href;
-  try{await photo.decode();}catch(e){throw new Error('The original entry-pass artwork could not be loaded. Please refresh and try again.');}
-  // The original complete artwork is the canvas background. Its Telugu logo,
-  // resort branding, illustrations, labels, date, venue and parchment frame remain untouched.
-  c.drawImage(photo,0,0,1400,2100);
-  const txt=(v,x,y,font,color='#302016',align='left')=>{c.font=font;c.fillStyle=color;c.textAlign=align;c.textBaseline='alphabetic';c.fillText(v,x*scale,y*scale);};
-  // Guest name: clear only the original "Guest Name" placeholder line.
-  c.fillStyle='#f2dfb9';c.fillRect(126*scale,746*scale,260*scale,34*scale);
+  const photo=new Image();
+  photo.src=new URL('./ruthuragalu-entry-pass-template.png.png',document.baseURI).href;
+  try{await photo.decode();}catch(e){throw new Error('The new approved entry-pass template could not be loaded. Please refresh and try again.');}
+  // Render the approved full-bleed artwork at its native 2:3 proportion.
+  const W=1400,H=2100,scale=W/1024;
+  const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;
+  const c=canvas.getContext('2d');
+  c.drawImage(photo,0,0,W,H);
+  const txt=(v,x,y,font,color='#4b2115',align='left')=>{
+    c.font=font;c.fillStyle=color;c.textAlign=align;c.textBaseline='alphabetic';
+    c.fillText(v,x*scale,y*scale);
+  };
+  // Guest name: use the existing blank line beneath the printed Guest Name label.
   let guest=String(r.name||'Guest').trim();
-  c.font='bold 29px Georgia';
-  if(c.measureText(guest).width>500)c.font='bold 24px Georgia';
-  if(c.measureText(guest).width>500)c.font='bold 20px Georgia';
-  txt(guest,130,773,c.font,'#302016');
-  // Quantity sits at the far right of the same name line; it does not cover the date row.
+  c.save();c.textAlign='left';c.textBaseline='alphabetic';c.fillStyle='#4b2115';
+  let guestFont=31;
+  c.font='bold '+guestFont+'px Georgia';
+  while(c.measureText(guest).width>380&&guestFont>19){guestFont-=2;c.font='bold '+guestFont+'px Georgia';}
+  txt(guest,135,1067,'bold '+guestFont+'px Georgia','#4b2115');
+  c.restore();
+  // Booking ID: place the live ID on the existing blank line under its printed label.
+  let passId=String(r.id||'');
+  let idFont=27;c.font='bold '+idFont+'px Georgia';
+  while(c.measureText(passId).width>310&&idFont>16){idFont-=2;c.font='bold '+idFont+'px Georgia';}
+  txt(passId,800,1067,'bold '+idFont+'px Georgia','#4b2115','center');
+  // Quantity: the artwork's existing Guests line is the destination.
   const qty=Number(r.quantity||1);
-  txt(qty+' '+(qty===1?'GUEST':'GUESTS'),385,773,'bold 11px Georgia','#65452d','right');
-  // Keep the original "Booking ID" caption. Replace only the sample ID beneath it.
-  c.fillStyle='#982d27';c.fillRect(425*scale,747*scale,232*scale,35*scale);
-  let passId=String(r.id||'');c.font='bold 24px Georgia';
-  if(c.measureText(passId).width>405)c.font='bold 19px Georgia';
-  if(c.measureText(passId).width>405)c.font='bold 16px Georgia';
-  txt(passId,545,774,c.font,'#fff1d8','center');
-  // Preserve the original QR frame and replace only the code inside its white window.
+  txt(String(qty),300,1188,'bold 30px Georgia','#4b2115','center');
+  // QR code is generated from the unchanged scanner payload and fitted inside the printed white QR window.
   const qrHolder=document.createElement('div');
-  new QRCode(qrHolder,{text:'RUTHURAGALU|'+String(r.id||''),width:220,height:220,colorDark:'#211c16',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+  new QRCode(qrHolder,{text:'RUTHURAGALU|'+String(r.id||''),width:240,height:240,colorDark:'#211c16',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
   const qrCanvas=qrHolder.querySelector('canvas');
   if(!qrCanvas)throw new Error('Could not generate the entry QR code. Please refresh and try again.');
-  c.fillStyle='#fff8e8';c.fillRect(301*scale,827*scale,119*scale,119*scale);
-  c.drawImage(qrCanvas,303*scale,829*scale,115*scale,115*scale);
+  c.drawImage(qrCanvas,447*scale,1090*scale,160*scale,160*scale);
+  // Date and venue occupy the two existing blank footer lines.
+  txt('25 DECEMBER 2026',380,1344,'bold 22px Georgia','#4b2115','center');
+  txt('VENNALA RESORTS, CHIRALA',744,1344,'bold 20px Georgia','#4b2115','center');
   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.97));
   if(!blob)throw new Error('Could not create the entry pass image. Please try again.');
   const safeId=String(r.id||'booking').replace(/[^a-z0-9_-]/gi,'');
