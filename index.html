@@ -216,6 +216,10 @@ footer{color:var(--ink)}
         <button id="logoutAdmin" class="secondary">Lock desk</button>
         <p class="note">The preview uses sample details only. It is not a valid ticket and does not create a booking.</p>
         <h3>Entry verification</h3>
+        <p class="muted">Scan a guest's QR code with this device, or enter their booking code manually.</p>
+        <button id="startQrScan" class="wide" type="button">Scan Entry QR</button>
+        <div id="qrScanner" class="hidden" style="margin:14px 0;max-width:520px"></div>
+        <button id="stopQrScan" class="secondary hidden" type="button">Stop camera</button>
         <form id="entryForm">
           <label for="ticketCode">Ticket code, booking ID or customer name</label>
           <input id="ticketCode" required autocapitalize="characters" autocomplete="off" placeholder="RG-7K4M9P, customer name or older ticket code" minlength="2" maxlength="80">
@@ -234,6 +238,7 @@ footer{color:var(--ink)}
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script>
 let saleTimer=null;
 let config=null,current=null,privateKey='',organizerKey='';
@@ -639,6 +644,13 @@ async function downloadEntryPass(r,share=true){
   txt('CHIRALA',1225,1280,'bold 17px Georgia',burg,'right');
   txt('SHOW THIS PASS AT THE ENTRY',700,1238,'bold 15px Georgia',burg,'center');
   txt('A NIGHT OF MUSIC  •  A MEMORY BY THE SEA',700,1275,'italic 13px Georgia','#8a694b','center');
+  // Unique booking QR; the organizer scanner resolves it against confirmed bookings.
+  const qrHolder=document.createElement('div');
+  new QRCode(qrHolder,{text:'RUTHURAGALU|'+String(r.id||''),width:190,height:190,colorDark:'#321a25',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+  const qrCanvas=qrHolder.querySelector('canvas');
+  if(!qrCanvas)throw new Error('Could not generate the entry QR code. Please refresh and try again.');
+  c.save();c.fillStyle='#ffffff';c.fillRect(590,1310,220,220);c.strokeStyle=gold;c.lineWidth=4;c.strokeRect(590,1310,220,220);c.drawImage(qrCanvas,605,1325,190,190);c.restore();
+  txt('SCAN AT ENTRY',700,1555,'bold 13px Arial',burg,'center');
   // Decorative footer branding.
   flower(220,1655,.55);flower(1180,1655,.55);
   txt('RUTHURAGALU',700,1648,'bold 22px Georgia',burg,'center');
@@ -814,6 +826,40 @@ async function searchEntry(){
   }
 }
 
+let entryScanner=null;
+$('startQrScan').onclick=async()=>{
+  if(!window.Html5Qrcode){notice('QR scanner is loading. Please refresh and try again.',true);return;}
+  $('qrScanner').classList.remove('hidden');
+  $('stopQrScan').classList.remove('hidden');
+  $('startQrScan').disabled=true;
+  try{
+    entryScanner=new Html5Qrcode('qrScanner');
+    const cameras=await Html5Qrcode.getCameras();
+    if(!cameras.length)throw new Error('No camera was found on this device.');
+    const camera=cameras.find(x=>/back|rear|environment/i.test(x.label))||cameras[0];
+    await entryScanner.start(camera.id,{fps:10,qrbox:{width:240,height:240}},async(decoded)=>{
+      const raw=String(decoded||'').trim();
+      const code=raw.startsWith('RUTHURAGALU|')?raw.slice('RUTHURAGALU|'.length):raw;
+      $('ticketCode').value=code;
+      await stopEntryScanner();
+      work($('entryForm').querySelector('button'),searchEntry);
+    },()=>{});
+  }catch(err){
+    await stopEntryScanner();
+    notice('Could not start camera: '+(err.message||err)+'. Allow camera access and use HTTPS.',true);
+  }
+};
+async function stopEntryScanner(){
+  if(entryScanner){
+    try{if(entryScanner.isScanning)await entryScanner.stop();}catch{}
+    try{await entryScanner.clear();}catch{}
+    entryScanner=null;
+  }
+  $('qrScanner').classList.add('hidden');
+  $('stopQrScan').classList.add('hidden');
+  $('startQrScan').disabled=false;
+}
+$('stopQrScan').onclick=stopEntryScanner;
 $('entryForm').onsubmit=e=>{
   e.preventDefault();
   work(e.target.querySelector('button'),searchEntry);
