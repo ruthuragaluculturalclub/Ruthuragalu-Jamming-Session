@@ -586,10 +586,16 @@ async function downloadEntryPass(r,share=true){
   txt('RUTHURAGALU',92,105,'bold 27px Arial',cream);
   txt('P R E S E N T S',94,143,'16px Arial',gold);
   line(92,174,340,174,'rgba(245,238,226,.72)',2);
-  txt('SAND',88,410,'bold 150px Georgia',cream);
-  txt('& SONGS',92,545,'bold 112px Georgia',cream);
-  txt('TIDE & TUNES',98,620,'bold 43px Arial',gold);
-  txt('A CHRISTMAS COASTAL MUSIC EXPERIENCE',98,666,'bold 17px Arial',cream);
+  // Hero title lock-up: a bold, high-contrast festival masthead.
+  c.save();
+  c.shadowColor='rgba(0,0,0,.48)';c.shadowBlur=26;c.shadowOffsetX=0;c.shadowOffsetY=8;
+  txt('SAND',88,390,'bold 166px Georgia','#fffaf1');
+  txt('& SONGS',92,535,'bold 126px Georgia','#fffaf1');
+  c.restore();
+  // Warm foil accent bar gives the second event name its own clear visual tier.
+  c.fillStyle='#d7ad70';c.fillRect(96,575,520,5);
+  txt('TIDE & TUNES',98,650,'bold 57px Arial','#f3c987');
+  txt('A CHRISTMAS COASTAL MUSIC EXPERIENCE',100,699,'bold 17px Arial','#fffaf1');
   // A quiet event/date seal floats in the upper-right rather than cluttering the photo.
   c.save();c.translate(1190,245);c.rotate(Math.PI/2);
   txt('CHIRALA  •  BEACH EDITION',0,0,'bold 16px Arial',cream,'center');c.restore();
