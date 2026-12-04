@@ -119,6 +119,17 @@ footer{color:var(--ink)}
 <main>
   <div id="live" role="status" aria-live="polite"></div>
 
+  <section id="ticketPortal" class="card hidden" style="max-width:720px;margin:28px auto;text-align:center">
+    <div class="eyebrow">RUTHURAGALU PRESENTS · TIDE &amp; TUNES</div>
+    <h1 style="font-family:Georgia,serif;color:#17483f;margin:12px 0">YOUR ENTRY PASS</h1>
+    <p class="muted">Your booking is confirmed. Save your personalised pass and keep it ready for entry.</p>
+    <div id="portalLoading" class="note">Loading your secure entry pass…</div>
+    <img id="portalPassImage" class="hidden" alt="Personalised Ruthuragalu entry pass" style="display:block;width:100%;max-width:430px;height:auto;margin:20px auto;border-radius:12px;box-shadow:0 12px 35px #0002">
+    <button id="savePortalPass" class="wide hidden" type="button">Save My Entry Pass</button>
+    <p class="muted" style="margin-top:18px">Please keep this link private. Your pass can be opened again using this link.</p>
+    <p class="muted">With love, Team Ruthuragalu 💛</p>
+  </section>
+
   <div id="publicView" class="layout">
     <section class="hero">
       <div class="eyebrow">RUTHURAGALU PRESENTS · CHIRALA BEACH SPECIAL</div>
@@ -570,7 +581,7 @@ $('bookNav').onclick=()=>{
   $('admin').classList.add('hidden');
 };
 
-async function downloadEntryPass(r,share=true){
+async function downloadEntryPass(r,share=true,returnBlob=false){
   const photo=new Image();
   photo.src=new URL('./Ruthuragalu_Entry_Pass_Master_Template.png.png?v=20261204c',document.baseURI).href;
   try{await photo.decode();}catch(e){throw new Error('The new teal-and-gold entry-pass template could not be loaded. Please refresh and try again.');}
@@ -649,6 +660,7 @@ async function downloadEntryPass(r,share=true){
 
   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
   if(!blob)throw new Error('Could not create the entry pass image. Please try again.');
+  if(returnBlob)return blob;
   const safeId=String(r.id||'booking').replace(/[^a-z0-9_-]/gi,'');
   const file=new File([blob],'Ruthuragalu-Entry-Pass-'+safeId+'.png',{type:'image/png'});
 
@@ -694,13 +706,6 @@ function whatsappConfirmation(r){
   ].join('\n');
 }
 
-function whatsappEntryPassMessage(r){
-  return whatsappConfirmation(r).replace(
-    '\nWith love, Team Ruthuragalu 💛',
-    '\n🎫 Your personalised entry pass image is attached. Please save it and show it at entry.\n\nWith love, Team Ruthuragalu 💛'
-  );
-}
-
 async function sendEntryPassWhatsApp(r){
   let mobile=String(r.phone||'').replace(/\D/g,'');
   if(mobile.startsWith('0')&&mobile.length===11)mobile=mobile.slice(1);
@@ -708,12 +713,17 @@ async function sendEntryPassWhatsApp(r){
   if(!/^91[6-9]\d{9}$/.test(mobile)){
     throw new Error('This booking does not have a valid Indian WhatsApp mobile number. Please correct the customer number first.');
   }
-  const url='https://wa.me/'+mobile+'?text='+encodeURIComponent(whatsappEntryPassMessage(r));
-  const chat=window.open(url,'_blank');
+  const chat=window.open('about:blank','_blank');
   if(!chat)throw new Error('WhatsApp could not be opened. Please allow pop-ups for this booking website and try again.');
   try{
-    await downloadEntryPass(r,false);
-    notice('Customer WhatsApp chat opened with the confirmation prefilled. Attach the downloaded entry-pass image in that chat, then tap Send.');
+    const result=await rpc('createTicketPortalLink',organizerKey,r.id);
+    const portalUrl=window.location.origin+window.location.pathname+'?ticket='+encodeURIComponent(result.token);
+    const message=whatsappConfirmation(r).replace(
+      '\nWith love, Team Ruthuragalu 💛',
+      '\n🎫 Your personalised entry pass: '+portalUrl+'\nOpen this secure link to view and save your pass. Keep the link private.\n\nWith love, Team Ruthuragalu 💛'
+    );
+    chat.location.href='https://wa.me/'+mobile+'?text='+encodeURIComponent(message);
+    notice('WhatsApp opened with the confirmation and secure ticket-pass link prefilled. Review it and tap Send.');
   }catch(e){
     try{chat.close();}catch{}
     throw e;
@@ -762,13 +772,13 @@ async function loadAdmin(){
       a.append(pass);
       const mobile=String(r.phone||'').replace(/\D/g,'').replace(/^91(?=\d{10}$)/,'');
       if(/^[6-9]\d{9}$/.test(mobile)){
-        const wa=el('button','Send Entry Pass on WhatsApp','wide');
+        const wa=el('button','Send Ticket Pass Link on WhatsApp','wide');
         wa.type='button';
         wa.style.cssText='display:block;text-align:center;background:#187447;color:white;margin-top:12px';
         wa.onclick=()=>work(wa,async()=>sendEntryPassWhatsApp(r));
         a.append(
           wa,
-          el('p',"Opens this customer's WhatsApp chat with the confirmation prefilled. Attach the downloaded pass image before sending.",'note')
+          el('p',"Creates a secure customer link. WhatsApp opens with the confirmation and link prefilled; review it and tap Send.",'note')
         );
       }else{
         a.append(el('p','Check the customer mobile number before sending confirmation.','error'));
@@ -893,7 +903,40 @@ $('entryForm').onsubmit=e=>{
   work(e.target.querySelector('button'),searchEntry);
 };
 
-refresh().catch(e=>notice(e.message,true));
+async function openCustomerTicketPortal(){
+  const token=new URLSearchParams(window.location.search).get('ticket');
+  if(!token)return false;
+  $('publicView').classList.add('hidden');
+  $('admin').classList.add('hidden');
+  $('ticketPortal').classList.remove('hidden');
+  document.querySelector('header nav').classList.add('hidden');
+  try{
+    const data=await rpc('getTicketPortal',token);
+    const passData={name:data.name,id:data.bookingId,quantity:data.quantity};
+    const blob=await downloadEntryPass(passData,false,true);
+    const imageUrl=URL.createObjectURL(blob);
+    $('portalPassImage').src=imageUrl;
+    $('portalPassImage').classList.remove('hidden');
+    $('portalLoading').textContent='Booking confirmed · '+data.quantity+' ticket(s)';
+    const save=$('savePortalPass');
+    save.classList.remove('hidden');
+    save.onclick=()=>{
+      const a=document.createElement('a');
+      a.href=imageUrl;
+      a.download='Ruthuragalu-Entry-Pass-'+String(data.bookingId).replace(/[^a-z0-9_-]/gi,'')+'.png';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    };
+  }catch(e){
+    $('portalLoading').textContent=e.message||'This ticket link is invalid or has expired. Please contact Team Ruthuragalu.';
+    $('portalLoading').className='error';
+  }
+  return true;
+}
+openCustomerTicketPortal().then(isPortal=>{
+  if(!isPortal)refresh().catch(e=>notice(e.message,true));
+}).catch(e=>notice(e.message,true));
 try{
   const prior=JSON.parse(localStorage.getItem('rg-booking'));
   if(prior){
