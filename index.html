@@ -572,48 +572,84 @@ $('bookNav').onclick=()=>{
 
 async function downloadEntryPass(r,share=true){
   const photo=new Image();
-  photo.src=new URL('./ruthuragalu-entry-pass-template.png.png',document.baseURI).href;
-  try{await photo.decode();}catch(e){throw new Error('The new approved entry-pass template could not be loaded. Please refresh and try again.');}
-  // Render the approved full-bleed artwork at its native 2:3 proportion.
-  const W=1400,H=2100,scale=W/1024;
-  const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;
+  photo.src=new URL('./Ruthuragalu_Entry_Pass_Master_Template.png.png',document.baseURI).href;
+  try{await photo.decode();}catch(e){throw new Error('The new teal-and-gold entry-pass template could not be loaded. Please refresh and try again.');}
+
+  // Render at 2x the master artwork's native 1024 × 1536 resolution.
+  const W=2048,H=3072,scale=2;
+  const canvas=document.createElement('canvas');
+  canvas.width=W;canvas.height=H;
   const c=canvas.getContext('2d');
+  c.imageSmoothingEnabled=true;
+  c.imageSmoothingQuality='high';
   c.drawImage(photo,0,0,W,H);
-  const txt=(v,x,y,font,color='#4b2115',align='left')=>{
-    c.font=font;c.fillStyle=color;c.textAlign=align;c.textBaseline='alphabetic';
-    c.fillText(v,x*scale,y*scale);
+
+  // Remove the printed date placeholder by cloning the nearby clean teal texture.
+  // This keeps the date row natural instead of drawing over "DD MONTH YYYY".
+  c.drawImage(photo,
+    205*scale,1248*scale,220*scale,20*scale,
+    205*scale,1280*scale,220*scale,38*scale
+  );
+
+  const drawCentered=(value,x,y,maxWidth,fontSize,color='#51251b')=>{
+    const text=String(value??'').trim();
+    let px=Math.round(fontSize*scale);
+    c.save();
+    c.font='bold '+px+'px Georgia,serif';
+    while(c.measureText(text).width>maxWidth*scale&&px>24){
+      px-=2;
+      c.font='bold '+px+'px Georgia,serif';
+    }
+    c.fillStyle=color;
+    c.textAlign='center';
+    c.textBaseline='middle';
+    c.fillText(text,x*scale,y*scale,maxWidth*scale);
+    c.restore();
   };
-  // Guest name: use the existing blank line beneath the printed Guest Name label.
-  let guest=String(r.name||'Guest').trim();
-  c.save();c.textAlign='left';c.textBaseline='alphabetic';c.fillStyle='#4b2115';
-  let guestFont=31;
-  c.font='bold '+guestFont+'px Georgia';
-  while(c.measureText(guest).width>380&&guestFont>19){guestFont-=2;c.font='bold '+guestFont+'px Georgia';}
-  txt(guest,135,1067,'bold '+guestFont+'px Georgia','#4b2115');
+
+  // Guest details sit inside the cream capsules, not on top of their labels.
+  drawCentered(String(r.name||'Guest'),244,1114,235,22,'#51251b');
+  drawCentered(String(r.id||''),784,1120,235,20,'#51251b');
+  drawCentered(String(Number(r.quantity||1)),244,1223,235,22,'#51251b');
+
+  // Replace the decorative sample QR completely with the real scanner payload.
+  c.save();
+  c.fillStyle='#fff7e8';
+  c.fillRect(430*scale,1047*scale,168*scale,170*scale);
   c.restore();
-  // Booking ID: place the live ID on the existing blank line under its printed label.
-  let passId=String(r.id||'');
-  let idFont=27;c.font='bold '+idFont+'px Georgia';
-  while(c.measureText(passId).width>310&&idFont>16){idFont-=2;c.font='bold '+idFont+'px Georgia';}
-  txt(passId,800,1067,'bold '+idFont+'px Georgia','#4b2115','center');
-  // Quantity: the artwork's existing Guests line is the destination.
-  const qty=Number(r.quantity||1);
-  txt(String(qty),300,1188,'bold 30px Georgia','#4b2115','center');
-  // QR code is generated from the unchanged scanner payload and fitted inside the printed white QR window.
+
   const qrHolder=document.createElement('div');
-  new QRCode(qrHolder,{text:'RUTHURAGALU|'+String(r.id||''),width:240,height:240,colorDark:'#211c16',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+  new QRCode(qrHolder,{
+    text:'RUTHURAGALU|'+String(r.id||''),
+    width:320,
+    height:320,
+    colorDark:'#211c16',
+    colorLight:'#ffffff',
+    correctLevel:QRCode.CorrectLevel.H
+  });
   const qrCanvas=qrHolder.querySelector('canvas');
   if(!qrCanvas)throw new Error('Could not generate the entry QR code. Please refresh and try again.');
-  c.drawImage(qrCanvas,447*scale,1090*scale,160*scale,160*scale);
-  // Date and venue occupy the two existing blank footer lines.
-  txt('25 DECEMBER 2026',380,1344,'bold 22px Georgia','#4b2115','center');
-  txt('VENNALA RESORTS, CHIRALA',744,1344,'bold 20px Georgia','#4b2115','center');
-  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.97));
+  c.drawImage(qrCanvas,437*scale,1054*scale,154*scale,154*scale);
+
+  // Event date is dynamic text; venue is already correctly printed on the artwork.
+  drawCentered('25 DECEMBER 2026',309,1300,205,17,'#f7e4b7');
+
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
   if(!blob)throw new Error('Could not create the entry pass image. Please try again.');
   const safeId=String(r.id||'booking').replace(/[^a-z0-9_-]/gi,'');
-  const file=new File([blob],'Ruthuragalu-Entry-Pass-'+safeId+'.jpg',{type:'image/jpeg'});
-  if(share&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Ruthuragalu Entry Pass'});return;}
-  const link=document.createElement('a');link.download=file.name;link.href=URL.createObjectURL(blob);document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),1500);
+  const file=new File([blob],'Ruthuragalu-Entry-Pass-'+safeId+'.png',{type:'image/png'});
+
+  if(share&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+    await navigator.share({files:[file],title:'Ruthuragalu Entry Pass'});
+    return;
+  }
+  const link=document.createElement('a');
+  link.download=file.name;
+  link.href=URL.createObjectURL(blob);
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(link.href),2000);
   notice(share?'Entry pass image downloaded. Open WhatsApp and attach the image to send it.':'Sample preview downloaded. This is not a valid ticket.');
 }
 function whatsappConfirmation(r){
