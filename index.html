@@ -565,43 +565,45 @@ $('bookNav').onclick=()=>{
 async function downloadEntryPass(r,share=true){
   const canvas=document.createElement('canvas');canvas.width=1200;canvas.height=1600;
   const ctx=canvas.getContext('2d'),w=1200,h=1600;
-  const ink='#163b37',deep='#102d2c',sand='#f6eddb',cream='#fffaf0',coral='#d76d55',muted='#65766e';
+  const black='#101113',panel='#191b1f',gold='#d5b574',pale='#f4e7c9',white='#fffaf0',muted='#b6ad9b',line='#5a4b32';
   const rr=(x,y,a,b,rad,fill,stroke)=>{ctx.beginPath();ctx.roundRect(x,y,a,b,rad);if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke();}};
-  const palm=(x,y,scale,flip=1)=>{ctx.save();ctx.translate(x,y);ctx.scale(scale*flip,scale);ctx.strokeStyle='#173d38';ctx.lineWidth=13;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(-20,-95,18,-230);ctx.stroke();for(let i=0;i<9;i++){const a=-Math.PI*.95+i*Math.PI*1.9/8;ctx.beginPath();ctx.moveTo(18,-230);ctx.quadraticCurveTo(18+Math.cos(a)*85,-230+Math.sin(a)*55,18+Math.cos(a)*180,-230+Math.sin(a)*95);ctx.stroke();}ctx.restore();};
-  const wave=(y,amp,phase,fill)=>{ctx.beginPath();ctx.moveTo(70,y);for(let x=70;x<=1130;x+=12)ctx.lineTo(x,y+Math.sin(x/105+phase)*amp+Math.sin(x/53+phase*.7)*amp*.22);ctx.lineTo(1130,820);ctx.lineTo(70,820);ctx.closePath();ctx.fillStyle=fill;ctx.fill();};
-  const bg=ctx.createLinearGradient(0,0,1200,1600);bg.addColorStop(0,'#102d2c');bg.addColorStop(1,'#315e55');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
-  ctx.strokeStyle='rgba(231,203,153,.6)';ctx.lineWidth=2;ctx.strokeRect(25,25,1150,1550);rr(54,54,1092,1492,24,sand,'#d6bd91');
-  // Full illustrated coastal-sunset cover.
-  ctx.save();ctx.beginPath();ctx.roundRect(70,70,1060,700,20);ctx.clip();
-  const sky=ctx.createLinearGradient(0,80,0,790);sky.addColorStop(0,'#193c3b');sky.addColorStop(.48,'#a85e4e');sky.addColorStop(1,'#e9a56e');ctx.fillStyle=sky;ctx.fillRect(70,70,1060,700);
-  const glow=ctx.createRadialGradient(600,390,30,600,390,300);glow.addColorStop(0,'rgba(255,221,166,.46)');glow.addColorStop(1,'rgba(255,221,166,0)');ctx.fillStyle=glow;ctx.fillRect(250,100,700,600);
-  ctx.fillStyle='#f6d6a0';ctx.beginPath();ctx.arc(600,390,142,0,Math.PI*2);ctx.fill();
-  ctx.fillStyle='rgba(37,65,58,.55)';ctx.fillRect(70,520,1060,18);
-  ctx.save();ctx.globalAlpha=.35;ctx.fillStyle='#ffe4b7';for(let i=0;i<11;i++){const yy=550+i*15,ww=240-i*15;ctx.fillRect(600-ww/2,yy,ww,3);}ctx.restore();
-  wave(585,17,.2,'#285e59');wave(625,15,1.5,'#1d4b49');wave(670,13,2.2,'#153d3c');wave(715,11,.8,'#123635');
-  palm(118,660,.83,1);palm(1080,670,.72,-1);
-  ctx.strokeStyle='#183c38';ctx.lineWidth=5;for(const [x,y,z] of [[280,300,1],[900,270,.8],[840,335,.65]]){ctx.beginPath();ctx.moveTo(x-z*18,y);ctx.quadraticCurveTo(x,y-z*16,x+z*18,y);ctx.stroke();}
-  ctx.textAlign='center';ctx.fillStyle='#fff4df';ctx.font='bold 23px Arial';ctx.fillText('R U T H U R A G A L U   P R E S E N T S',600,137);
-  ctx.fillStyle='#f4d2a0';ctx.font='bold 17px Arial';ctx.fillText('C H I R A L A   B E A C H   S P E C I A L',600,177);
-  ctx.fillStyle='#fff8e9';ctx.font='bold 83px Georgia';ctx.shadowColor='rgba(0,0,0,.2)';ctx.shadowBlur=12;ctx.fillText('SAND & SONGS',600,300);
-  ctx.shadowBlur=0;ctx.fillStyle='#ffe0ad';ctx.font='bold 62px Georgia';ctx.fillText('TIDE & TUNES',600,375);
-  rr(355,414,490,48,24,'rgba(17,49,45,.72)','#e7c18d');ctx.fillStyle='#fff5e4';ctx.font='bold 17px Arial';ctx.fillText('WHERE CHRISTMAS MEETS THE COAST',600,445);
-  ctx.fillStyle='#fff2df';ctx.font='italic 21px Georgia';ctx.fillText('A little salt in the air. A lot of music in the soul.',600,500);ctx.restore();
-  // Perforated ticket with detachable date stub.
-  rr(70,755,1060,740,18,cream,'#d7c39d');ctx.fillStyle='#f0dfc2';ctx.fillRect(850,756,280,738);
-  ctx.save();ctx.setLineDash([8,10]);ctx.strokeStyle='#c8b28b';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(850,780);ctx.lineTo(850,1470);ctx.stroke();ctx.restore();
-  ctx.fillStyle=sand;for(const yy of [755,1495]){ctx.beginPath();ctx.arc(850,yy,18,0,Math.PI*2);ctx.fill();}
-  rr(120,795,650,52,8,coral);ctx.fillStyle='#fff8eb';ctx.font='bold 19px Arial';ctx.textAlign='center';ctx.fillText('✦  PAYMENT CONFIRMED  •  ENTRY PASS  ✦',445,829);
-  ctx.textAlign='left';ctx.fillStyle=muted;ctx.font='bold 18px Arial';ctx.fillText('THIS PASS IS ISSUED TO',130,915);
-  let guest=String(r.name||'Guest').trim();ctx.fillStyle=ink;ctx.font='bold 59px Georgia';if(ctx.measureText(guest).width>660)ctx.font='bold 45px Georgia';if(ctx.measureText(guest).width>660)guest=guest.slice(0,25)+'…';ctx.fillText(guest,130,995);
-  ctx.strokeStyle='#d9c8a7';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(130,1030);ctx.lineTo(790,1030);ctx.stroke();
-  ctx.fillStyle=muted;ctx.font='bold 17px Arial';ctx.fillText('BOOKING ID  /  GROUP ENTRY CODE',130,1080);ctx.fillStyle=ink;ctx.font='bold 36px monospace';ctx.fillText(String(r.id||''),130,1135);
-  rr(130,1170,530,58,29,ink);ctx.fillStyle='#fff7e7';ctx.font='bold 20px Arial';ctx.textAlign='center';ctx.fillText('VALID FOR '+String(r.quantity||1)+' '+(Number(r.quantity)===1?'PERSON':'PEOPLE'),395,1207);
-  ctx.textAlign='left';ctx.fillStyle=muted;ctx.font='bold 16px Arial';ctx.fillText('DATE',130,1300);ctx.fillText('DESTINATION',470,1300);
-  ctx.fillStyle=ink;ctx.font='bold 23px Arial';ctx.fillText('FRIDAY, 25 DEC 2026',130,1342);ctx.fillText('CHIRALA',470,1342);
-  ctx.fillStyle=muted;ctx.font='bold 15px Arial';ctx.fillText('IN COLLABORATION WITH',130,1410);ctx.fillStyle=coral;ctx.font='bold 28px Georgia';ctx.fillText('VENNALA RESORTS',130,1450);
-  ctx.save();ctx.translate(990,1120);ctx.rotate(-Math.PI/2);ctx.textAlign='center';ctx.fillStyle=ink;ctx.font='bold 19px Arial';ctx.fillText('YOUR COASTAL CHRISTMAS',0,-35);ctx.fillStyle=coral;ctx.font='bold 29px Georgia';ctx.fillText('25  •  DEC  •  2026',0,15);ctx.fillStyle=muted;ctx.font='bold 16px Arial';ctx.fillText('RUTHURAGALU  /  CHIRALA',0,58);ctx.restore();
-  ctx.textAlign='center';ctx.fillStyle=ink;ctx.font='bold 18px Arial';ctx.fillText('SHOW THIS PASS AT THE ENTRY',600,1520);ctx.fillStyle=muted;ctx.font='15px Arial';ctx.fillText('Your group may arrive together or separately  •  Keep this pass private',600,1548);ctx.fillStyle='#e6d5b6';ctx.font='bold 14px Arial';ctx.fillText('@RUTHURAGALU_VIJ  •  WITH LOVE, TEAM RUTHURAGALU',600,1572);
+  // Matte-black stock and fine double foil frame.
+  ctx.fillStyle=black;ctx.fillRect(0,0,w,h);
+  ctx.strokeStyle=gold;ctx.lineWidth=2;ctx.strokeRect(26,26,1148,1548);
+  ctx.strokeStyle='#655538';ctx.lineWidth=1;ctx.strokeRect(43,43,1114,1514);
+  // Subtle ornamental linework, not a beach illustration.
+  ctx.save();ctx.globalAlpha=.22;ctx.strokeStyle=gold;ctx.lineWidth=2;
+  for(let i=0;i<7;i++){ctx.beginPath();ctx.arc(600,350,220+i*28,Math.PI*1.08,Math.PI*1.92);ctx.stroke();}
+  for(let x=95;x<1100;x+=34){ctx.beginPath();ctx.moveTo(x,90);ctx.lineTo(x+14,104);ctx.lineTo(x,118);ctx.stroke();}
+  ctx.restore();
+  ctx.textAlign='center';
+  ctx.fillStyle=gold;ctx.font='bold 22px Arial';ctx.fillText('R U T H U R A G A L U   P R E S E N T S',600,155);
+  ctx.fillStyle=muted;ctx.font='bold 17px Arial';ctx.fillText('A SPECIAL CHRISTMAS MUSIC EXPERIENCE',600,195);
+  // Editorial title treatment.
+  ctx.fillStyle=pale;ctx.font='bold 91px Georgia';ctx.fillText('SAND & SONGS',600,365);
+  ctx.fillStyle=gold;ctx.font='bold 70px Georgia';ctx.fillText('TIDE & TUNES',600,455);
+  ctx.strokeStyle=gold;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(270,510);ctx.lineTo(930,510);ctx.stroke();
+  ctx.fillStyle=white;ctx.font='bold 21px Arial';ctx.fillText('WHERE CHRISTMAS MEETS THE COAST',600,565);
+  ctx.fillStyle=muted;ctx.font='italic 23px Georgia';ctx.fillText('AN EVENING TO REMEMBER',600,615);
+  // Gold admission ribbon.
+  rr(190,690,820,62,5,gold);
+  ctx.fillStyle=black;ctx.font='bold 22px Arial';ctx.fillText('PAYMENT CONFIRMED  •  OFFICIAL ENTRY PASS',600,730);
+  // Main guest information panel.
+  rr(92,800,1016,535,12,panel,line);
+  ctx.fillStyle=muted;ctx.font='bold 19px Arial';ctx.fillText('THIS PASS IS ISSUED TO',600,875);
+  let guest=String(r.name||'Guest').trim();
+  ctx.fillStyle=white;ctx.font='bold 66px Georgia';if(ctx.measureText(guest).width>900)ctx.font='bold 48px Georgia';if(ctx.measureText(guest).width>900)guest=guest.slice(0,28)+'…';ctx.fillText(guest,600,970);
+  ctx.strokeStyle=line;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(175,1015);ctx.lineTo(1025,1015);ctx.stroke();
+  ctx.fillStyle=muted;ctx.font='bold 18px Arial';ctx.fillText('BOOKING ID  /  GROUP ENTRY CODE',600,1075);
+  ctx.fillStyle=gold;ctx.font='bold 43px monospace';ctx.fillText(String(r.id||''),600,1140);
+  rr(350,1180,500,62,31,'#30291e',gold);
+  ctx.fillStyle=pale;ctx.font='bold 22px Arial';ctx.fillText('VALID FOR '+String(r.quantity||1)+' '+(Number(r.quantity)===1?'PERSON':'PEOPLE'),600,1220);
+  // Date / venue block.
+  ctx.fillStyle=gold;ctx.font='bold 17px Arial';ctx.fillText('EVENT DATE',340,1410);ctx.fillText('LOCATION',860,1410);
+  ctx.fillStyle=white;ctx.font='bold 25px Arial';ctx.fillText('FRIDAY, 25 DEC 2026',340,1455);ctx.fillText('CHIRALA',860,1455);
+  ctx.fillStyle=muted;ctx.font='bold 16px Arial';ctx.fillText('IN COLLABORATION WITH  •  VENNALA RESORTS',600,1515);
+  ctx.fillStyle=gold;ctx.font='bold 17px Arial';ctx.fillText('SHOW THIS PASS AT THE ENTRY',600,1555);
+  ctx.fillStyle=muted;ctx.font='15px Arial';ctx.fillText('@RUTHURAGALU_VIJ  •  WITH LOVE, TEAM RUTHURAGALU',600,1582);
   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.96));if(!blob)throw new Error('Could not create the entry pass image. Please try again.');
   const file=new File([blob],'Ruthuragalu-Entry-Pass-'+String(r.id||'booking').replace(/[^a-z0-9_-]/gi,'')+'.jpg',{type:'image/jpeg'});
   if(share&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Ruthuragalu Entry Pass'});return;}
