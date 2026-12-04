@@ -584,7 +584,8 @@ async function downloadEntryPass(r,share=true){
   txt('ఋతురాగాలు',700,118,'bold 48px serif',burg,'center');
   txt('RUTHURAGALU',700,164,'bold 31px Georgia',burg,'center');
   txt('A TELUGU CULTURAL CLUB',700,193,'bold 13px Arial','#79543a','center');
-  txt('IN ASSOCIATION WITH  •  VENNALA RESORTS',700,232,'bold 15px Arial','#79543a','center');
+  c.save();c.beginPath();c.roundRect(430,207,540,38,12);c.fillStyle='rgba(201,155,79,.18)';c.fill();c.strokeStyle=gold;c.lineWidth=1.5;c.stroke();c.restore();
+  txt('✦  IN ASSOCIATION WITH  VENNALA RESORTS  ✦',700,232,'bold 16px Georgia',burg,'center');
   line(240,255,1160,255,gold,2);flourish(220,255,1);flourish(1180,255,-1);
   // Central framed coastal music artwork.
   const photo=new Image();photo.crossOrigin='anonymous';
@@ -615,17 +616,24 @@ async function downloadEntryPass(r,share=true){
   c.save();c.beginPath();c.roundRect(105,830,1190,735,24);c.fillStyle='#fff8e9';c.fill();c.strokeStyle=gold;c.lineWidth=5;c.stroke();c.strokeStyle='rgba(100,29,50,.55)';c.lineWidth=1.5;c.strokeRect(122,847,1156,701);c.restore();
   txt('YOUR FESTIVAL INVITATION',700,895,'bold 17px Georgia',burg,'center');
   line(190,920,1210,920,gold,2);
-  // Compact guest details: name and booking ID share the first row.
-  txt('WELCOME,',175,978,'bold 13px Arial','#8a694b');
-  let guest=String(r.name||'Guest').trim();c.font='bold 42px Georgia';if(c.measureText(guest).width>690)c.font='bold 32px Georgia';if(c.measureText(guest).width>690)guest=guest.slice(0,24)+'…';
+  // Guest name and ticket quantity share the left side of the first row.
+  txt('GUEST NAME',175,978,'bold 12px Arial','#8a694b');
+  let guest=String(r.name||'Guest').trim();c.font='bold 39px Georgia';if(c.measureText(guest).width>455)c.font='bold 30px Georgia';if(c.measureText(guest).width>455)guest=guest.slice(0,22)+'…';
   txt(guest,175,1032,c.font,burg);
-  txt('BOOKING ID / PASS ID',1225,978,'bold 12px Arial','#8a694b','right');
-  let passId=String(r.id||'');c.font='bold 19px monospace';if(c.measureText(passId).width>470)c.font='bold 15px monospace';
-  txt(passId,1225,1032,c.font,burg,'right');
-  line(175,1065,1225,1065,'rgba(201,155,79,.6)',1.5);
-  txt('ADMIT',175,1115,'bold 12px Arial','#8a694b');
-  txt(String(r.quantity||1)+' '+(Number(r.quantity)===1?'GUEST':'GUESTS'),175,1155,'bold 26px Georgia',burg);
-  line(175,1182,1225,1182,'rgba(201,155,79,.6)',1.5);
+  const guestWidth=c.measureText(guest).width;
+  const qtyLabel=String(r.quantity||1)+' '+(Number(r.quantity)===1?'GUEST':'GUESTS');
+  const qtyX=Math.min(175+guestWidth+24,690);
+  c.save();c.beginPath();c.roundRect(qtyX,1000,Math.max(130,c.measureText(qtyLabel).width+30),42,12);c.fillStyle='rgba(201,155,79,.20)';c.fill();c.strokeStyle=gold;c.lineWidth=1.5;c.stroke();c.restore();
+  txt(qtyLabel,qtyX+15,1028,'bold 16px Georgia',burg);
+  // Stronger booking-ID panel for quick visibility at the entrance.
+  c.save();c.beginPath();c.roundRect(820,950,405,118,14);c.fillStyle='#f1dfb8';c.fill();c.strokeStyle=gold;c.lineWidth=3;c.stroke();c.strokeStyle='rgba(100,29,50,.55)';c.lineWidth=1;c.strokeRect(830,960,385,98);c.restore();
+  txt('BOOKING ID  /  PASS ID',1022,985,'bold 13px Arial',burg,'center');
+  let passId=String(r.id||'');c.font='bold 23px monospace';if(c.measureText(passId).width>355)c.font='bold 18px monospace';
+  txt(passId,1022,1032,c.font,wine,'center');
+  line(175,1085,1225,1085,'rgba(201,155,79,.6)',1.5);
+  txt('ADMIT',175,1135,'bold 12px Arial','#8a694b');
+  txt(qtyLabel,175,1175,'bold 26px Georgia',burg);
+  line(175,1202,1225,1202,'rgba(201,155,79,.6)',1.5);
   // Date and location remain at the sides; the former venue column becomes the entry reminder.
   txt('DATE',175,1240,'bold 12px Arial','#8a694b');
   txt('25 DECEMBER 2026',175,1280,'bold 16px Georgia',burg);
