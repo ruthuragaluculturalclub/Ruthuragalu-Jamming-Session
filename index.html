@@ -560,7 +560,7 @@ $('bookNav').onclick=()=>{
   $('admin').classList.add('hidden');
 };
 
-function downloadEntryPass(r){
+async function downloadEntryPass(r){
   const canvas=document.createElement('canvas');
   canvas.width=1200;
   canvas.height=1600;
@@ -606,10 +606,19 @@ function downloadEntryPass(r){
   ctx.fillStyle=muted;ctx.font='20px Arial';ctx.fillText('Your group may arrive together or separately. Keep this pass private.',w/2,1482);
   ctx.fillStyle=ink;ctx.font='bold 20px Arial';ctx.fillText('@RUTHURAGALU_VIJ  •  WITH LOVE, TEAM RUTHURAGALU',w/2,1535);
 
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.94));
+  if(!blob)throw new Error('Could not create the entry pass image. Please try again.');
+  const file=new File([blob],'Ruthuragalu-Entry-Pass-'+String(r.id||'booking').replace(/[^a-z0-9_-]/gi,'')+'.jpg',{type:'image/jpeg'});
+  if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+    await navigator.share({files:[file],title:'Ruthuragalu Entry Pass'});
+    return;
+  }
   const link=document.createElement('a');
-  link.download='Ruthuragalu-Entry-Pass-'+String(r.id||'booking').replace(/[^a-z0-9_-]/gi,'')+'.jpg';
-  link.href=canvas.toDataURL('image/jpeg',0.94);
+  link.download=file.name;
+  link.href=URL.createObjectURL(blob);
   document.body.appendChild(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1500);
+  notice('Entry pass image downloaded. Open WhatsApp and attach the image to send it.');
 }
 
 function whatsappConfirmation(r){
@@ -683,14 +692,13 @@ async function loadAdmin(){
       a.append(pass);
       const mobile=String(r.phone||'').replace(/\D/g,'').replace(/^91(?=\d{10}$)/,'');
       if(/^[6-9]\d{9}$/.test(mobile)){
-        const wa=el('a','Send WhatsApp confirmation','button wide');
-        wa.href='https://wa.me/91'+mobile+'?text='+encodeURIComponent(whatsappConfirmation(r));
-        wa.target='_blank';
-        wa.rel='noopener noreferrer';
+        const wa=el('button','Send Entry Pass on WhatsApp','wide');
+        wa.type='button';
         wa.style.cssText='display:block;text-align:center;background:#187447;color:white;margin-top:12px';
+        wa.onclick=()=>work(wa,async()=>downloadEntryPass(r));
         a.append(
           wa,
-          el('p','Opens a prepared WhatsApp message. Review the recipient and tap Send in WhatsApp. Opening the chat does not send the message.','note')
+          el('p','Opens your sharing panel with only the entry-pass image. Choose WhatsApp and select the customer chat.','note')
         );
       }else{
         a.append(el('p','Check the customer mobile number before sending confirmation.','error'));
