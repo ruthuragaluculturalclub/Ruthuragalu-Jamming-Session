@@ -366,24 +366,39 @@ const bridgeReady = new Promise(resolve => {
 });
 
 async function rpc(fn, ...args) {
-  const response = await fetch(
-    "https://ruthuragalu-booking.ruthuragaluculturalclub.workers.dev/",
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ fn, args })
+  const controller = new AbortController();
+  const timeoutMs = fn === 'getPublicConfig' ? 12000 : 30000;
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const response = await fetch(
+      "https://ruthuragalu-booking.ruthuragaluculturalclub.workers.dev/",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ fn, args }),
+        signal: controller.signal
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.error || "Booking request failed.");
     }
-  );
 
-  const data = await response.json();
-
-  if (!response.ok || !data.success) {
-    throw new Error(data.error || "Booking request failed.");
+    return data.result;
+  } catch (error) {
+    if (error.name === 'AbortError') {
+      throw new Error(fn === 'getPublicConfig'
+        ? 'Availability is taking too long to respond. Please refresh once or try again in a moment.'
+        : 'The booking service is taking longer than expected. Please check your booking status before retrying.');
+    }
+    throw error;
+  } finally {
+    clearTimeout(timeout);
   }
-
-  return data.result;
 }
 function el(tag,text,cls){
   let x=document.createElement(tag);
