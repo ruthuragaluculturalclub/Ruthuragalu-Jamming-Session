@@ -572,36 +572,37 @@ $('bookNav').onclick=()=>{
 
 async function downloadEntryPass(r,share=true){
   const canvas=document.createElement('canvas');canvas.width=1400;canvas.height=2100;
-  const c=canvas.getContext('2d'),W=1400,H=2100,scale=1400/720;
-  try{await document.fonts.ready;await document.fonts.load('700 42px Georgia');}catch(e){}
+  const c=canvas.getContext('2d'),scale=1400/720;
+  try{await document.fonts.ready;await document.fonts.load('700 31px Georgia');}catch(e){}
   const photo=new Image();photo.src=new URL('./ruthuragalu-santa-beach.jpg',document.baseURI).href;
-  try{await photo.decode();}catch(e){throw new Error('The entry-pass artwork could not be loaded. Please refresh and try again.');}
-  // Keep the supplied artwork as the entire ticket. Do not add a new header,
-  // card, panel, border, event title or other layout over the artwork.
-  c.drawImage(photo,0,0,W,H);
+  try{await photo.decode();}catch(e){throw new Error('The original entry-pass artwork could not be loaded. Please refresh and try again.');}
+  // The original complete artwork is the canvas background. Its Telugu logo,
+  // resort branding, illustrations, labels, date, venue and parchment frame remain untouched.
+  c.drawImage(photo,0,0,1400,2100);
   const txt=(v,x,y,font,color='#302016',align='left')=>{c.font=font;c.fillStyle=color;c.textAlign=align;c.textBaseline='alphabetic';c.fillText(v,x*scale,y*scale);};
-  // Replace only the template's editable placeholders, inside its existing printed areas.
-  // Guest-name field: parchment patch stays within the original name line.
-  c.fillStyle='#f4dfb7';c.fillRect(125*scale,742*scale,265*scale,37*scale);
+  // Guest name: clear only the original "Guest Name" placeholder line.
+  c.fillStyle='#f2dfb9';c.fillRect(126*scale,746*scale,260*scale,34*scale);
   let guest=String(r.name||'Guest').trim();
-  c.font='bold 31px Georgia';
-  while(c.measureText(guest).width>500&&c.font!=='bold 22px Georgia')c.font=c.font==='bold 31px Georgia'?'bold 27px Georgia':'bold 22px Georgia';
-  txt(guest,130,772,c.font,'#342018');
-  // Booking number goes inside the existing red booking-ID plaque.
-  c.fillStyle='#9c3028';c.fillRect(432*scale,724*scale,225*scale,42*scale);
-  let passId=String(r.id||'');c.font='bold 25px Georgia';
-  if(c.measureText(passId).width>400)c.font='bold 19px Georgia';
-  txt(passId,545,757,c.font,'#fff1d8','center');
-  // Replace the sample QR in the existing cream QR frame; keep the frame/artwork intact.
+  c.font='bold 29px Georgia';
+  if(c.measureText(guest).width>500)c.font='bold 24px Georgia';
+  if(c.measureText(guest).width>500)c.font='bold 20px Georgia';
+  txt(guest,130,773,c.font,'#302016');
+  // Quantity sits at the far right of the same name line; it does not cover the date row.
+  const qty=Number(r.quantity||1);
+  txt(qty+' '+(qty===1?'GUEST':'GUESTS'),385,773,'bold 11px Georgia','#65452d','right');
+  // Keep the original "Booking ID" caption. Replace only the sample ID beneath it.
+  c.fillStyle='#982d27';c.fillRect(425*scale,747*scale,232*scale,35*scale);
+  let passId=String(r.id||'');c.font='bold 24px Georgia';
+  if(c.measureText(passId).width>405)c.font='bold 19px Georgia';
+  if(c.measureText(passId).width>405)c.font='bold 16px Georgia';
+  txt(passId,545,774,c.font,'#fff1d8','center');
+  // Preserve the original QR frame and replace only the code inside its white window.
   const qrHolder=document.createElement('div');
   new QRCode(qrHolder,{text:'RUTHURAGALU|'+String(r.id||''),width:220,height:220,colorDark:'#211c16',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
   const qrCanvas=qrHolder.querySelector('canvas');
   if(!qrCanvas)throw new Error('Could not generate the entry QR code. Please refresh and try again.');
-  c.fillStyle='#fff8e8';c.fillRect(296*scale,821*scale,130*scale,130*scale);
-  c.drawImage(qrCanvas,300*scale,825*scale,122*scale,122*scale);
-  // Quantity is placed discreetly in the existing name/date column, not in a new panel.
-  const qty=Number(r.quantity||1);
-  txt(qty+' '+(qty===1?'GUEST':'GUESTS'),130,795,'bold 13px Georgia','#65452d');
+  c.fillStyle='#fff8e8';c.fillRect(301*scale,827*scale,119*scale,119*scale);
+  c.drawImage(qrCanvas,303*scale,829*scale,115*scale,115*scale);
   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.97));
   if(!blob)throw new Error('Could not create the entry pass image. Please try again.');
   const safeId=String(r.id||'booking').replace(/[^a-z0-9_-]/gi,'');
