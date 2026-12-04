@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 210" role="img" aria-labelledby="title">
 <title id="title">ఋతురాగాలు</title>
 <style>@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Telugu:wght@800&amp;display=swap');</style>
-<text x="600" y="151" text-anchor="middle" fill="#285b58" font-family="'Noto Serif Telugu',serif" font-size="150" font-weight="800">ఋతురాగాలు</text>
-<path d="M350 184 Q600 193 850 184" fill="none" stroke="#b79b72" stroke-width="2" stroke-linecap="round" opacity=".65"/>
+<text x="600" y="151" text-anchor="middle" fill="#f1e5cf" stroke="#315d59" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke fill" font-family="'Noto Serif Telugu',serif" font-size="150" font-weight="800">ఋతురాగాలు</text>
+<path d="M350 184 Q600 193 850 184" fill="none" stroke="#c3a477" stroke-width="2" stroke-linecap="round" opacity=".8"/>
 </svg>
