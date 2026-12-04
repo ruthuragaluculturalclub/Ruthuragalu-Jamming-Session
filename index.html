@@ -631,8 +631,6 @@ async function downloadEntryPass(r,share=true){
   let passId=String(r.id||'');c.font='bold 23px monospace';if(c.measureText(passId).width>355)c.font='bold 18px monospace';
   txt(passId,1022,1032,c.font,wine,'center');
   line(175,1085,1225,1085,'rgba(201,155,79,.6)',1.5);
-  txt('ADMIT',175,1135,'bold 12px Arial','#8a694b');
-  txt(qtyLabel,175,1175,'bold 26px Georgia',burg);
   line(175,1202,1225,1202,'rgba(201,155,79,.6)',1.5);
   // Date and location remain at the sides; the former venue column becomes the entry reminder.
   txt('DATE',175,1240,'bold 12px Arial','#8a694b');
