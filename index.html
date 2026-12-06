@@ -244,7 +244,7 @@ footer{color:#fffaf1;border-top-color:rgba(255,250,241,.35);text-shadow:0 2px 10
       <h2 class="coast-headline">WHERE CHRISTMAS MEETS THE COAST</h2>
       <p class="beach-jamming-highlight">CHIRALA'S FIRST &amp; BIGGEST-EVER BEACH JAMMING</p>
       <p class="muted">Let’s meet where the sea meets the sand.</p>
-      <p class="muted">Friday, 26 December 2026<br>Chirala</p>
+      <p class="muted">Saturday, 26 December 2026<br>Chirala</p>
       <p class="instagram-wrap">
         <a class="instagram-highlight" href="https://www.instagram.com/ruthuragalu_vij/" target="_blank" rel="noopener" aria-label="Ruthuragalu on Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg><span>@ruthuragalu_vij</span></a>
       </p>
@@ -821,7 +821,7 @@ async function downloadEntryPass(r,share=true,returnBlob=false){
   c.drawImage(qrCanvas,437*scale,1054*scale,154*scale,154*scale);
 
   // Event date is dynamic text; venue is already correctly printed on the artwork.
-  drawCentered('26 DECEMBER 2026',309,1300,205,17,'#f7e4b7');
+  drawCentered('SATURDAY · 26 DEC 2026',309,1300,205,17,'#f7e4b7');
 
   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
   if(!blob)throw new Error('Could not create the entry pass image. Please try again.');
@@ -850,7 +850,7 @@ function whatsappConfirmation(r){
     'Thank you for booking with Ruthuragalu and joining Chirala’s first and biggest-ever beach jamming! 💛',
     'Your payment is verified and your booking is confirmed. We can’t wait to sing along, smile and make beautiful memories with you! 🎤🎸',
     '',
-    '📅 Friday, 26 December 2026',
+    '📅 Saturday, 26 December 2026',
     '📍 Chirala',
     '🎶 TIDE & TUNES – WHERE CHRISTMAS MEETS THE COAST',
     '🤝 In collaboration with Vennala Resorts',
