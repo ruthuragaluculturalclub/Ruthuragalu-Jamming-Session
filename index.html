@@ -182,15 +182,25 @@ footer{color:#fffaf1;border-top-color:rgba(255,250,241,.35);text-shadow:0 2px 10
   .masthead-event{font-size:10px;letter-spacing:1.1px;padding:8px 11px}
 }
 
-/* Mobile: restore the original fixed, full-screen beach background */
+/* Mobile: keep one full-screen beach image fixed while page content scrolls */
 @media(max-width:800px){
+  html{background:#173b43}
   body{
-    background-color:#173b43!important;
-    background-image:linear-gradient(180deg,rgba(15,35,47,.08),rgba(15,35,47,.12)),url('./ruthuragalu-booking-background-final.jpg?v=20261209')!important;
-    background-size:cover!important;
-    background-position:center center!important;
-    background-attachment:fixed!important;
-    background-repeat:no-repeat!important;
+    position:relative;
+    isolation:isolate;
+    background:transparent!important;
+    background-image:none!important;
+  }
+  body:before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    pointer-events:none;
+    background-image:linear-gradient(180deg,rgba(15,35,47,.08),rgba(15,35,47,.12)),url('./ruthuragalu-booking-background-final.jpg?v=20261209');
+    background-size:cover;
+    background-position:center center;
+    background-repeat:no-repeat;
   }
   header{background:rgba(24,52,57,.08)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
   .hero,.card,#bookingCard{background:transparent!important}
