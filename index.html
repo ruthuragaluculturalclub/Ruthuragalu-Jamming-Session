@@ -30,6 +30,8 @@ nav{display:flex;gap:9px}nav button{padding:9px 15px;font-size:12px;background:#
 main{max-width:1200px;margin:auto;padding:34px 24px 34px}
 .brand-masthead{width:min(100%,1120px);margin:0 auto 34px;padding:8px 18px 14px;text-align:center;background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible}
 .masthead-logo{display:block;width:min(100%,760px);height:auto;margin:0 auto 10px;object-fit:contain}
+.masthead-tagline{margin:-2px auto 12px;color:#fff0cf;font-family:"Playfair Display",Georgia,serif;font-size:clamp(15px,2vw,19px);font-style:italic;font-weight:600;letter-spacing:1.1px;text-align:center;text-shadow:0 2px 10px rgba(0,0,0,.72)}
+@media(max-width:480px){.masthead-tagline{font-size:14px;letter-spacing:.7px;margin:-2px auto 10px}}
 .masthead-partner{display:flex;flex-direction:column;align-items:center;gap:5px;padding-top:11px;border-top:1px solid rgba(112,78,39,.35)}
 .partner-kicker{font-size:9px;font-weight:800;letter-spacing:3px;color:#72542e}
 .partner-names{display:flex;justify-content:center;align-items:center;gap:15px;flex-wrap:wrap;color:#382719}
@@ -287,6 +289,7 @@ footer{color:#fffaf1;border-top-color:rgba(255,250,241,.35);text-shadow:0 2px 10
 
   <section class="brand-masthead" aria-label="Ruthuragalu and Coral Breeze Resort">
     <img class="masthead-logo" src="./ruthuragalu-telugu.svg?v=20261204k" alt="ఋతురాగాలు">
+    <div class="masthead-tagline">Where every season has a song.</div>
     <div class="masthead-partner">
       <span class="partner-kicker">IN COLLABORATION WITH</span>
       <div class="partner-names"><strong>RUTHURAGALU</strong><span class="partner-x">×</span><strong>CORAL BREEZE RESORT</strong></div>
@@ -404,7 +407,7 @@ footer{color:#fffaf1;border-top-color:rgba(255,250,241,.35);text-shadow:0 2px 10
 
 <footer>
   <span>RUTHURAGALU CULTURAL CLUB</span>
-  <span>Where every season has a song.</span>
+  
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
