@@ -898,7 +898,7 @@ async function downloadEntryPass(r,share=true,returnBlob=false){
   c.drawImage(qrCanvas,437*scale,1054*scale,154*scale,154*scale);
 
   // Event date is dynamic text; venue is already correctly printed on the artwork.
-  drawCentered('SATURDAY · 26 DEC 2026',309,1300,205,17,'#f7e4b7');
+  drawCentered('SATURDAY · 26 DEC 2026',317,1300,225,14,'#f7e4b7');
 
   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
   if(!blob)throw new Error('Could not create the entry pass image. Please try again.');
