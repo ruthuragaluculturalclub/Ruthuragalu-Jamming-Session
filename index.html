@@ -837,24 +837,11 @@ async function downloadEntryPass(r,share=true,returnBlob=false){
   c.imageSmoothingQuality='high';
   c.drawImage(photo,0,0,W,H);
 
-  // Erase the printed "DD MONTH YYYY" placeholder using a clean teal patch.
-  // Source coordinates refer to the 1024×1536 original; destination is scaled.
+  // Clear the date field cleanly. The old mirrored texture patch copied
+  // vertical dividers into the date area, causing lines to cross the text.
   c.save();
-  c.beginPath();
-  c.rect(205*scale,1278*scale,225*scale,40*scale);
-  c.clip();
-  for(let x=205,i=0;x<430;x+=55,i++){
-    const w=Math.min(55,430-x);
-    c.save();
-    if(i%2){
-      c.translate((x+w)*scale,0);
-      c.scale(-1,1);
-      c.drawImage(photo,430,1280,w,40,0,1278*scale,w*scale,40*scale);
-    }else{
-      c.drawImage(photo,430,1280,w,40,x*scale,1278*scale,w*scale,40*scale);
-    }
-    c.restore();
-  }
+  c.fillStyle='#062f2e';
+  c.fillRect(205*scale,1278*scale,225*scale,40*scale);
   c.restore();
 
   const drawCentered=(value,x,y,maxWidth,fontSize,color='#51251b')=>{
