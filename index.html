@@ -1034,8 +1034,19 @@ async function sendEntryPassWhatsApp(r){
 }
 
 async function loadAdmin(){
-  const rows=await rpc('adminList',organizerKey);
+  const received=await rpc('adminList',organizerKey);
+  // Ignore blank sheet rows / empty objects returned by the backend.
+  // A real booking must have its booking ID, guest name and status.
+  const rows=(Array.isArray(received)?received:[]).filter(r=>
+    r && String(r.id||'').trim() &&
+    String(r.name||'').trim() &&
+    String(r.status||'').trim()
+  );
   $('adminRows').replaceChildren(el('h3',rows.filter(r=>r.status==='PAYMENT_REVIEW').length+' payment(s) awaiting review'));
+  if(!rows.length){
+    $('adminRows').append(el('p','No bookings to display yet. Confirmed and pending bookings will appear here.','muted'));
+    return;
+  }
   for(const r of rows.slice().reverse()){
     const a=el('article',undefined,'booking');
     a.append(
