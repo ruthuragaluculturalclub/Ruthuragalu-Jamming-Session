@@ -490,7 +490,7 @@ footer{color:#fffaf1;border-top-color:rgba(255,250,241,.35);text-shadow:0 2px 10
         <button id="stopQrScan" class="secondary hidden" type="button">Stop camera</button>
         <form id="entryForm">
           <label for="ticketCode">Ticket code, booking ID or customer name</label>
-          <input id="ticketCode" required autocapitalize="characters" autocomplete="off" placeholder="RG-7K4M9P, customer name or older ticket code" minlength="2" maxlength="80">
+          <input id="ticketCode" required autocapitalize="characters" autocomplete="off" placeholder="J4YCP8, full booking ID or customer name" minlength="2" maxlength="80">
           <button class="wide">Find booking / tickets</button>
         </form>
         <div id="entryResult" role="status"></div>
@@ -1126,7 +1126,12 @@ $('logoutAdmin').onclick=()=>{
 async function searchEntry(){
   const box=$('entryResult');
   box.replaceChildren();
-  const found=await rpc('searchEntryBookings',organizerKey,$('ticketCode').value.trim());
+  const entered=$('ticketCode').value.trim();
+  // Allow staff to enter the short code portion (e.g. J4YCP8)
+  // while stored booking IDs retain the RG- prefix.
+  const shortCode=entered.replace(/\s+/g,'').toUpperCase();
+  const lookupCode=/^[A-Z0-9]{6}$/.test(shortCode)?'RG-'+shortCode:entered;
+  const found=await rpc('searchEntryBookings',organizerKey,lookupCode);
   if(!found.matches.length){
     box.append(el('p','No matching booking found. Check the code or name.','error'));
     return;
