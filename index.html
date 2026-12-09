@@ -499,9 +499,11 @@ footer{color:#fffaf1;border-top-color:rgba(255,250,241,.35);text-shadow:0 2px 10
         <span class="pill" id="availability">Checking availability…</span>
         <div class="ticket-counters" aria-label="Ticket offer">
           <div>
-            <strong style="font-size:20px">FIRST WAVE OFFER · ₹450</strong>
+            <strong id="earlyPriceBanner" style="font-size:20px">FIRST WAVE OFFER · ₹450</strong>
+            <small>Limited to 20 tickets · Second Wave ₹500</small>
           </div>
         </div>
+        <p id="priceSyncNotice" class="note hidden" role="alert">Bookings are temporarily paused because the payment system has not yet confirmed the new prices. Please try again after the organizer updates the payment system.</p>
 
         <h2 style="margin-top:20px">Your next good memory.</h2>
         <p class="muted">A simple 3-step booking: reserve your tickets, pay using UPI, then submit your 12-digit payment reference for verification.</p>
@@ -726,21 +728,41 @@ function storageSet(v){
   try{localStorage.setItem('rg-booking',JSON.stringify(v));}
   catch(e){notice('Save the booking ID and private key below. Browser storage is unavailable.');}
 }
+function pricingConfigMatches(){
+  return !!config && Number(config.early)===450 && Number(config.regular)===500;
+}
 function price(){
   if(!config)return;
+  if(!pricingConfigMatches()){
+    $('tier').textContent='Pricing update pending';
+    $('total').textContent='—';
+    $('reserve').disabled=true;
+    return;
+  }
   const early=!!config.earlyOpen;
-  $('tier').textContent=early?'FIRST WAVE OFFER · '+money(config.early):'REGULAR · '+money(config.regular);
+  $('tier').textContent=early?'FIRST WAVE OFFER · '+money(config.early):'SECOND WAVE · '+money(config.regular);
   $('total').textContent=money(Number($('quantity').value)*(early?config.early:config.regular));
 }
 async function refresh(){
   config=await rpc('getPublicConfig');
+  $('earlyPriceBanner').textContent='FIRST WAVE OFFER · '+money(450);
+  if(!pricingConfigMatches()){
+    $('availability').textContent='Pricing update pending';
+    $('quantity').replaceChildren();
+    $('tier').textContent='Booking temporarily paused';
+    $('total').textContent='—';
+    $('reserve').disabled=true;
+    $('priceSyncNotice').classList.remove('hidden');
+    return;
+  }
+  $('priceSyncNotice').classList.add('hidden');
   const early=!!config.earlyOpen;
   const available=Math.min(config.remaining,early?config.earlyRemaining:config.max,config.max);
   $('availability').textContent=config.remaining===0
     ?'Currently full'
     :available===0
       ?'Payments being verified — check back soon'
-      :(early?'FIRST WAVE OFFER sales':'Regular ticket sales');
+      :(early?'FIRST WAVE OFFER sales':'SECOND WAVE sales');
   $('quantity').replaceChildren();
   for(let i=1;i<=available;i++){
     let o=el('option',String(i));
@@ -837,7 +859,7 @@ function showBooking(){
     amountBox.append(el('div','EXACT AMOUNT TO PAY'));
     const amountValue=el('strong',money(r.amount));
     amountValue.style.cssText='display:block;font-size:clamp(36px,8vw,52px);line-height:1.2;margin:10px 0';
-    amountBox.append(amountValue,el('div',r.quantity+' '+(r.type==='EARLY'?'FIRST WAVE OFFER':'Regular')+' '+(Number(r.quantity)===1?'ticket':'tickets')));
+    amountBox.append(amountValue,el('div',r.quantity+' '+(r.type==='EARLY'?'FIRST WAVE OFFER':'SECOND WAVE')+' '+(Number(r.quantity)===1?'ticket':'tickets')));
     c.append(amountBox);
 
     const upiParams =
