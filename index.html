@@ -93,6 +93,17 @@ button:hover,.button:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgb
 .code{font:14px ui-monospace,monospace;overflow-wrap:anywhere;background:#f1eadc;padding:12px;border-radius:8px;user-select:all}
 .ticket{border:1px dashed #a98d60;padding:20px;border-radius:13px;margin:18px 0;break-inside:avoid;background:#fbf5e9}.ticket .code{font-size:12px}
 .details{margin-top:28px;border-top:1px solid #e3d5bf;padding-top:20px}summary{cursor:pointer;font-weight:800;color:var(--ocean);padding:5px 0}
+.booking-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 20px}
+.booking-steps>div{display:flex;flex-direction:column;gap:5px;padding:11px 10px;border:1px solid rgba(244,234,216,.35);border-radius:10px;background:rgba(8,43,47,.32);color:#fffaf1}
+.booking-steps span{font-size:10px;font-weight:900;letter-spacing:1.5px;color:#f3d49a}
+.booking-steps strong{font-size:11px;line-height:1.3}
+.field-hint{display:block;margin-top:6px;color:#fff2d2!important;font-size:11px;line-height:1.5;text-shadow:0 1px 8px rgba(0,0,0,.75)}
+.tier-value{font-weight:800;color:#fffaf1;text-shadow:0 2px 10px rgba(0,0,0,.75)}
+.total-hint{margin-top:7px}
+.faq-list{padding:5px 0 2px;color:#fffaf1;text-shadow:0 1px 8px rgba(0,0,0,.7);font-size:13px;line-height:1.6}
+.faq-list p{margin:12px 0}
+.faq-list strong{color:#f3d49a}
+@media(max-width:380px){.booking-steps{gap:5px}.booking-steps>div{padding:9px 7px}.booking-steps strong{font-size:10px}}
 footer{max-width:1160px;margin:28px auto 0;padding:24px 24px 32px;border-top:1px solid rgba(170,146,106,.4);font-size:11px;color:#66756d;display:flex;justify-content:space-between;gap:20px;letter-spacing:.2px}
 #admin{max-width:850px;margin:auto}article.booking{border-bottom:1px solid var(--line);padding:20px 0}article button{margin:10px 10px 0 0}.trap{position:absolute;left:-9999px}
 #live{position:sticky;top:8px;z-index:9;margin:0 auto 15px;max-width:1120px}
@@ -414,23 +425,30 @@ footer{color:#fffaf1;border-top-color:rgba(255,250,241,.35);text-shadow:0 2px 10
         </div>
 
         <h2 style="margin-top:20px">Your next good memory.</h2>
-        <p class="muted">Reserve your tickets, pay via UPI, then submit your payment reference for verification.</p>
+        <p class="muted">A simple 3-step booking: reserve your tickets, pay using UPI, then submit your 12-digit payment reference for verification.</p>
+        <div class="booking-steps" aria-label="Booking steps">
+          <div><span>01</span><strong>Choose tickets</strong></div>
+          <div><span>02</span><strong>Pay with UPI</strong></div>
+          <div><span>03</span><strong>Submit UTR</strong></div>
+        </div>
 
         <form id="bookingForm">
-          <label for="name">Booking name</label>
-          <input id="name" name="name" autocomplete="name" maxlength="80" minlength="2" required>
+          <label for="name">Name for the booking</label>
+          <input id="name" name="name" autocomplete="name" maxlength="80" minlength="2" placeholder="Enter your full name" required>
 
           <label for="phone">WhatsApp mobile number</label>
-          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit Indian mobile" required>
+          <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit Indian mobile number" pattern="[6-9][0-9]{9}" maxlength="10" title="Enter a valid 10-digit Indian mobile number starting with 6, 7, 8 or 9" required>
+          <small class="field-hint">We’ll use this number for booking-related updates. Enter 10 digits without +91.</small>
 
           <div class="row">
             <div>
-              <label for="quantity">Number of tickets</label>
-              <select id="quantity" name="quantity"></select>
+              <label for="quantity">How many tickets?</label>
+              <select id="quantity" name="quantity" aria-describedby="quantityHint"></select>
+              <small class="field-hint" id="quantityHint">Choose the number of people in your group.</small>
             </div>
             <div>
-              <label>Ticket tier</label>
-              <div id="tier" style="padding-top:12px">—</div>
+              <label>Current ticket price</label>
+              <div id="tier" class="tier-value" style="padding-top:12px" aria-live="polite">—</div>
             </div>
           </div>
 
@@ -438,10 +456,11 @@ footer{color:#fffaf1;border-top-color:rgba(255,250,241,.35);text-shadow:0 2px 10
             <label>Website<input name="website" tabindex="-1" autocomplete="off"></label>
           </div>
 
-          <div class="total">
-            <span>Total</span>
+          <div class="total" aria-live="polite">
+            <span>Total for your tickets</span>
             <strong id="total">—</strong>
           </div>
+          <small class="field-hint total-hint">Your total updates automatically when you change the ticket quantity.</small>
 
           <p class="note">FIRST WAVE OFFER – ₹475 for the first 20 tickets. Once these are sold out, regular tickets will be ₹500. Catch the first wave. Join the music.</p>
 
@@ -453,6 +472,15 @@ footer{color:#fffaf1;border-top-color:rgba(255,250,241,.35);text-shadow:0 2px 10
           <button class="wide" id="reserve" disabled>Reserve &amp; continue to payment →</button>
         </form>
 
+        <details class="details">
+          <summary>Quick answers before you book</summary>
+          <div class="faq-list">
+            <p><strong>Is my reservation an entry ticket?</strong><br>No. Your reservation holds the selected tickets temporarily. Entry is valid only after your payment is verified and the booking is confirmed.</p>
+            <p><strong>How long is my reservation held?</strong><br>Your reservation is held for 5 minutes. Complete the payment steps and submit your UTR before the countdown ends.</p>
+            <p><strong>When will I receive my entry pass?</strong><br>After the organizer verifies your payment, your booking is confirmed and the entry pass can be accessed through your private booking link.</p>
+            <p><strong>What if my UPI payment fails?</strong><br>Check your UPI app’s transaction history. If money was debited, do not pay again; contact @ruthuragalu_vij with your booking ID and payment reference.</p>
+          </div>
+        </details>
         <details class="details">
           <summary>Already booked? Resume here</summary>
           <form id="resumeForm">
