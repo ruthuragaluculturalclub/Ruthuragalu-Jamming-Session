@@ -761,7 +761,7 @@ function showBooking(){
   c.classList.remove('hidden');
   c.replaceChildren(
     el('span',r.status,'pill'),
-    el('h2',r.status==='CONFIRMED'?'You’re on the list.':'Your booking'),
+    el('h2',r.status==='CONFIRMED'?'Booking confirmed — your entry pass is ready.':'Your booking'),
     el('p',r.name+' · '+r.quantity+' ticket(s) · '+money(r.amount))
   );
   c.append(el('p','Booking ID','muted'),el('div',r.id,'code'));
@@ -905,7 +905,7 @@ function showBooking(){
   }
 
   if(r.status==='PAYMENT_REVIEW'){
-    c.append(el('p','Payment submitted for manual verification. You do not have an entry ticket yet. Use Refresh status below after approval. Do not pay again.','note'));
+    c.append(el('p','Payment submitted — awaiting verification. Your entry pass will be available once your payment is confirmed. Use Refresh status below after approval.','note'));
   }
   if(r.status==='EXPIRED'){
     c.append(el('p','Reservation expired. If you already paid, contact @ruthuragalu_vij with your booking ID and UTR. Do not pay again.','error'));
