@@ -363,6 +363,44 @@ footer{color:#fffaf1;border-top-color:rgba(255,250,241,.35);text-shadow:0 2px 10
 #admin #adminRows .ticket{background:rgba(255,247,226,.96)!important;color:#173b39!important}
 @media(max-width:480px){#admin>.card{padding:20px 16px!important}#admin article.booking{padding:15px 12px}}
 
+/* Compact live overview for the organizer desk */
+#admin .organizer-stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(135px,1fr));
+  gap:10px;
+  margin:14px 0 8px;
+}
+#admin .organizer-stat{
+  min-width:0;
+  padding:15px 13px;
+  border:1px solid rgba(239,199,126,.55);
+  border-radius:13px;
+  background:linear-gradient(145deg,rgba(255,247,226,.14),rgba(255,247,226,.07));
+}
+#admin .organizer-stat span{
+  display:block;
+  min-height:34px;
+  color:#f3e7cf!important;
+  font-size:12px;
+  line-height:1.4;
+  font-weight:650;
+  text-shadow:none!important;
+}
+#admin .organizer-stat strong{
+  display:block;
+  margin-top:7px;
+  color:#ffe0a3!important;
+  font-family:Georgia,serif;
+  font-size:clamp(25px,4vw,32px);
+  line-height:1.1;
+  text-shadow:none!important;
+}
+#admin .stats-footnote{font-size:12px;margin:5px 0 22px}
+@media(max-width:420px){
+  #admin .organizer-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #admin .organizer-stat{padding:13px 11px}
+}
+ 
 /* Strong, correctly targeted contrast for the total hint and required acknowledgement */
 #formCard .total-hint{
   display:block!important;
@@ -551,6 +589,15 @@ footer{color:#fffaf1;border-top-color:rgba(255,250,241,.35);text-shadow:0 2px 10
         <button id="previewEntryPass" class="secondary" type="button">Preview Entry Pass (sample)</button>
         <button id="logoutAdmin" class="secondary">Lock desk</button>
         <p class="note">The preview uses sample details only. It is not a valid ticket and does not create a booking.</p>
+        <h3>Event overview</h3>
+        <div id="organizerStats" class="organizer-stats" aria-live="polite">
+          <div class="organizer-stat"><span>Confirmed bookings</span><strong>—</strong></div>
+          <div class="organizer-stat"><span>Tickets sold</span><strong>—</strong></div>
+          <div class="organizer-stat"><span>Awaiting verification</span><strong>—</strong></div>
+          <div class="organizer-stat"><span>Guests checked in</span><strong>—</strong></div>
+          <div class="organizer-stat"><span>Yet to enter</span><strong>—</strong></div>
+        </div>
+        <p class="muted stats-footnote">Counts are based on confirmed bookings; pending payments are shown separately.</p>
         <h3>Entry verification</h3>
         <p class="muted">Scan a guest's QR code with this device, or enter their booking code manually.</p>
         <button id="startQrScan" class="wide" type="button">Scan Entry QR</button>
@@ -1106,7 +1153,22 @@ async function loadAdmin(){
     String(r.name||'').trim() &&
     String(r.status||'').trim()
   );
-  $('adminRows').replaceChildren(el('h3',rows.filter(r=>r.status==='PAYMENT_REVIEW').length+' payment(s) awaiting review'));
+  const confirmed=rows.filter(r=>r.status==='CONFIRMED');
+  const confirmedBookings=confirmed.length;
+  const ticketsSold=confirmed.reduce((sum,r)=>sum+Math.max(0,Number(r.quantity)||0),0);
+  const awaitingReview=rows.filter(r=>r.status==='PAYMENT_REVIEW').length;
+  const guestsCheckedIn=confirmed.reduce((sum,r)=>sum+(Array.isArray(r.tickets)?r.tickets.filter(t=>t&&t.checkedAt).length:0),0);
+  const yetToEnter=Math.max(0,ticketsSold-guestsCheckedIn);
+  const stats=$('organizerStats');
+  const values=[confirmedBookings,ticketsSold,awaitingReview,guestsCheckedIn,yetToEnter];
+  stats.replaceChildren(...[
+    'Confirmed bookings','Tickets sold','Awaiting verification','Guests checked in','Yet to enter'
+  ].map((label,index)=>{
+    const tile=el('div',undefined,'organizer-stat');
+    tile.append(el('span',label),el('strong',String(values[index])));
+    return tile;
+  }));
+  $('adminRows').replaceChildren(el('h3',awaitingReview+' payment(s) awaiting review'));
   if(!rows.length){
     $('adminRows').append(el('p','No bookings to display yet. Confirmed and pending bookings will appear here.','muted'));
     return;
