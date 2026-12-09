@@ -904,7 +904,9 @@ function showBooking(){
   }
 
   if(r.status==='PAYMENT_REVIEW'){
-    c.append(el('p','Payment submitted — awaiting verification. Your entry pass will be available once your payment is confirmed. Use Refresh status below after approval.','note'));
+    const paymentStatus=el('div','PAYMENT SUBMITTED\nAwaiting verification. Your entry pass will be available once your payment is confirmed.','note');
+    paymentStatus.style.cssText='display:block;margin:20px 0;padding:20px 18px;text-align:center;white-space:pre-line;background:linear-gradient(115deg,#123c3b,#1b5551)!important;border:2px solid #d8bd88!important;border-radius:14px;color:#fffaf1!important;font-size:17px;font-weight:800;line-height:1.65;text-shadow:none;box-shadow:0 8px 22px rgba(8,28,30,.22)';
+    c.append(paymentStatus);
   }
   if(r.status==='EXPIRED'){
     c.append(el('p','Reservation expired. If you already paid, contact @ruthuragalu_vij with your booking ID and UTR. Do not pay again.','error'));
