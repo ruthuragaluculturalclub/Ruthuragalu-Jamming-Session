@@ -600,7 +600,8 @@ footer{color:#fffaf1;border-top-color:rgba(255,250,241,.35);text-shadow:0 2px 10
         </div>
         <p class="muted stats-footnote">Counts are based on confirmed bookings; pending payments are shown separately.</p>
 
-        <section id="cashBookingPanel" style="margin:24px 0;padding:18px;border:1px solid rgba(239,199,126,.55);border-radius:15px;background:rgba(255,247,226,.08)">
+        <button id="toggleCashBooking" class="secondary" type="button" aria-expanded="false" aria-controls="cashBookingPanel">+ Cash Booking</button>
+        <section id="cashBookingPanel" class="hidden" style="margin:24px 0;padding:18px;border:1px solid rgba(239,199,126,.55);border-radius:15px;background:rgba(255,247,226,.08)">
           <h3 style="margin-top:0">Organizer Cash Booking</h3>
           <p class="muted">For cash received in person only. This creates a confirmed booking immediately and does not use the public UPI reservation flow.</p>
           <form id="cashBookingForm">
@@ -663,6 +664,12 @@ let saleTimer=null;
 let config=null,current=null,privateKey='',organizerKey='';
 const $=id=>document.getElementById(id);
 const money=n=>'₹'+Number(n).toLocaleString('en-IN');
+$('toggleCashBooking').addEventListener('click',()=>{
+  const panel=$('cashBookingPanel');
+  const isOpen=panel.classList.toggle('hidden')===false;
+  $('toggleCashBooking').textContent=isOpen?'− Close Cash Booking':'+ Cash Booking';
+  $('toggleCashBooking').setAttribute('aria-expanded',String(isOpen));
+});
 
 const bridgeFrame = document.getElementById("rpcBridge");
 const pendingRpc = new Map();
