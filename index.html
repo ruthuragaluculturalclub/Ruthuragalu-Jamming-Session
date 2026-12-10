@@ -1183,6 +1183,7 @@ function whatsappConfirmation(r){
   ].join('\n');
 }
 
+
 async function sendEntryPassWhatsApp(r){
   let mobile=String(r.phone||'').replace(/\D/g,'');
   if(mobile.startsWith('0')&&mobile.length===11)mobile=mobile.slice(1);
@@ -1190,19 +1191,33 @@ async function sendEntryPassWhatsApp(r){
   if(!/^91[6-9]\d{9}$/.test(mobile)){
     throw new Error('This booking does not have a valid Indian WhatsApp mobile number. Please correct the customer number first.');
   }
+
   const chat=window.open('about:blank','_blank');
   if(!chat)throw new Error('WhatsApp could not be opened. Please allow pop-ups for this booking website and try again.');
+
   try{
     const result=await rpc('createTicketPortalLink',organizerKey,r.id);
     const portalUrl=window.location.origin+window.location.pathname+'?ticket='+encodeURIComponent(result.token);
-    const message='Your booking is confirmed! 🎉\n\nDownload it using the link below:\n'+portalUrl+'\n\nLet\'s meet where sea meets the Sand..!\nTeam Ruthuragalu 💛';
+
+    const message=
+      'Your booking is confirmed! 🎉\n\n'+
+      '🌊 FOR THE CHIRALA JAMMING EVENT\n\n'+
+      'RUTHURAGALU × CORAL BREEZE RESORT\n\n'+
+      'SAND & SONGS | TIDE & TUNES\n\n'+
+      'Download your entry pass using the link below:\n'+
+      portalUrl+'\n\n'+
+      'Let\'s meet where sea meets the Sand..!\n'+
+      'Team Ruthuragalu 💛';
+
     chat.location.href='https://wa.me/'+mobile+'?text='+encodeURIComponent(message);
+
     notice('WhatsApp opened with the confirmation and secure ticket-pass link prefilled. Review it and tap Send.');
   }catch(e){
     try{chat.close();}catch{}
     throw e;
   }
 }
+
 
 async function loadAdmin(){
   const received=await rpc('adminList',organizerKey);
