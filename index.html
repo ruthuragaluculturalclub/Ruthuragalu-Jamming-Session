@@ -599,6 +599,41 @@ footer{color:#fffaf1;border-top-color:rgba(255,250,241,.35);text-shadow:0 2px 10
           <div class="organizer-stat"><span>Yet to enter</span><strong>—</strong></div>
         </div>
         <p class="muted stats-footnote">Counts are based on confirmed bookings; pending payments are shown separately.</p>
+
+        <section id="cashBookingPanel" style="margin:24px 0;padding:18px;border:1px solid rgba(239,199,126,.55);border-radius:15px;background:rgba(255,247,226,.08)">
+          <h3 style="margin-top:0">Organizer Cash Booking</h3>
+          <p class="muted">For cash received in person only. This creates a confirmed booking immediately and does not use the public UPI reservation flow.</p>
+          <form id="cashBookingForm">
+            <label for="cashName">Guest name</label>
+            <input id="cashName" maxlength="80" minlength="2" autocomplete="name" required placeholder="Enter guest's full name">
+            <label for="cashPhone">WhatsApp mobile number</label>
+            <input id="cashPhone" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" required placeholder="10-digit Indian mobile number">
+            <label for="cashEmail">Email (optional)</label>
+            <input id="cashEmail" type="email" maxlength="120" autocomplete="email" placeholder="Guest email, if provided">
+            <div class="row">
+              <div>
+                <label for="cashQuantity">Number of tickets</label>
+                <select id="cashQuantity" required></select>
+              </div>
+              <div>
+                <label>Cash ticket price</label>
+                <div id="cashTicketType" class="tier-value" style="padding-top:12px">Checking availability…</div>
+              </div>
+            </div>
+            <label for="cashCollectedBy">Cash collected by</label>
+            <select id="cashCollectedBy" required>
+              <option value="Resort Team">Resort Team</option>
+              <option value="Ruthuragalu Team">Ruthuragalu Team</option>
+            </select>
+            <div class="total" aria-live="polite">
+              <span>Total cash received</span>
+              <strong id="cashTotal">—</strong>
+            </div>
+            <button class="wide" id="createCashBooking" type="submit">Confirm Cash Booking</button>
+          </form>
+          <div id="cashBookingResult" role="status" aria-live="polite"></div>
+        </section>
+
         <h3>Entry verification</h3>
         <p class="muted">Scan a guest's QR code with this device, or enter their booking code manually.</p>
         <button id="startQrScan" class="wide" type="button">Scan Entry QR</button>
@@ -1219,6 +1254,72 @@ async function sendEntryPassWhatsApp(r){
 }
 
 
+
+async function refreshCashOptions(){
+  const inv=await rpc('getPublicConfig');
+  const early=!!inv.earlyOpen;
+  const cap=Math.max(0,Math.min(Number(inv.remaining)||0,early?(Number(inv.earlyRemaining)||0):(Number(inv.max)||15),Number(inv.max)||15));
+  $('cashQuantity').replaceChildren();
+  for(let n=1;n<=cap;n++){
+    const option=el('option',String(n));
+    option.value=String(n);
+    $('cashQuantity').append(option);
+  }
+  $('cashTicketType').textContent=early
+    ?'FIRST WAVE OFFER · '+money(inv.early)+' each'
+    :'SECOND WAVE · '+money(inv.regular)+' each';
+  $('cashTotal').textContent=cap?money(Number($('cashQuantity').value||1)*(early?Number(inv.early):Number(inv.regular))):'—';
+  $('createCashBooking').disabled=cap===0;
+  if(!cap){
+    $('cashBookingResult').replaceChildren(el('p','No tickets are currently available for a cash booking.','note'));
+  }else{
+    $('cashBookingResult').replaceChildren();
+  }
+}
+function updateCashTotal(){
+  const early=$('cashTicketType').textContent.startsWith('FIRST WAVE');
+  const unit=early?450:500;
+  $('cashTotal').textContent=$('cashQuantity').value?money(Number($('cashQuantity').value)*unit):'—';
+}
+$('cashQuantity').onchange=updateCashTotal;
+
+$('cashBookingForm').onsubmit=e=>{
+  e.preventDefault();
+  work($('createCashBooking'),async()=>{
+    const requestId=random();
+    const p={
+      name:$('cashName').value.trim(),
+      phone:$('cashPhone').value.trim(),
+      email:$('cashEmail').value.trim(),
+      quantity:Number($('cashQuantity').value),
+      collectedBy:$('cashCollectedBy').value,
+      requestId
+    };
+    let result;
+    try{
+      result=await rpc('createCashBooking',organizerKey,p);
+    }catch(firstError){
+      if(!/taking longer than expected|lock timeout|timed out/i.test(String(firstError.message||firstError)))throw firstError;
+      notice('Checking the same cash booking request safely…');
+      try{
+        result=await rpc('createCashBooking',organizerKey,p);
+      }catch(retryError){
+        throw new Error('The cash booking response is still delayed. Refresh bookings before creating another cash booking; the same request is protected against duplicates.');
+      }
+    }
+    if(!result||result.status!=='CONFIRMED')throw new Error('The server did not confirm this cash booking. Refresh bookings and check before retrying.');
+    $('cashBookingResult').replaceChildren(
+      el('div','CASH BOOKING CONFIRMED','success'),
+      el('p','Booking ID: '+result.id,'code'),
+      el('p',result.name+' · '+result.quantity+' ticket(s) · '+money(result.amount))
+    );
+    e.target.reset();
+    await loadAdmin();
+    await refreshCashOptions();
+    notice('Cash booking confirmed. Booking ID: '+result.id);
+  });
+};
+
 async function loadAdmin(){
   const received=await rpc('adminList',organizerKey);
   // Ignore blank sheet rows / empty objects returned by the backend.
@@ -1254,7 +1355,7 @@ async function loadAdmin(){
     a.append(
       el('strong',r.name+' • '+r.status),
       el('div',r.id+' · '+r.phone,'muted'),
-      el('p',r.quantity+' '+r.type+' ticket(s) · '+money(r.amount)+' · UTR: '+(r.utr||'not submitted'))
+      el('p',r.quantity+' '+r.type+' ticket(s) · '+money(r.amount)+' · '+(r.paymentMethod==='CASH'?'CASH · Ref: '+(r.utr||'')+' · Collected by: '+(r.cashCollectedBy||'—'):'UPI · UTR: '+(r.utr||'not submitted')))
     );
     if(r.status==='PAYMENT_REVIEW'){
       const approve=el('button','Verify & approve');
@@ -1333,12 +1434,13 @@ $('adminLogin').onsubmit=e=>{
   work(e.target.querySelector('button'),async()=>{
     organizerKey=$('adminKey').value;
     await loadAdmin();
+    await refreshCashOptions();
     $('adminKey').value='';
     $('adminLogin').classList.add('hidden');
     $('adminDesk').classList.remove('hidden');
   });
 };
-$('refreshAdmin').onclick=e=>work(e.target,loadAdmin);
+$('refreshAdmin').onclick=e=>work(e.target,async()=>{await loadAdmin();await refreshCashOptions();});
 $('logoutAdmin').onclick=()=>{
   organizerKey='';
   $('adminRows').replaceChildren();
