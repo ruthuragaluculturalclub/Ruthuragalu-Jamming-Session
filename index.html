@@ -661,7 +661,7 @@ const bridgeReady = new Promise(resolve => {
 
 async function rpc(fn, ...args) {
   const controller = new AbortController();
-  const timeoutMs = fn === 'getPublicConfig' ? 12000 : 30000;
+  const timeoutMs = fn === 'getPublicConfig' ? 12000 : (['submitPayment','adminAction','adminList'].includes(fn) ? 45000 : 30000);
   const timeout = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const response = await fetch(
@@ -962,9 +962,34 @@ function showBooking(){
     form.append(label,inp,b);
     form.onsubmit=e=>{
       e.preventDefault();
+      const submittedUtr=inp.value.trim();
       work(b,async()=>{
-        current=await rpc('submitPayment',r.id,privateKey,inp.value);
-        notice('Payment reference recorded. Entry tickets appear after organizer approval.');
+        try{
+          current=await rpc('submitPayment',r.id,privateKey,submittedUtr);
+        }catch(submitError){
+          // A timeout can happen after Apps Script has already written PAYMENT_REVIEW.
+          // Re-read this booking before asking the customer to try anything again.
+          let latest=null;
+          try{latest=await rpc('lookupBooking',r.id,privateKey);}
+          catch(statusError){
+            throw new Error('The payment request did not return in time, and we could not confirm its status. Do not pay again or submit a different UTR. Use Refresh status below, or contact @ruthuragalu_vij with booking ID '+r.id+'.');
+          }
+          if(latest.status==='PAYMENT_REVIEW'||latest.status==='CONFIRMED'){
+            current=latest;
+            notice(latest.status==='PAYMENT_REVIEW'
+              ?'Payment reference recorded successfully. It is awaiting organizer verification.'
+              :'Your booking is already confirmed.');
+            showBooking();
+            return;
+          }
+          if(latest.status!=='RESERVED'){
+            current=latest;
+            showBooking();
+            return;
+          }
+          throw submitError;
+        }
+        notice('Payment reference recorded successfully. It is awaiting organizer verification.');
         showBooking();
       });
     };
@@ -1196,6 +1221,7 @@ async function loadAdmin(){
   }
   for(const r of rows.slice().reverse()){
     const a=el('article',undefined,'booking');
+    a.dataset.bookingId=String(r.id);
     a.append(
       el('strong',r.name+' • '+r.status),
       el('div',r.id+' · '+r.phone,'muted'),
@@ -1206,9 +1232,31 @@ async function loadAdmin(){
       approve.onclick=()=>{
         if(!confirm('Have you independently verified a successful bank credit of '+money(r.amount)+' with UTR '+r.utr+'? Approve '+r.quantity+' tickets for '+r.name+'?'))return;
         work(approve,async()=>{
-          await rpc('adminAction',organizerKey,r.id,'APPROVE','Bank credit verified');
-          notice('Payment approved. Use Send WhatsApp confirmation below to open the customer chat, then tap Send.');
-          await loadAdmin();
+          let approved=false;
+          try{
+            const result=await rpc('adminAction',organizerKey,r.id,'APPROVE','Bank credit verified');
+            approved=result&&result.status==='CONFIRMED';
+          }catch(actionError){
+            // The approval may have saved even if the response timed out. Check the server state.
+            try{
+              const latestRows=await rpc('adminList',organizerKey);
+              const latest=latestRows.find(x=>String(x.id)===String(r.id));
+              approved=!!latest&&latest.status==='CONFIRMED';
+            }catch(statusError){
+              throw new Error('The approval response was delayed and its final status could not be checked. Use Refresh bookings before trying again. Do not assume the payment is unapproved.');
+            }
+            if(!approved)throw actionError;
+          }
+          if(!approved)throw new Error('The server did not confirm this booking as approved. Refresh bookings and check its status.');
+          try{
+            await loadAdmin();
+          }catch(refreshError){
+            notice('Payment is approved. The organiser list could not refresh yet; tap Refresh bookings to reveal the WhatsApp confirmation action.',true);
+            return;
+          }
+          const target=Array.from(document.querySelectorAll('article.booking')).find(node=>node.dataset.bookingId===String(r.id));
+          if(target)target.scrollIntoView({behavior:'smooth',block:'center'});
+          notice('Payment approved. The WhatsApp confirmation + ticket-pass action is now available on this booking.');
         });
       };
       a.append(approve);
@@ -1233,7 +1281,7 @@ async function loadAdmin(){
       a.append(pass);
       const mobile=String(r.phone||'').replace(/\D/g,'').replace(/^91(?=\d{10}$)/,'');
       if(/^[6-9]\d{9}$/.test(mobile)){
-        const wa=el('button','Send Ticket Pass Link on WhatsApp','wide');
+        const wa=el('button','Send WhatsApp Confirmation + Pass','wide');
         wa.type='button';
         wa.style.cssText='display:block;text-align:center;background:#187447;color:white;margin-top:12px';
         wa.onclick=()=>work(wa,async()=>sendEntryPassWhatsApp(r));
