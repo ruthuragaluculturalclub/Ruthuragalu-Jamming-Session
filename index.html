@@ -661,7 +661,7 @@ const bridgeReady = new Promise(resolve => {
 
 async function rpc(fn, ...args) {
   const controller = new AbortController();
-  const timeoutMs = fn === 'getPublicConfig' ? 12000 : (['submitPayment','adminAction','adminList'].includes(fn) ? 45000 : 30000);
+  const timeoutMs = fn === 'getPublicConfig' ? 12000 : (['submitPayment','adminAction','adminList','reserveBooking'].includes(fn) ? 50000 : 30000);
   const timeout = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const response = await fetch(
@@ -787,7 +787,21 @@ $('bookingForm').onsubmit=e=>{
     privateKey=attempt.token;
     const p=Object.fromEntries(new FormData(e.target));
     Object.assign(p,attempt,{expectedType:config.earlyOpen?'EARLY':'REGULAR'});
-    const r=await rpc('reserveBooking',p);
+    let r;
+    try{
+      r=await rpc('reserveBooking',p);
+    }catch(firstError){
+      const delayed=/taking longer than expected|lock timeout/i.test(String(firstError.message||firstError));
+      if(!delayed)throw firstError;
+      notice('The first response was delayed. Checking the same reservation request safely…');
+      try{
+        // Reuse the exact same requestId and token. The backend is idempotent for this pair,
+        // so this recovers a completed reservation without creating a duplicate hold.
+        r=await rpc('reserveBooking',p);
+      }catch(retryError){
+        throw new Error('We still could not confirm the reservation. Do not pay yet. Keep this page open and try Reserve again; it will reuse the same request safely. If the error continues, contact @ruthuragalu_vij with your name and mobile number.');
+      }
+    }
     current=r;
     storageSet({id:r.id,token:privateKey});
     try{sessionStorage.removeItem('rg-attempt');}
