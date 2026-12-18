@@ -499,7 +499,7 @@ footer{color:#fffaf1;border-top-color:rgba(255,250,241,.35);text-shadow:0 2px 10
         <span class="pill" id="availability">Checking availability…</span>
         <div class="ticket-counters" aria-label="Ticket offer">
           <div>
-            <strong id="earlyPriceBanner" style="font-size:20px">REGULAR TICKETS NOW LIVE · ₹500</strong>
+            <strong id="earlyPriceBanner" style="font-size:20px">FIRST WAVE OFFER · ₹450</strong>
           </div>
         </div>
         <p id="priceSyncNotice" class="note hidden" role="alert">Bookings are temporarily paused because the payment system has not yet confirmed the new prices. Please try again after the organizer updates the payment system.</p>
@@ -770,23 +770,23 @@ function storageSet(v){
   catch(e){notice('Save the booking ID and private key below. Browser storage is unavailable.');}
 }
 function pricingConfigMatches(){
-  // Keep sales paused until the backend confirms the first-wave offer is closed.
-  return !!config && Number(config.regular)===500 && config.earlyOpen===false;
+  return !!config && Number(config.early)===450 && Number(config.regular)===500;
 }
 function price(){
   if(!config)return;
   if(!pricingConfigMatches()){
-    $('tier').textContent='Backend update required — sales paused';
+    $('tier').textContent='Pricing update pending';
     $('total').textContent='—';
     $('reserve').disabled=true;
     return;
   }
-  $('tier').textContent='REGULAR TICKETS · '+money(config.regular);
-  $('total').textContent=money(Number($('quantity').value)*Number(config.regular));
+  const early=!!config.earlyOpen;
+  $('tier').textContent=early?'FIRST WAVE OFFER · '+money(config.early):'SECOND WAVE · '+money(config.regular);
+  $('total').textContent=money(Number($('quantity').value)*(early?config.early:config.regular));
 }
 async function refresh(){
   config=await rpc('getPublicConfig');
-  $('earlyPriceBanner').textContent='REGULAR TICKETS NOW LIVE · '+money(config.regular);
+  $('earlyPriceBanner').textContent='FIRST WAVE OFFER · '+money(450);
   if(!pricingConfigMatches()){
     $('availability').textContent='Pricing update pending';
     $('quantity').replaceChildren();
@@ -803,7 +803,7 @@ async function refresh(){
     ?'Currently full'
     :available===0
       ?'Payments being verified — check back soon'
-      :'REGULAR TICKET SALES';
+      :(early?'FIRST WAVE OFFER sales':'SECOND WAVE sales');
   $('quantity').replaceChildren();
   for(let i=1;i<=available;i++){
     let o=el('option',String(i));
@@ -828,7 +828,7 @@ $('bookingForm').onsubmit=e=>{
     }
     privateKey=attempt.token;
     const p=Object.fromEntries(new FormData(e.target));
-    Object.assign(p,attempt,{expectedType:'REGULAR'});
+    Object.assign(p,attempt,{expectedType:config.earlyOpen?'EARLY':'REGULAR'});
     let r;
     try{
       r=await rpc('reserveBooking',p);
@@ -1264,27 +1264,28 @@ async function sendEntryPassWhatsApp(r){
 
 async function refreshCashOptions(){
   const inv=await rpc('getPublicConfig');
+  const early=!!inv.earlyOpen;
+  const cap=Math.max(0,Math.min(Number(inv.remaining)||0,early?(Number(inv.earlyRemaining)||0):(Number(inv.max)||15),Number(inv.max)||15));
   $('cashQuantity').replaceChildren();
-  const backendReady=Number(inv.regular)===500 && inv.earlyOpen===false;
-  const cap=backendReady?Math.max(0,Math.min(Number(inv.remaining)||0,Number(inv.max)||15)):0;
   for(let n=1;n<=cap;n++){
     const option=el('option',String(n));
     option.value=String(n);
     $('cashQuantity').append(option);
   }
-  $('cashTicketType').textContent='REGULAR TICKETS · '+money(inv.regular)+' each';
-  $('cashTotal').textContent=cap?money(Number($('cashQuantity').value||1)*Number(inv.regular)):'—';
+  $('cashTicketType').textContent=early
+    ?'FIRST WAVE OFFER · '+money(inv.early)+' each'
+    :'SECOND WAVE · '+money(inv.regular)+' each';
+  $('cashTotal').textContent=cap?money(Number($('cashQuantity').value||1)*(early?Number(inv.early):Number(inv.regular))):'—';
   $('createCashBooking').disabled=cap===0;
-  if(!backendReady){
-    $('cashBookingResult').replaceChildren(el('p','Cash sales are paused until the backend is updated to close the first-wave offer.','note'));
-  }else if(!cap){
+  if(!cap){
     $('cashBookingResult').replaceChildren(el('p','No tickets are currently available for a cash booking.','note'));
   }else{
     $('cashBookingResult').replaceChildren();
   }
 }
 function updateCashTotal(){
-  const unit=500;
+  const early=$('cashTicketType').textContent.startsWith('FIRST WAVE');
+  const unit=early?450:500;
   $('cashTotal').textContent=$('cashQuantity').value?money(Number($('cashQuantity').value)*unit):'—';
 }
 $('cashQuantity').onchange=updateCashTotal;
