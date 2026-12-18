@@ -502,7 +502,7 @@ footer{color:#fffaf1;border-top-color:rgba(255,250,241,.35);text-shadow:0 2px 10
             <strong id="earlyPriceBanner" style="font-size:20px">REGULAR TICKETS · ₹500</strong>
           </div>
         </div>
-        <p id="priceSyncNotice" class="note" role="alert">NEW BOOKINGS TEMPORARILY PAUSED. The regular ticket price remains ₹500 per person. Existing bookings are not affected.</p>
+        <p id="priceSyncNotice" class="note hidden" role="alert">Bookings are temporarily paused because the payment system has not yet confirmed the regular ₹500 ticket price. Please refresh after the organizer verifies the payment system.</p>
 
         <h2 style="margin-top:20px">Your next good memory.</h2>
         <p class="muted">A simple 3-step booking: reserve your tickets, pay using UPI, then submit your 12-digit payment reference for verification.</p>
@@ -630,7 +630,7 @@ footer{color:#fffaf1;border-top-color:rgba(255,250,241,.35);text-shadow:0 2px 10
               <span>Total cash received</span>
               <strong id="cashTotal">—</strong>
             </div>
-            <button class="wide" id="createCashBooking" type="submit" disabled>Cash Booking Temporarily Paused</button>
+            <button class="wide" id="createCashBooking" type="submit">Confirm Cash Booking</button>
           </form>
           <div id="cashBookingResult" role="status" aria-live="polite"></div>
         </section>
@@ -770,30 +770,51 @@ function storageSet(v){
   catch(e){notice('Save the booking ID and private key below. Browser storage is unavailable.');}
 }
 function pricingConfigMatches(){
-  return !!config && Number(config.regular)===500;
+  return !!config && Number(config.regular)===500 && config.earlyOpen===false;
 }
 function price(){
   if(!config)return;
+  if(!pricingConfigMatches()){
+    $('tier').textContent='Pricing verification pending';
+    $('total').textContent='—';
+    $('reserve').disabled=true;
+    return;
+  }
   $('tier').textContent='REGULAR TICKETS · '+money(500)+' each';
-  $('total').textContent='—';
-  $('reserve').disabled=true;
+  $('total').textContent=money(Number($('quantity').value)*500);
 }
 async function refresh(){
   config=await rpc('getPublicConfig');
   $('earlyPriceBanner').textContent='REGULAR TICKETS · '+money(500);
-  $('availability').textContent='NEW BOOKINGS TEMPORARILY PAUSED';
+  if(!pricingConfigMatches()){
+    $('availability').textContent='Pricing verification pending — sales paused';
+    $('quantity').replaceChildren();
+    $('tier').textContent='Bookings temporarily paused';
+    $('total').textContent='—';
+    $('reserve').disabled=true;
+    $('priceSyncNotice').classList.remove('hidden');
+    return;
+  }
+  $('priceSyncNotice').classList.add('hidden');
+  const available=Math.max(0,Math.min(Number(config.remaining)||0,Number(config.max)||15));
+  $('availability').textContent=Number(config.remaining)===0
+    ?'Currently full'
+    :available===0
+      ?'Payments being verified — check back soon'
+      :'REGULAR TICKET SALES · ₹500';
   $('quantity').replaceChildren();
-  $('tier').textContent='Bookings temporarily paused · '+money(500)+' per ticket';
-  $('total').textContent='—';
-  $('reserve').disabled=true;
-  $('priceSyncNotice').classList.remove('hidden');
+  for(let i=1;i<=available;i++){
+    const option=el('option',String(i));
+    option.value=i;
+    $('quantity').append(option);
+  }
+  $('reserve').disabled=available===0;
+  price();
 }
 $('quantity').onchange=price;
 
 $('bookingForm').onsubmit=e=>{
   e.preventDefault();
-  notice('New ticket bookings are temporarily paused. The ticket price remains ₹500.');
-  return;
   work($('reserve'),async()=>{
     let attempt;
     try{attempt=JSON.parse(sessionStorage.getItem('rg-attempt'));}
@@ -805,7 +826,7 @@ $('bookingForm').onsubmit=e=>{
     }
     privateKey=attempt.token;
     const p=Object.fromEntries(new FormData(e.target));
-    Object.assign(p,attempt,{expectedType:config.earlyOpen?'EARLY':'REGULAR'});
+    Object.assign(p,attempt,{expectedType:'REGULAR'});
     let r;
     try{
       r=await rpc('reserveBooking',p);
@@ -1240,24 +1261,34 @@ async function sendEntryPassWhatsApp(r){
 
 
 async function refreshCashOptions(){
+  const inv=await rpc('getPublicConfig');
+  const verified=Number(inv.regular)===500 && inv.earlyOpen===false;
+  const cap=verified?Math.max(0,Math.min(Number(inv.remaining)||0,Number(inv.max)||15)):0;
   $('cashQuantity').replaceChildren();
+  for(let n=1;n<=cap;n++){
+    const option=el('option',String(n));
+    option.value=String(n);
+    $('cashQuantity').append(option);
+  }
   $('cashTicketType').textContent='REGULAR TICKETS · '+money(500)+' each';
-  $('cashTotal').textContent='—';
-  $('createCashBooking').disabled=true;
-  $('createCashBooking').textContent='Cash Booking Temporarily Paused';
-  $('cashBookingResult').replaceChildren(
-    el('p','Cash bookings are temporarily paused while the booking setup is checked. The ticket price remains ₹500 per person. Existing bookings are not affected.','note')
-  );
+  $('cashTotal').textContent=cap?money(Number($('cashQuantity').value||1)*500):'—';
+  $('createCashBooking').disabled=cap===0;
+  $('createCashBooking').textContent='Confirm Cash Booking';
+  if(!verified){
+    $('cashBookingResult').replaceChildren(el('p','Cash bookings are paused until the backend confirms regular tickets at ₹500.','note'));
+  }else if(!cap){
+    $('cashBookingResult').replaceChildren(el('p','No tickets are currently available for a cash booking.','note'));
+  }else{
+    $('cashBookingResult').replaceChildren();
+  }
 }
 function updateCashTotal(){
-  $('cashTotal').textContent='—';
+  $('cashTotal').textContent=$('cashQuantity').value?money(Number($('cashQuantity').value)*500):'—';
 }
 $('cashQuantity').onchange=updateCashTotal;
 
 $('cashBookingForm').onsubmit=e=>{
   e.preventDefault();
-  notice('Cash bookings are temporarily paused. The ticket price remains ₹500.');
-  return;
   work($('createCashBooking'),async()=>{
     const requestId=random();
     const p={
