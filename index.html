@@ -609,18 +609,17 @@ footer{color:#fffaf1;border-top-color:rgba(255,250,241,.35);text-shadow:0 2px 10
             <input id="cashName" maxlength="80" minlength="2" autocomplete="name" required placeholder="Enter guest's full name">
             <label for="cashPhone">WhatsApp mobile number</label>
             <input id="cashPhone" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" required placeholder="10-digit Indian mobile number">
-            <label for="cashEmail">Email (optional)</label>
-            <input id="cashEmail" type="email" maxlength="120" autocomplete="email" placeholder="Guest email, if provided">
             <div class="row">
               <div>
-                <label for="cashQuantity">Number of tickets</label>
-                <select id="cashQuantity" required></select>
+                <label for="cashAdultQuantity">Adult tickets</label>
+                <input id="cashAdultQuantity" type="number" min="0" max="15" step="1" value="1" required>
               </div>
               <div>
-                <label>Cash ticket price</label>
-                <div id="cashTicketType" class="tier-value" style="padding-top:12px">Checking availability…</div>
+                <label for="cashKidsQuantity">Kids tickets <span class="muted">(below 14 · ₹300)</span></label>
+                <input id="cashKidsQuantity" type="number" min="0" max="15" step="1" value="0" required>
               </div>
             </div>
+            <p id="cashTicketType" class="muted">Checking adult ticket price and availability…</p>
             <label for="cashCollectedBy">Cash collected by</label>
             <select id="cashCollectedBy" required>
               <option value="Resort Team">Resort Team</option>
@@ -1260,42 +1259,48 @@ async function sendEntryPassWhatsApp(r){
 
 
 
+let cashConfig=null;
 async function refreshCashOptions(){
-  const inv=await rpc('getPublicConfig');
-  const verified=Number(inv.regular)===500 && inv.earlyOpen===false;
-  const cap=verified?Math.max(0,Math.min(Number(inv.remaining)||0,Number(inv.max)||15)):0;
-  $('cashQuantity').replaceChildren();
-  for(let n=1;n<=cap;n++){
-    const option=el('option',String(n));
-    option.value=String(n);
-    $('cashQuantity').append(option);
-  }
-  $('cashTicketType').textContent='REGULAR TICKETS · '+money(500)+' each';
-  $('cashTotal').textContent=cap?money(Number($('cashQuantity').value||1)*500):'—';
+  cashConfig=await rpc('getPublicConfig');
+  const cap=Math.max(0,Math.min(Number(cashConfig.remaining)||0,Number(cashConfig.max)||15));
+  const adultPrice=cashConfig.earlyOpen?Number(cashConfig.early):Number(cashConfig.regular);
+  const priceLabel=cashConfig.earlyOpen?'EARLY BIRD':'REGULAR';
+  $('cashTicketType').textContent='Adults: '+priceLabel+' · '+money(adultPrice)+' each | Kids below 14 · ₹300 each';
+  $('cashAdultQuantity').max=String(Math.min(15,cap));
+  $('cashKidsQuantity').max=String(Math.min(15,cap));
   $('createCashBooking').disabled=cap===0;
   $('createCashBooking').textContent='Confirm Cash Booking';
-  if(!verified){
-    $('cashBookingResult').replaceChildren(el('p','Cash bookings are paused until the backend confirms regular tickets at ₹500.','note'));
-  }else if(!cap){
+  updateCashTotal();
+  if(!cap){
     $('cashBookingResult').replaceChildren(el('p','No tickets are currently available for a cash booking.','note'));
   }else{
     $('cashBookingResult').replaceChildren();
   }
 }
 function updateCashTotal(){
-  $('cashTotal').textContent=$('cashQuantity').value?money(Number($('cashQuantity').value)*500):'—';
+  const adults=Math.max(0,Number($('cashAdultQuantity').value)||0);
+  const kids=Math.max(0,Number($('cashKidsQuantity').value)||0);
+  const adultPrice=cashConfig?(cashConfig.earlyOpen?Number(cashConfig.early):Number(cashConfig.regular)):500;
+  $('cashTotal').textContent=money(adults*adultPrice+kids*300);
 }
-$('cashQuantity').onchange=updateCashTotal;
+$('cashAdultQuantity').oninput=updateCashTotal;
+$('cashKidsQuantity').oninput=updateCashTotal;
 
 $('cashBookingForm').onsubmit=e=>{
   e.preventDefault();
   work($('createCashBooking'),async()=>{
+    const adultQuantity=Number($('cashAdultQuantity').value);
+    const kidsQuantity=Number($('cashKidsQuantity').value);
+    const total=adultQuantity+kidsQuantity;
+    if(!Number.isInteger(adultQuantity)||!Number.isInteger(kidsQuantity)||adultQuantity<0||kidsQuantity<0||total<1||total>15){
+      throw new Error('Enter valid adult and kids quantities. Combined tickets must be between 1 and 15.');
+    }
     const requestId=random();
     const p={
       name:$('cashName').value.trim(),
       phone:$('cashPhone').value.trim(),
-      email:$('cashEmail').value.trim(),
-      quantity:Number($('cashQuantity').value),
+      adultQuantity,
+      kidsQuantity,
       collectedBy:$('cashCollectedBy').value,
       requestId
     };
@@ -1315,9 +1320,10 @@ $('cashBookingForm').onsubmit=e=>{
     $('cashBookingResult').replaceChildren(
       el('div','CASH BOOKING CONFIRMED','success'),
       el('p','Booking ID: '+result.id,'code'),
-      el('p',result.name+' · '+result.quantity+' ticket(s) · '+money(result.amount))
+      el('p',result.name+' · Adults: '+adultQuantity+' · Kids: '+kidsQuantity+' · Total: '+result.quantity+' ticket(s) · '+money(result.amount))
     );
-    e.target.reset();
+    $('cashAdultQuantity').value='1';
+    $('cashKidsQuantity').value='0';
     await loadAdmin();
     await refreshCashOptions();
     notice('Cash booking confirmed. Booking ID: '+result.id);
@@ -1359,7 +1365,7 @@ async function loadAdmin(){
     a.append(
       el('strong',r.name+' • '+r.status),
       el('div',r.id+' · '+r.phone,'muted'),
-      el('p',r.quantity+' '+r.type+' ticket(s) · '+money(r.amount)+' · '+(r.paymentMethod==='CASH'?'CASH · Ref: '+(r.utr||'')+' · Collected by: '+(r.cashCollectedBy||'—'):'UPI · UTR: '+(r.utr||'not submitted')))
+      el('p',(r.paymentMethod==='CASH'?'Adults: '+(r.adultQuantity??r.quantity)+' · Kids: '+(r.kidsQuantity??0)+' · ':'')+r.quantity+' total ticket(s) · '+money(r.amount)+' · '+(r.paymentMethod==='CASH'?'CASH · Collected by: '+(r.cashCollectedBy||'—'):'UPI · UTR: '+(r.utr||'not submitted')))
     );
     if(r.status==='PAYMENT_REVIEW'){
       const approve=el('button','Verify & approve');
@@ -1474,7 +1480,7 @@ async function searchEntry(){
     const card=el('article',undefined,'booking');
     card.append(
       el('strong',r.name+' • '+r.status),
-      el('p','Booking: '+r.id+' · '+r.quantity+' ticket(s)'),
+      el('p','Booking: '+r.id+' · '+r.quantity+' total ticket(s)'+(r.adultQuantity!==undefined?' · Adults: '+r.adultQuantity+' · Kids: '+r.kidsQuantity:'')),
       el('p','Mobile ending '+String(r.phone).slice(-4),'muted')
     );
     if(r.status!=='CONFIRMED'){
