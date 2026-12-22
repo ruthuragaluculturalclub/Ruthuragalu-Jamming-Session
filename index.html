@@ -1322,8 +1322,9 @@ $('cashBookingForm').onsubmit=e=>{
       el('p','Booking ID: '+result.id,'code'),
       el('p',result.name+' · Adults: '+adultQuantity+' · Kids: '+kidsQuantity+' · Total: '+result.quantity+' ticket(s) · '+money(result.amount))
     );
-    $('cashAdultQuantity').value='1';
-    $('cashKidsQuantity').value='0';
+    // Clear the cash form only after the server confirms the booking.
+    $('cashBookingForm').reset();
+    updateCashTotal();
     await loadAdmin();
     await refreshCashOptions();
     notice('Cash booking confirmed. Booking ID: '+result.id);
